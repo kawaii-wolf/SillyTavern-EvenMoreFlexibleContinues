@@ -1,11 +1,11 @@
 {
-    "display_name": "More Flexible Continues",
+    "display_name": "More Flexible Continues - Patched",
     "loading_order": 100,
     "requires": [],
     "optional": [],
     "js": "index.js",
     "css": "style.css",
     "author": "LenAnderson",
-    "version": "1.11.0",
-    "homePage": "https://github.com/LenAnderson/SillyTavern-MoreFlexibleContinues"
+    "version": "1.11.1",
+    "homePage": "https://git.kawaiiwolf.com/wolf/SillyTavern-MoreFlexibleContinues"
 }
