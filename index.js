@@ -355,7 +355,12 @@ const makeSwipeDom = ()=>{
     }
 };
 
+let patchid = 0;
 const onMessageDone = async(mesIdx)=>{
+    if(mesIdx)
+        patchid=mesIdx;
+    else
+        mesIdx=patchid;
     addSwipesButton(mesIdx, true);
     makeSwipeDom();
     const mes = chat[mesIdx];
