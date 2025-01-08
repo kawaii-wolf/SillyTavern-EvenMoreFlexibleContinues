@@ -109,8 +109,11 @@ const onHover = ()=>{
 
 document.body.addEventListener('keyup', function (e) {
     if(e.code == settings.hotkey)
+    {
+        console.log('[MFC] Hotkey Detected');
         if(last_regen)
             last_regen.click();
+    }
 });
 
 let last_regen = null;
@@ -605,7 +608,7 @@ eventSource.on(event_types.APP_READY, ()=>{
                         <input type="checkbox" id="mfc--buttonsBottom"> <span>Show buttons at the bottom of a message</span>
                     </label>
                     <label for="mfc--refreshHotkey" class="flex-container"><span>Refresh Hotkey</span></label>
-                    <input type="text" id="mfc--refreshHotkey" class="text_pole textarea_compact">
+                    <input type="text" id="mfc--refreshHotkey" class="text_pole textarea_compact"> <a href="https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values">Cheat Sheet</a>
 				</div>
 			</div>
 		</div>
