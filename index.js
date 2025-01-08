@@ -107,6 +107,11 @@ const onHover = ()=>{
     }
 };
 
+document.body.addEventListener('keypress', function (e) {
+    console.log('global listener: ' + e.code);
+});
+
+let last_regen = null;
 const buildSwipeDom = (mfc, el)=>{
     const dom = document.createElement('div'); {
         dom.classList.add('mfc--root');
@@ -196,6 +201,7 @@ const buildSwipeDom = (mfc, el)=>{
                 }
             });
             dom.append(regen);
+            last_regen = regen;
         }
         const swipesTrigger = document.createElement('span'); {
             swipesTrigger.classList.add('mfc--swipes');
