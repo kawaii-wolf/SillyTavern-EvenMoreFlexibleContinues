@@ -595,6 +595,11 @@ eventSource.on(event_types.APP_READY, ()=>{
                     <label class="flex-container">
                         <input type="checkbox" id="mfc--buttonsBottom"> <span>Show buttons at the bottom of a message</span>
                     </label>
+                    <label class="flex-container">
+                        <span>Refresh Hotkey</span><br>
+                        <input type="text" id="mfc--refreshHotkey">
+                    </label>
+
 				</div>
 			</div>
 		</div>
