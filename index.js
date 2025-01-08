@@ -108,7 +108,8 @@ const onHover = ()=>{
 };
 
 document.body.addEventListener('keyup', function (e) {
-    console.log('global listener: ' + e.code);
+    if(e.code == settings.hotkey)
+        console.log('global listener: ' + e.code);
 });
 
 let last_regen = null;
