@@ -22,6 +22,7 @@ if (!extension_settings.moreFlexibleContinues) {
     extension_settings.moreFlexibleContinues = {
         buttonsTop: true,
         buttonsBottom: true,
+        hotkey: ''
     };
 }
 settings = extension_settings.moreFlexibleContinues;
@@ -619,6 +620,13 @@ eventSource.on(event_types.APP_READY, ()=>{
             settings.buttonsBottom = bot.checked;
             saveSettingsDebounced();
             makeSwipeDom();
+        });
+
+        const hotkey_txt = document.querySelector('#mfc--refreshHotkey');
+        hotkey_txt.value = settings.hotkey ?? '';
+        hotkey_txt.addEventListener('change',,()=>{
+            settings.hotkey = hotkey_txt.value;
+            saveSettingsDebounced();
         });
     };
     addSettings();
