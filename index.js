@@ -110,7 +110,7 @@ const onHover = ()=>{
 document.body.addEventListener('keyup', function (e) {
     if(e.code == settings.hotkey)
         if(last_regen)
-            last_regen.trigger('click');
+            last_regen.click();
 });
 
 let last_regen = null;
