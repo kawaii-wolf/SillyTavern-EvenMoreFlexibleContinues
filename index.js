@@ -107,7 +107,7 @@ const onHover = ()=>{
     }
 };
 
-document.body.addEventListener('keypress', function (e) {
+document.body.addEventListener('keyup', function (e) {
     console.log('global listener: ' + e.code);
 });
 
