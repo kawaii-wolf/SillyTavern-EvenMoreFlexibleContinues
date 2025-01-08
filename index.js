@@ -624,7 +624,7 @@ eventSource.on(event_types.APP_READY, ()=>{
 
         const hotkey_txt = document.querySelector('#mfc--refreshHotkey');
         hotkey_txt.value = settings.hotkey ?? '';
-        hotkey_txt.addEventListener('change',,()=>{
+        hotkey_txt.addEventListener('change',()=>{
             settings.hotkey = hotkey_txt.value;
             saveSettingsDebounced();
         });
