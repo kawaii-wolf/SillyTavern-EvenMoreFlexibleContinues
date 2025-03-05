@@ -597,7 +597,7 @@ eventSource.on(event_types.APP_READY, ()=>{
 		<div class="mfc--settings">
 			<div class="inline-drawer">
 				<div class="inline-drawer-toggle inline-drawer-header">
-					<b>More Flexible Continues</b>
+					<b>Even More Flexible Continues</b>
 					<div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
 				</div>
 				<div class="inline-drawer-content" style="font-size:small;">

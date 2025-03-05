@@ -1,14 +1,14 @@
-# More Flexible Continues
+# Even More Flexible Continues
 
-More flexibility for continues.
-
+Even More flexibility for continues.
+- A Bug fix & feature fork of LenAnderson's Even More Flexible Continues ( https://github.com/LenAnderson/SillyTavern-MoreFlexibleContinues/ )
 
 
 
 ## Installation
 
 Use ST's inbuilt extension installer with this URL:
-https://github.com/LenAnderson/SillyTavern-MoreFlexibleContinues/
+https://git.kawaiiwolf.com/wolf/SillyTavern-EvenMoreFlexibleContinues
 
 
 
