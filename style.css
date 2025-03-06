@@ -20,7 +20,7 @@
 .last_mes .mfc--root > .mfc--action {
   display: inline-block;
 }
-.last_mes .mfc--root > .mfc--action[data-mfc="top"] {
+.last_mes .mfc--root[data-mfc="top"] > .mfc--action {
   font-size: 2em;
 }
 .mfc--hover {
