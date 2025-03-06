@@ -14,7 +14,7 @@
   bottom: 0.125em;
   left: 0.5em;
 }
-.mfc--root > .mfc--action:not(.mfc--swipes,.mfc--fav) {
+.mfc--root > .mfc--action:not(.mfc--swipes) {
   display: none;
 }
 .last_mes .mfc--root > .mfc--action {
@@ -57,13 +57,6 @@
 }
 .mfc--action:hover {
   opacity: 1;
-}
-.mfc--action.mfc--fav {
-  filter: grayscale(1);
-  transition: 200ms;
-}
-.mfc--action.mfc--fav.mfc--isFav {
-  filter: grayscale(0);
 }
 .mfc--branchPoint ::-webkit-scrollbar {
   height: 10px;
@@ -217,12 +210,6 @@
   margin-bottom: 1em;
   position: relative;
   margin-left: 0.7em;
-}
-.mfc--swipesModal .mfc--swipe.mfc--isFav:before {
-  content: '⭐';
-  position: absolute;
-  top: 0;
-  left: -0.9em;
 }
 .mfc--swipesModal .mfc--swipe:hover {
   opacity: 1;
