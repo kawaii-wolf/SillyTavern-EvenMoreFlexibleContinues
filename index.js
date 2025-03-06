@@ -128,7 +128,6 @@ const buildSwipeDom = (mfc, el)=>{
             undoTrigger.title = 'Remove last continue';
             undoTrigger.addEventListener('pointerenter', onHover);
             undoTrigger.addEventListener('pointerleave', onUnhover);
-            /*
             undoTrigger.addEventListener('click', ()=>{
                 if (busy()) return;
                 log('[UNDO]');
@@ -162,7 +161,6 @@ const buildSwipeDom = (mfc, el)=>{
                 }
             });
             dom.append(undoTrigger);
-            */
         }
         const redoTrigger = document.createElement('span'); {
             redoTrigger.classList.add('mfc--redo');
