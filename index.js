@@ -128,6 +128,7 @@ const buildSwipeDom = (mfc, el)=>{
             undoTrigger.title = 'Remove last continue';
             undoTrigger.addEventListener('pointerenter', onHover);
             undoTrigger.addEventListener('pointerleave', onUnhover);
+            /*
             undoTrigger.addEventListener('click', ()=>{
                 if (busy()) return;
                 log('[UNDO]');
@@ -161,6 +162,7 @@ const buildSwipeDom = (mfc, el)=>{
                 }
             });
             dom.append(undoTrigger);
+            */
         }
         const redoTrigger = document.createElement('span'); {
             redoTrigger.classList.add('mfc--redo');
@@ -298,6 +300,7 @@ const buildSwipeDom = (mfc, el)=>{
             });
             dom.append(swipesTrigger);
         }
+        /*
         const cont = document.createElement('span'); {
             cont.classList.add('mfc--cont');
             cont.classList.add('mfc--action');
@@ -311,6 +314,7 @@ const buildSwipeDom = (mfc, el)=>{
             });
             dom.append(cont);
         }
+        */
     }
     return dom;
 };
