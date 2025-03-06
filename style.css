@@ -14,7 +14,7 @@
   bottom: 0.125em;
   left: 0.5em;
 }
-.mvc--isFav,.mfc--cont {
+.mfc--isFav,.mfc--cont {
   display: none !important;  
 }
 .mfc--root > .mfc--action:not(.mfc--swipes) {
