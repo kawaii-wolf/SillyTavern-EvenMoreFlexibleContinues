@@ -311,27 +311,6 @@ const buildSwipeDom = (mfc, el)=>{
             });
             dom.append(cont);
         }
-        const fav = document.createElement('span'); {
-            fav.classList.add('mfc--fav');
-            fav.classList.add('mfc--action');
-            fav.textContent = '⭐';
-            fav.title = 'Favorite this swipe';
-            fav.addEventListener('click', ()=>{
-                const mesId = Number(swipesTrigger.closest('[mesid]').getAttribute('mesid'));
-                const mes = chat[mesId];
-                if (!mes.swipe_info) {
-                    mes.swipe_info = [];
-                }
-                if (!mes.swipe_info[mes.swipe_id]) {
-                    mes.swipe_info[mes.swipe_id] = {};
-                }
-                const isFav = mes.swipe_info[mes.swipe_id].isFavorite;
-                mes.swipe_info[mes.swipe_id].isFavorite = !isFav;
-                updateFav(mesId);
-                saveChatDebounced();
-            });
-            dom.append(fav);
-        }
     }
     return dom;
 };
@@ -355,15 +334,7 @@ const makeSwipeDom = ()=>{
         } else if (!settings.buttonsBottom && el.querySelector('.mfc--root[data-mfc="bottom"]')) {
             el.querySelector('.mfc--root[data-mfc="bottom"]').remove();
         }
-        updateFav(el.getAttribute('mesid'));
     }
-};
-
-const updateFav = (mesId)=>{
-    const mes = chat[mesId];
-    const isFav = mes.swipe_info?.[mes.swipe_id]?.isFavorite ?? false;
-    const favButtons = [...document.querySelectorAll(`#chat .mes[mesid="${mesId}"] .mfc--fav`)];
-    favButtons.forEach(it=>it.classList[isFav ? 'add' : 'remove']('mfc--isFav'));
 };
 
 let patchid = 0;
@@ -476,7 +447,6 @@ const onSwipe = async(mesId)=>{
     const mes = chat[mesId];
     if (isGen) {
         // a vanilla swipe simply copies the previous swipe's `extra` object
-        // if the previous swipe was a favorite the new one will be marked as favorite, too...
         if (!mes.swipe_info) {
             mes.swipe_info = [];
         }
@@ -486,9 +456,7 @@ const onSwipe = async(mesId)=>{
         if (!mes.swipe_info[mes.swipe_id].extra) {
             mes.swipe_info[mes.swipe_id].extra = {};
         }
-        mes.swipe_info[mes.swipe_id].isFavorite = false;
     }
-    updateFav(mesId);
     if (mes.continueHistory) {
         let swipes = mes.continueHistory;
         let swipe;
@@ -525,9 +493,6 @@ const addSwipesButton = (mesIdx, isForced = false)=>{
                     const swipe = document.createElement('div'); {
                         swipe.classList.add('mfc--swipe');
                         swipe.classList.add('mes_text');
-                        if (mes.swipe_info?.[idx]?.isFavorite) {
-                            swipe.classList.add('mfc--isFav');
-                        }
                         if (idx == mes.swipe_id) {
                             swipe.classList.add('mfc--current');
                         }
@@ -570,26 +535,9 @@ const addSwipesButton = (mesIdx, isForced = false)=>{
 };
 
 const onChatChanged = ()=>{
-    // migrate swipe favorite from extra to swipe info
-    {
-        chat.forEach((mes,mesIdx)=>{
-            if (mes.swipe_info?.length) {
-                mes.swipe_info.forEach((swipe, swipeIdx)=>{
-                    if (swipe.extra && Object.prototype.hasOwnProperty.call(swipe.extra, 'isFavorite')) {
-                        log('[FAV->]', mesIdx, swipeIdx, swipe.extra.isFavorite);
-                        swipe.isFavorite = true;
-                        delete swipe.extra.isFavorite;
-                    }
-                });
-            }
-        });
-    }
     makeSwipeDom();
     addSwipesButtons();
 };
-
-
-
 
 eventSource.on(event_types.APP_READY, ()=>{
     const addSettings = () => {
@@ -622,7 +570,7 @@ eventSource.on(event_types.APP_READY, ()=>{
             settings.buttonsTop = top.checked;
             saveSettingsDebounced();
             makeSwipeDom();
-        });
+        }); 
 
         /**@type {HTMLInputElement} */
         const bot = document.querySelector('#mfc--buttonsBottom');
@@ -644,7 +592,7 @@ eventSource.on(event_types.APP_READY, ()=>{
     onChatChanged();
 
     eventSource.on(event_types.GENERATION_STARTED, async(...args)=>{log('GENERATION_STARTED', args);onGenerationStarted(...args);return;});
-    eventSource.on(event_types.GENERATION_STOPPED, async(...args)=>{log('GENERATION_STOPPED', args);onMessageDone(...args);return;});
+    eventSource.on(event_types.GENERATION_STOPPED, async(...args)=>{log('GENERATION_STOPPED', args);isListening = false;onMessageDone(...args);return;});
     eventSource.on(event_types.CHARACTER_MESSAGE_RENDERED, async(...args)=>{log('CHARACTER_MESSAGE_RENDERED', args);onMessageDone(...args);return;});
     eventSource.on(event_types.USER_MESSAGE_RENDERED, async(...args)=>{log('USER_MESSAGE_RENDERED', args);onMessageDone(...args);return;});
     eventSource.on(event_types.MESSAGE_EDITED, async(...args)=>{log('MESSAGE_EDITED', args);onMessageEdited(...args);return;});
