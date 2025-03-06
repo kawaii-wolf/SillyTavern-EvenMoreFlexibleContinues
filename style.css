@@ -20,6 +20,9 @@
 .last_mes .mfc--root > .mfc--action {
   display: inline-block;
 }
+.last_mes .mfc--root > .mfc--action[data-mfc="top"] {
+  font-size: 2em;
+}
 .mfc--hover {
   position: relative;
 }
