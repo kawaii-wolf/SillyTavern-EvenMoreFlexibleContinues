@@ -11,15 +11,14 @@ const no_opt = (...args) => { log('TEST',args); };
 eventSource.on(event_types.APP_READY, ()=>{
 
     let registeredEvents = {
-        'MESSAGE_SWIPED': no_opt,
-        'GENERATION_STARTED': no_opt,
-        'GENERATION_STOPPED': no_opt,
-        'CHARACTER_MESSAGE_RENDERED': no_opt,
-        'USER_MESSAGE_RENDERED': no_opt,
-        'MESSAGE_EDITED': no_opt,
-        'CHAT_CHANGED': no_opt,
-        'MESSAGE_DELETED': no_opt,
-        'MESSAGE_SWIPED': no_opt
+        GENERATION_STARTED: no_opt,
+        GENERATION_STOPPED: no_opt,
+        CHARACTER_MESSAGE_RENDERED: no_opt,
+        USER_MESSAGE_RENDERED: no_opt,
+        MESSAGE_EDITED: no_opt,
+        CHAT_CHANGED: no_opt,
+        MESSAGE_DELETED: no_opt,
+        MESSAGE_SWIPED: no_opt
     };
 
     for (const [e, f] in Object.entries(registeredEvents))
