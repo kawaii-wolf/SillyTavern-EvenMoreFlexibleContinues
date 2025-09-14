@@ -6,20 +6,20 @@ import { delay } from '../../../utils.js';
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
 
-const noopt = (...args) => { log('TEST',args); };
+const no_opt = (...args) => { log('TEST',args); };
 
 eventSource.on(event_types.APP_READY, ()=>{
 
     let registeredEvents = {
-        'MESSAGE_SWIPED': noopt,
-        'GENERATION_STARTED': noopt,
-        'GENERATION_STOPPED': noopt,
-        'CHARACTER_MESSAGE_RENDERED': noopt,
-        'USER_MESSAGE_RENDERED': noopt,
-        'MESSAGE_EDITED': noopt,
-        'CHAT_CHANGED': noopt,
-        'MESSAGE_DELETED': noopt,
-        'MESSAGE_SWIPED': noopt
+        'MESSAGE_SWIPED': no_opt,
+        'GENERATION_STARTED': no_opt,
+        'GENERATION_STOPPED': no_opt,
+        'CHARACTER_MESSAGE_RENDERED': no_opt,
+        'USER_MESSAGE_RENDERED': no_opt,
+        'MESSAGE_EDITED': no_opt,
+        'CHAT_CHANGED': no_opt,
+        'MESSAGE_DELETED': no_opt,
+        'MESSAGE_SWIPED': no_opt
     };
 
     for (e in registeredEvents)
