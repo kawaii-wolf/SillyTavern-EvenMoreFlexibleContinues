@@ -1,3 +1,5 @@
+
+/*
 @keyframes mfc--flash {
   0% {
     filter: invert(0);
@@ -162,8 +164,8 @@
   padding: 0;
 }
 .mfc--ctx-blocker {
-  /* backdrop-filter: blur(1px); */
-  /* background-color: rgba(0 0 0 / 10%); */
+  /* backdrop-filter: blur(1px); * /
+  /* background-color: rgba(0 0 0 / 10%); * /
   bottom: 0;
   left: 0;
   position: fixed;
@@ -229,3 +231,4 @@
 .mfc--swipesModal .mfc--swipe.mfc--current:hover {
   opacity: 1;
 }
+*/

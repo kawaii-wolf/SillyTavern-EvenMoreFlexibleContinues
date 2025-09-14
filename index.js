@@ -1,15 +1,22 @@
 import { Generate, callPopup, chat, eventSource, event_types, messageFormatting, saveChatConditional, saveChatDebounced, saveSettingsDebounced, substituteParams } from '../../../../script.js';
 import { extension_settings } from '../../../extensions.js';
 import { delay } from '../../../utils.js';
-import { ContextMenu } from './src/ContextMenu.js';
-import { MenuItem } from './src/MenuItem.js';
+//import { ContextMenu } from './src/ContextMenu.js';
+//import { MenuItem } from './src/MenuItem.js';
 
+const log = (...msg) => { console.log('[EMFC]', ...msg); }
+
+eventSource.on(event_types.APP_READY, ()=>{
+    log('Hello World');
+}
+
+/*
 
 
 
 const log = (...msg)=>console.log('[MFC]', ...msg);
 const busy = ()=>{
-    /**@type {HTMLElement} */
+    /**@type {HTMLElement} * /
     const el = document.querySelector('.mes_stop');
     return el.offsetHeight !== 0 || el.offsetWidth !== 0;
 };
@@ -615,7 +622,7 @@ eventSource.on(event_types.APP_READY, ()=>{
         `;
         $('#extensions_settings').append(html);
 
-        /**@type {HTMLInputElement} */
+        /**@type {HTMLInputElement} * /
         const top = document.querySelector('#mfc--buttonsTop');
         top.checked = settings.buttonsTop ?? true;
         top.addEventListener('click', ()=>{
@@ -624,7 +631,7 @@ eventSource.on(event_types.APP_READY, ()=>{
             makeSwipeDom();
         });
 
-        /**@type {HTMLInputElement} */
+        /**@type {HTMLInputElement} * /
         const bot = document.querySelector('#mfc--buttonsBottom');
         bot.checked = settings.buttonsBottom ?? true;
         bot.addEventListener('click', ()=>{
@@ -652,3 +659,4 @@ eventSource.on(event_types.APP_READY, ()=>{
     eventSource.on(event_types.MESSAGE_DELETED, async(...args)=>{log('MESSAGE_DELETED', args);return makeSwipeDom(...args);});
     eventSource.on(event_types.MESSAGE_SWIPED, async(...args)=>{log('MESSAGE_SWIPED', args);onSwipe(...args);return;});
 });
+*/
