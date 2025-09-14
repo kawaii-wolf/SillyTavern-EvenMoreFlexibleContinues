@@ -22,9 +22,9 @@ eventSource.on(event_types.APP_READY, ()=>{
         'MESSAGE_SWIPED': no_opt
     };
 
-    for (e in registeredEvents)
+    for (const [e, f] in Object.entries(registeredEvents)
     {
-        eventSource.on(event_types[e], async(...args) => { log(e, args); registeredEvents[e](...args); return; });
+        eventSource.on(event_types[e], async(...args) => { log(e, args); f(...args); return; });
     }
 
     log('Initilization Complete');
