@@ -8,7 +8,7 @@ const log = (...msg) => { console.log('[EMFC]', ...msg); }
 
 eventSource.on(event_types.APP_READY, ()=>{
     log('Hello World');
-}
+});
 
 /*
 
