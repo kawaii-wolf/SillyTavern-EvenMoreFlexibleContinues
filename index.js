@@ -6,25 +6,88 @@ import { delay } from '../../../utils.js';
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
 
-const no_opt = (...args) => { log('TEST',args); };
+const noopt = () => { };
 
+// load extension_settings
+let settings;
+const defaultSettings = { buttonsTop: true, buttonsBottom: true, hotkey: '' };
+function LoadSettings() {
+    if ( ! extension_settings.emfc )
+        extension_settings.emfc = {};
+    for (const [k, v] of Object.entries(defaultSettings))
+        if ( ! extension_settings.emfc[k] )
+            extension_settings.emfc[k] = v;
+    // settings = extension_settings.emfc;
+}
+
+// Render HTML settings
+const RenderSettings = () => {
+    const html = `
+    <div class="emfc--settings">
+        <div class="inline-drawer">
+            <div class="inline-drawer-toggle inline-drawer-header">
+                <b>Even More Flexible Continues</b>
+                <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+            </div>
+            <div class="inline-drawer-content" style="font-size:small;">
+                <label class="flex-container">
+                    <input type="checkbox" id="emfc--buttonsTop"> <span>Show buttons at the top of a message</span>
+                </label>
+                <label class="flex-container">
+                    <input type="checkbox" id="emfc--buttonsBottom"> <span>Show buttons at the bottom of a message</span>
+                </label>
+                <label for="emfc--refreshHotkey" class="flex-container"><span>Refresh Hotkey</span></label>
+                <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact"> <a href="https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values">Cheat Sheet</a>
+            </div>
+        </div>
+    </div>
+    `;
+    $('#extensions_settings').append(html);
+
+    const top = document.querySelector('#emfc--buttonsTop');
+    top.checked = settings.buttonsTop ?? true;
+    top.addEventListener('click', ()=>{
+        settings.buttonsTop = top.checked;
+        saveSettingsDebounced();
+        //makeSwipeDom();
+    });
+
+    const bot = document.querySelector('#emfc--buttonsBottom');
+    bot.checked = settings.buttonsBottom ?? true;
+    bot.addEventListener('click', ()=>{
+        settings.buttonsBottom = bot.checked;
+        saveSettingsDebounced();
+        //makeSwipeDom();
+    });
+
+    const hotkey_txt = document.querySelector('#emfc--refreshHotkey');
+    hotkey_txt.value = settings.hotkey ?? '';
+    hotkey_txt.addEventListener('change',()=>{
+        settings.hotkey = hotkey_txt.value;
+        saveSettingsDebounced();
+    });
+}
+
+
+// On application intialized, load settings and begin event registration.
 eventSource.on(event_types.APP_READY, ()=>{
 
+    LoadSettings();
+    RenderSettings();
+
     let registeredEvents = {
-        GENERATION_STARTED: no_opt,
-        GENERATION_STOPPED: no_opt,
-        CHARACTER_MESSAGE_RENDERED: no_opt,
-        USER_MESSAGE_RENDERED: no_opt,
-        MESSAGE_EDITED: no_opt,
-        CHAT_CHANGED: no_opt,
-        MESSAGE_DELETED: no_opt,
-        MESSAGE_SWIPED: no_opt
+        GENERATION_STARTED: noopt,
+        GENERATION_STOPPED: noopt,
+        CHARACTER_MESSAGE_RENDERED: noopt,
+        USER_MESSAGE_RENDERED: noopt,
+        MESSAGE_EDITED: noopt,
+        CHAT_CHANGED: noopt,
+        MESSAGE_DELETED: noopt,
+        MESSAGE_SWIPED: noopt
     };
 
     for (const [e, f] of Object.entries(registeredEvents))
-    {
         eventSource.on(event_types[e], async(...args) => { log(e, args); f(...args); return; });
-    }
 
     log('Initilization Complete');
 });
