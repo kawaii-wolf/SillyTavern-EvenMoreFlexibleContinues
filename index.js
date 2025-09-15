@@ -41,7 +41,7 @@ const RenderSettings = () => {
         </div>
     </div>
     `;
-    $('#extensions_settings').append(html);
+    document.querySelector('#extensions_settings').insertAdjacentHTML(html);
 
     const top = document.querySelector('#emfc--buttonsTop');
     top.checked = extension_settings.emfc.buttonsTop ?? true;
@@ -72,12 +72,17 @@ const RenderSettings = () => {
 
 
 const BuildButtonsFor = (chatElement, buttonOrientation) => {
-    log('building buttons for ',chatElement, buttonOrientation)
+    log('building buttons for ',chatElement, buttonOrientation);
+
+    const buttonSet = $('<div>'); {
+
+    }
+    return buttonSet;
 }
 
 const RenderButtonsAll = () => {
 
-    const chatElements = $('#chat .mes').toArray();
+    const chatElements = Array.from(document.querySelectorAll('#chat .mes'));
     for (const chatElement of chatElements){
         const chatElementTop = chatElement.querySelector('.name_text').parentElement;
         const chatElementBot = chatElement;
