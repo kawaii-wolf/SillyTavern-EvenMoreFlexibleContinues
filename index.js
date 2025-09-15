@@ -19,6 +19,10 @@ function LoadSettings() {
     for (const [k, v] of Object.entries(defaultSettings))
         if ( ! extension_settings.emfc[k] )
             extension_settings.emfc[k] = v;
+    log('loading settings','buttonsTop',extension_settings.emfc.buttonsTop);
+    log('loading settings','buttonsBottom',extension_settings.emfc.buttonsBottom);
+    log('loading settings','hotkey',extension_settings.emfc.hotkey);
+
     saveSettingsDebounced();
 
 }
