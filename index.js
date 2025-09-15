@@ -15,10 +15,9 @@ function LoadSettings() {
         extension_settings.emfc = {};
     for (const [k, v] of Object.entries(defaultSettings))
         if ( ! extension_settings.emfc[k] )
-        {
             extension_settings.emfc[k] = v;
-            log('settings','setting default for',k,'to',v);
-        }
+    saveSettingsDebounced();
+
 }
 
 // Render HTML settings
@@ -45,17 +44,21 @@ const RenderSettings = () => {
     `;
     $('#extensions_settings').append(html);
 
+    /**@type {HTMLInputElement} */
     const top = document.querySelector('#emfc--buttonsTop');
     top.checked = extension_settings.emfc.buttonsTop ?? true;
     top.addEventListener('click', ()=>{
+        log('change setting for','top',top.checked);
         extension_settings.emfc.buttonsTop = top.checked;
         saveSettingsDebounced();
         //makeSwipeDom();
     });
 
+    /**@type {HTMLInputElement} */
     const bot = document.querySelector('#emfc--buttonsBottom');
     bot.checked = extension_settings.emfc.buttonsBottom ?? true;
     bot.addEventListener('click', ()=>{
+        log('change setting for','bottom',bot.checked);
         extension_settings.emfc.buttonsBottom = bot.checked;
         saveSettingsDebounced();
         //makeSwipeDom();
@@ -64,6 +67,7 @@ const RenderSettings = () => {
     const hotkey_txt = document.querySelector('#emfc--refreshHotkey');
     hotkey_txt.value = extension_settings.emfc.hotkey ?? '';
     hotkey_txt.addEventListener('change',()=>{
+        log('change setting for','hotkey',hotkey_txt.value);
         extension_settings.emfc.hotkey = hotkey_txt.value;
         saveSettingsDebounced();
     });
