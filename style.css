@@ -1,6 +1,26 @@
 
+.emfc--root[data-emfc-orientation="bottom"] {
+  position: absolute;
+  bottom: 0.125em;
+  left: 0.5em;
+}
+
+.emfc--root > .emfc--action:not(.emfc--swipes) {
+  display: none;
+}
+
+.last_mes .emfc--root[data-emfc-orientation="top"] > .emfc--action {
+  font-size: 2em;
+}
+
+.last_mes .emfc--root > .emfc--action {
+  display: inline-block;
+}
+
+
+
 /*
-@keyframes mfc--flash {
+@keyframes emfc--flash {
   0% {
     filter: invert(0);
   }
@@ -11,33 +31,18 @@
     filter: invert(0);
   }
 }
-.mfc--root[data-mfc="bottom"] {
-  position: absolute;
-  bottom: 0.125em;
-  left: 0.5em;
-}
-.mfc--isFav,.mfc--cont,.mfc--fav {
-  display: none !important;  
-}
-.mfc--root > .mfc--action:not(.mfc--swipes) {
+
+
+.last_mes .emfc--root[data-emfc-orientation="top"] > .emfc--undo {
   display: none;
 }
-.last_mes .mfc--root > .mfc--action {
-  display: inline-block;
-}
-.last_mes .mfc--root[data-mfc="top"] > .mfc--action {
-  font-size: 2em;
-}
-.last_mes .mfc--root[data-mfc="top"] > .mfc--undo {
-  display: none;
-}
-.mfc--hover {
+.emfc--hover {
   position: relative;
 }
-.mfc--hover * {
+.emfc--hover * {
   opacity: 0.5;
 }
-.mfc--hover *.mfc--hoverOverlay {
+.emfc--hover *.emfc--hoverOverlay {
   opacity: 1;
   position: absolute;
   top: 0;
@@ -45,56 +50,56 @@
   right: 0;
   bottom: 0;
 }
-.mfc--hover *.mfc--hoverOverlay * {
+.emfc--hover *.emfc--hoverOverlay * {
   opacity: 1;
 }
-.mfc--flash {
+.emfc--flash {
   animation-name: flash;
   animation-duration: 500ms;
   animation-timing-function: linear;
   animation-delay: 0s;
   animation-iteration-count: 1;
 }
-.mfc--trigger {
+.emfc--trigger {
   display: inline-block;
   cursor: pointer;
 }
-.mfc--action {
+.emfc--action {
   display: inline-block;
   cursor: pointer;
   width: 1em;
   text-align: center;
   opacity: 0.75;
 }
-.mfc--action:hover {
+.emfc--action:hover {
   opacity: 1;
 }
-.mfc--branchPoint ::-webkit-scrollbar {
+.emfc--branchPoint ::-webkit-scrollbar {
   height: 10px;
 }
-.mfc--branchPoint ::-webkit-scrollbar-thumb {
+.emfc--branchPoint ::-webkit-scrollbar-thumb {
   border-top: 2px solid transparent;
 }
-.mfc--branchPoint > .mfc--header {
+.emfc--branchPoint > .emfc--header {
   background-color: #505050;
   cursor: pointer;
   text-align: center;
   opacity: 0.75;
 }
-.mfc--branchPoint > .mfc--header:hover {
+.emfc--branchPoint > .emfc--header:hover {
   opacity: 1;
 }
-.mfc--branchPoint > .mfc--carousel {
+.emfc--branchPoint > .emfc--carousel {
   display: none;
   flex: 0 0 100px;
   gap: 1em;
   justify-Content: flex-start;
   overflow-x: auto;
 }
-.mfc--branchPoint > .mfc--carousel.mfc--active {
+.emfc--branchPoint > .emfc--carousel.emfc--active {
   display: flex;
 }
-.mfc--branchPoint > .mfc--carousel > .mfc--child {
+.emfc--branchPoint > .emfc--carousel > .emfc--child {
   flex: 0 0 30%;
   cursor: pointer;
   width: 30%;
@@ -102,36 +107,36 @@
   font-size: smaller;
   opacity: 0.5;
 }
-.mfc--branchPoint > .mfc--carousel > .mfc--child:hover {
+.emfc--branchPoint > .emfc--carousel > .emfc--child:hover {
   opacity: 1;
 }
-.mfc--branchPoint > .mfc--carousel > .mfc--child.mfc--current {
+.emfc--branchPoint > .emfc--carousel > .emfc--child.emfc--current {
   border-color: blue;
 }
-.mfc--branchPoint > .mfc--carousel > .mfc--child > .mfc--header {
+.emfc--branchPoint > .emfc--carousel > .emfc--child > .emfc--header {
   font-style: italic;
   border-bottom: 1px solid #505050;
 }
-.mfc--branchPoint > .mfc--carousel > .mfc--child > .mfc--body {
+.emfc--branchPoint > .emfc--carousel > .emfc--child > .emfc--body {
   height: 100px;
   overflow-y: auto;
 }
-.mfc--ctx-blocker:has(.mfc--tree) {
+.emfc--ctx-blocker:has(.emfc--tree) {
   font-size: smaller;
 }
-.mfc--ctx-blocker:has(.mfc--tree) > .mfc--tree > .mfc--treeText {
+.emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree > .emfc--treeText {
   color: var(--SmartThemeQuoteColor);
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--active {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--active {
   opacity: 0.8;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--active:hover {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--active:hover {
   opacity: 1;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--active > .mfc--tree > .mfc--treeText {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--active > .emfc--tree > .emfc--treeText {
   color: var(--SmartThemeQuoteColor);
 }
-.mfc--ctx-blocker:has(.mfc--tree) > .mfc--tree {
+.emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree {
   --triggerTop: 0px;
   --triggerRight: 0px;
   position: absolute;
@@ -141,29 +146,29 @@
   max-height: calc(100vh - 1em - var(--triggerTop));
   overflow: auto;
 }
-.mfc--ctx-blocker:has(.mfc--tree) > .mfc--tree.mfc--flipV {
+.emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree.emfc--flipV {
   top: unset;
   bottom: calc(100vh - var(--triggerTop));
   max-height: calc(100vh - 1em - (100vh - var(--triggerTop)));
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--treeText {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--treeText {
   white-space: pre-line;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--treeText:hover {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--treeText:hover {
   text-decoration: dotted underline;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--tree {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--tree {
   font-size: 1em;
   cursor: default;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--tree .list-group-item {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--tree .list-group-item {
   cursor: default;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--tree > .mfc--children {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--tree > .emfc--children {
   margin: 0;
   padding: 0;
 }
-.mfc--ctx-blocker {
+.emfc--ctx-blocker {
   /* backdrop-filter: blur(1px); * /
   /* background-color: rgba(0 0 0 / 10%); * /
   bottom: 0;
@@ -173,44 +178,44 @@
   top: 0;
   z-index: 999;
 }
-.mfc--ctx-menu {
+.emfc--ctx-menu {
   position: absolute;
   overflow: visible;
   font-size: smaller;
 }
-.list-group .list-group-item.mfc--ctx-header {
+.list-group .list-group-item.emfc--ctx-header {
   font-weight: bold;
   cursor: default;
 }
-.mfc--ctx-item + .mfc--ctx-header {
+.emfc--ctx-item + .emfc--ctx-header {
   border-top: 1px solid;
 }
-.mfc--ctx-item {
+.emfc--ctx-item {
   position: relative;
 }
-.mfc--ctx-expander {
+.emfc--ctx-expander {
   border-left: 1px solid;
   margin-left: 1em;
   text-align: center;
   width: 2em;
 }
-.mfc--ctx-expander:hover {
+.emfc--ctx-expander:hover {
   font-weight: bold;
 }
-.mfc--ctx-sub-menu {
+.emfc--ctx-sub-menu {
   position: absolute;
   top: 0;
   left: 100%;
 }
 @media screen and (max-width: 1000px) {
-  .mfc--ctx-blocker {
+  .emfc--ctx-blocker {
     position: absolute;
   }
-  .list-group .list-group-item.mfc--ctx-item {
+  .list-group .list-group-item.emfc--ctx-item {
     padding: 1em;
   }
 }
-.mfc--swipesModal .mfc--swipe {
+.emfc--swipesModal .emfc--swipe {
   cursor: pointer;
   border: 1px solid var(--SmartThemeBorderColor);
   border-radius: 10px;
@@ -222,13 +227,13 @@
   position: relative;
   margin-left: 0.7em;
 }
-.mfc--swipesModal .mfc--swipe:hover {
+.emfc--swipesModal .emfc--swipe:hover {
   opacity: 1;
 }
-.mfc--swipesModal .mfc--swipe.mfc--current {
+.emfc--swipesModal .emfc--swipe.emfc--current {
   opacity: 0.75;
 }
-.mfc--swipesModal .mfc--swipe.mfc--current:hover {
+.emfc--swipesModal .emfc--swipe.emfc--current:hover {
   opacity: 1;
 }
 */
