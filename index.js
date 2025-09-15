@@ -49,7 +49,7 @@ const RenderSettings = () => {
         log('Setting change for','buttonsTop',top.checked);
         extension_settings.emfc.buttonsTop = top.checked;
         saveSettingsDebounced();
-        //makeSwipeDom();
+        RenderButtonsAll();
     });
 
     const bot = document.querySelector('#emfc--buttonsBottom');
@@ -58,7 +58,7 @@ const RenderSettings = () => {
         log('Setting change for','buttonsBottom',bot.checked);
         extension_settings.emfc.buttonsBottom = bot.checked;
         saveSettingsDebounced();
-        //makeSwipeDom();
+        RenderButtonsAll();
     });
 
     const hotkey_txt = document.querySelector('#emfc--refreshHotkey');
