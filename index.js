@@ -41,7 +41,7 @@ const RenderSettings = () => {
         </div>
     </div>
     `;
-    document.querySelector('#extensions_settings').insertAdjacentHTML(html);
+    document.querySelector('#extensions_settings').insertAdjacentHTML('beforeend',html);
 
     const top = document.querySelector('#emfc--buttonsTop');
     top.checked = extension_settings.emfc.buttonsTop ?? true;
