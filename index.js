@@ -75,7 +75,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
     log('building buttons for ',chatElement, buttonOrientation);
 
     const buttonSet = document.createElement('div'); {
-        buttonSet.classList.add('.emfc--root');
+        buttonSet.classList.add('emfc--root');
         buttonSet.setAttribute('data-emfc-orientation', buttonOrientation);
 
         const undoButton = document.createElement('span'); {
