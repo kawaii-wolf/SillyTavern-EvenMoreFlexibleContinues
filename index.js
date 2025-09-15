@@ -9,7 +9,6 @@ const log = (...msg) => { console.log('[EMFC]', ...msg); }
 const noopt = () => { };
 
 // load extension_settings
-let settings;
 const defaultSettings = { buttonsTop: true, buttonsBottom: true, hotkey: '' };
 function LoadSettings() {
     if ( ! extension_settings.emfc )
@@ -45,25 +44,25 @@ const RenderSettings = () => {
     $('#extensions_settings').append(html);
 
     const top = document.querySelector('#emfc--buttonsTop');
-    top.checked = settings.buttonsTop ?? true;
+    top.checked = extension_settings.emfc.buttonsTop ?? true;
     top.addEventListener('click', ()=>{
-        settings.buttonsTop = top.checked;
+        extension_settings.emfc.buttonsTop = top.checked;
         saveSettingsDebounced();
         //makeSwipeDom();
     });
 
     const bot = document.querySelector('#emfc--buttonsBottom');
-    bot.checked = settings.buttonsBottom ?? true;
+    bot.checked = extension_settings.emfc.buttonsBottom ?? true;
     bot.addEventListener('click', ()=>{
-        settings.buttonsBottom = bot.checked;
+        extension_settings.emfc.buttonsBottom = bot.checked;
         saveSettingsDebounced();
         //makeSwipeDom();
     });
 
     const hotkey_txt = document.querySelector('#emfc--refreshHotkey');
-    hotkey_txt.value = settings.hotkey ?? '';
+    hotkey_txt.value = extension_settings.emfc.hotkey ?? '';
     hotkey_txt.addEventListener('change',()=>{
-        settings.hotkey = hotkey_txt.value;
+        extension_settings.emfc.hotkey = hotkey_txt.value;
         saveSettingsDebounced();
     });
 }
