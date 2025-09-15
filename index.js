@@ -11,18 +11,11 @@ const noopt = () => { };
 // load extension_settings
 const defaultSettings = { buttonsTop: true, buttonsBottom: true, hotkey: '' };
 function LoadSettings() {
-    log('loading settings','buttonsTop',extension_settings.emfc.buttonsTop);
-    log('loading settings','buttonsBottom',extension_settings.emfc.buttonsBottom);
-    log('loading settings','hotkey',extension_settings.emfc.hotkey);
     if ( ! extension_settings.emfc )
         extension_settings.emfc = {};
     for (const [k, v] of Object.entries(defaultSettings))
-        if ( ! extension_settings.emfc[k] )
+        if ( extension_settings.emfc[k] == null )
             extension_settings.emfc[k] = v;
-    log('loading settings','buttonsTop',extension_settings.emfc.buttonsTop);
-    log('loading settings','buttonsBottom',extension_settings.emfc.buttonsBottom);
-    log('loading settings','hotkey',extension_settings.emfc.hotkey);
-
     saveSettingsDebounced();
 
 }
@@ -50,10 +43,6 @@ const RenderSettings = () => {
     </div>
     `;
     $('#extensions_settings').append(html);
-
-    log('loading settings','buttonsTop',extension_settings.emfc.buttonsTop);
-    log('loading settings','buttonsBottom',extension_settings.emfc.buttonsBottom);
-    log('loading settings','hotkey',extension_settings.emfc.hotkey);
 
     /**@type {HTMLInputElement} */
     const top = document.querySelector('#emfc--buttonsTop');
