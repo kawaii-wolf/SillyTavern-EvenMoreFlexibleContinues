@@ -47,6 +47,10 @@ const RenderSettings = () => {
     `;
     $('#extensions_settings').append(html);
 
+    log('loading settings','buttonsTop',extension_settings.emfc.buttonsTop);
+    log('loading settings','buttonsBottom',extension_settings.emfc.buttonsBottom);
+    log('loading settings','hotkey',extension_settings.emfc.hotkey);
+
     /**@type {HTMLInputElement} */
     const top = document.querySelector('#emfc--buttonsTop');
     top.checked = extension_settings.emfc.buttonsTop ?? true;
