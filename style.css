@@ -16,6 +16,16 @@
 .last_mes .emfc--root > .emfc--action {
   display: inline-block;
 }
+.emfc--action {
+  display: inline-block;
+  cursor: pointer;
+  width: 1em;
+  text-align: center;
+  opacity: 0.75;
+}
+.emfc--action:hover {
+  opacity: 1;
+}
 
 
 
@@ -63,16 +73,6 @@
 .emfc--trigger {
   display: inline-block;
   cursor: pointer;
-}
-.emfc--action {
-  display: inline-block;
-  cursor: pointer;
-  width: 1em;
-  text-align: center;
-  opacity: 0.75;
-}
-.emfc--action:hover {
-  opacity: 1;
 }
 .emfc--branchPoint ::-webkit-scrollbar {
   height: 10px;
