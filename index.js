@@ -15,7 +15,10 @@ function LoadSettings() {
         extension_settings.emfc = {};
     for (const [k, v] of Object.entries(defaultSettings))
         if ( ! extension_settings.emfc[k] )
+        {
             extension_settings.emfc[k] = v;
+            log('settings','setting default for',k,'to',v);
+        }
 }
 
 // Render HTML settings
