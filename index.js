@@ -6,7 +6,45 @@ import { delay } from '../../../utils.js';
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
 
-const noopt = () => { };
+
+///////////////////////////////////////////////////////////////////////////////////
+// Continue Logic
+
+// Generate metadata to hold continues in ST messages & update
+const InjectContinueDataToMsg = (mes) => {
+
+    log('message metadata',mes);
+
+    // If message has no history metadata or no data for current swipe, generate
+    if (!mes.continueHistory || !mes.continueHistory[mes.swipe_id ?? 0]) {
+        if (!mes.continueHistory) {
+            mes.continueHistory = (mes.swipes ?? [mes.mes]).map(it=>({
+                mes: it,
+                swipes: [],
+                parent: [],
+                active: null,
+            }));
+        } else if (!mes.continueHistory[mes.swipe_id ?? 0]) {
+            mes.continueHistory[mes.swipe_id ?? 0] = {
+                mes: mes.swipe_id === undefined ? mes.mes : mes.swipes[mes.swipe_id],
+                swipes: [],
+                parent: [],
+            };
+        }
+
+        // Save additional metadata
+        mes.continueSwipeId = mes.swipe_id ?? 0;
+        mes.continueSwipe = mes.continueHistory[mes.swipe_id ?? 0];
+        mes.continueHistory[mes.swipe_id ?? 0].active = [...mes.continueSwipe.parent, mes.continueSwipeId];
+    }
+
+    log('message metadata',mes);
+};
+
+
+
+///////////////////////////////////////////////////////////////////////////////////
+// UI & ST Work
 
 // load extension_settings
 const defaultSettings = { buttonsTop: true, buttonsBottom: true, hotkey: '' };
@@ -110,6 +148,12 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 // Renders buttons as appropriate/needed for all chat messaging
 const RenderButtonsAll = () => {
 
+    // Initialize/load metadata for each chat message
+    for (const mes of chat) {
+        InjectContinueDataToMsg(mes);
+    }
+
+    // Generate/remove top/bottom buttons depending on settings
     const chatElements = Array.from(document.querySelectorAll('#chat .mes'));
     for (const chatElement of chatElements){
         const chatElementTop = chatElement.querySelector('.name_text').parentElement;
@@ -131,6 +175,8 @@ const RenderButtonsAll = () => {
     }
 
 }
+
+const noopt = () => { };
 
 // On application intialized, load settings and begin event registration.
 eventSource.on(event_types.APP_READY, ()=>{
