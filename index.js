@@ -21,7 +21,7 @@ eventSource.on(event_types.APP_READY, ()=>{
         MESSAGE_SWIPED: no_opt
     };
 
-    for (const [e, f] in Object.entries(registeredEvents))
+    for (const [e, f] of Object.entries(registeredEvents))
     {
         eventSource.on(event_types[e], async(...args) => { log(e, args); f(...args); return; });
     }
