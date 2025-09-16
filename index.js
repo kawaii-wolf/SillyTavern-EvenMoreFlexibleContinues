@@ -212,7 +212,7 @@ eventSource.on(event_types.APP_READY, ()=>{
         },
     ];
 
-    for (const command in registeredCommands)
+    for (const command of registeredCommands)
         SlashCommandParser.addCommandObject(SlashCommand.fromProps(command));
 
     log('Initilization Complete');
