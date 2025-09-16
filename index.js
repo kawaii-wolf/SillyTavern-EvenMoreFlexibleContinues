@@ -8,7 +8,7 @@ import { ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument } from '
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
 
-const chatDump = () => { log(chat); }
+const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
 
 
 ///////////////////////////////////////////////////////////////////////////////////
