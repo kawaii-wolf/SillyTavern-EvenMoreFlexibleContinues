@@ -17,8 +17,6 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
 // Generate metadata to hold continues in ST messages & update
 const InjectContinueDataToMsg = (mes) => {
 
-    log('message metadata',mes);
-
     // If message has no history metadata or no data for current swipe, generate
     if (!mes.continueHistory || !mes.continueHistory[mes.swipe_id ?? 0]) {
         if (!mes.continueHistory) {
@@ -41,9 +39,33 @@ const InjectContinueDataToMsg = (mes) => {
         mes.continueSwipe = mes.continueHistory[mes.swipe_id ?? 0];
         mes.continueHistory[mes.swipe_id ?? 0].active = [...mes.continueSwipe.parent, mes.continueSwipeId];
     }
-
-    log('message metadata',mes);
 };
+
+// State variables, ignore for now
+let isListening = false;
+let startMes;
+
+
+// on GENERATION_STARTED event handler.
+const onGenerationStarted = async(type, namedArgs, dryRun) => {
+    // Ignore dry runs and types not of: continue, normal, or swipe
+    if (dryRun || !['continue', 'normal', 'swipe'].includes(type)) return;
+
+    const mes = chat.slice(-1)[0];
+    log("on GEN", "pre-inject", mes);
+    InjectContinueDataToMsg(mes);
+    log("on GEN", "post-inject", mes);
+
+    if (type == 'continue') {
+        isListening = true;
+        startMes = mes.mes;
+    } else if (type == 'swipe') {
+        isListening = true;
+        startMes = '';
+    }
+};
+
+
 
 
 
@@ -190,7 +212,7 @@ eventSource.on(event_types.APP_READY, ()=>{
     RenderButtonsAll();
 
     let registeredEvents = {
-        GENERATION_STARTED: noopt,
+        GENERATION_STARTED: onGenerationStarted,
         GENERATION_STOPPED: noopt,
         CHARACTER_MESSAGE_RENDERED: noopt,
         USER_MESSAGE_RENDERED: noopt,
