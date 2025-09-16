@@ -45,16 +45,14 @@ const InjectContinueDataToMsg = (mes) => {
 let isListening = false;
 let startMes;
 
-
 // on GENERATION_STARTED event handler.
 const onGenerationStarted = async(type, namedArgs, dryRun) => {
-    // Ignore dry runs and types not of: continue, normal, or swipe
-    if (dryRun || !['continue', 'normal', 'swipe'].includes(type)) return;
+    // Ignore dry runs and types not of: continue, swipe
+    if (dryRun || !['continue', 'swipe'].includes(type)) return;
 
+    // Grab the latest message and update metadata
     const mes = chat.slice(-1)[0];
-    log("on GEN", "pre-inject", mes);
     InjectContinueDataToMsg(mes);
-    log("on GEN", "post-inject", mes);
 
     if (type == 'continue') {
         isListening = true;
@@ -66,6 +64,45 @@ const onGenerationStarted = async(type, namedArgs, dryRun) => {
 };
 
 
+let patchid = 0;
+const onMessageDone = async(mesIdx)=>{
+    if(mesIdx)
+        patchid=mesIdx;
+    else
+        mesIdx=patchid;
+
+    // Handle Swipes
+    // addSwipesButton(mesIdx, true);
+    RenderButtonsAll();
+
+    const mes = chat[mesIdx];
+    insertContinueData(mes);
+    if (!isListening) return;
+    if (mes.mes == startMes) return;
+    if (mes.mes == '...') return;
+    isListening = false;
+    log(mes.mes, mes);
+    // eslint-disable-next-line no-unused-vars
+    if (startMes == '') {
+        mes.continueHistory[mes.swipe_id ?? 0].mes = mes.mes;
+    } else {
+        const [_, ...rest] = mes.mes.split(startMes);
+        const newMes = rest.join(startMes);
+        const swipe = {
+            mes: newMes,
+            swipes: [],
+            parent: [...mes.continueSwipe.parent, mes.continueSwipeId],
+        };
+        let swipes = mes.continueHistory;
+        swipe.parent.forEach(it=>swipes = swipes[it].swipes);
+        swipes.push(swipe);
+        mes.continueSwipe = swipe;
+        mes.continueSwipeId = swipes.length - 1;
+        mes.continueHistory[mes.swipe_id ?? 0].active = [...mes.continueSwipe.parent, mes.continueSwipeId];
+        log(mes);
+    }
+    RenderButtonsAll();
+};
 
 
 
@@ -213,9 +250,9 @@ eventSource.on(event_types.APP_READY, ()=>{
 
     let registeredEvents = {
         GENERATION_STARTED: onGenerationStarted,
-        GENERATION_STOPPED: noopt,
-        CHARACTER_MESSAGE_RENDERED: noopt,
-        USER_MESSAGE_RENDERED: noopt,
+        GENERATION_STOPPED: onMessageDone,
+        CHARACTER_MESSAGE_RENDERED: onMessageDone,
+        USER_MESSAGE_RENDERED: onMessageDone,
         MESSAGE_EDITED: noopt,
         CHAT_CHANGED: noopt,
         MESSAGE_DELETED: noopt,
