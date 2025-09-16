@@ -1,10 +1,14 @@
 import { Generate, callPopup, chat, eventSource, event_types, messageFormatting, saveChatConditional, saveChatDebounced, saveSettingsDebounced, substituteParams } from '../../../../script.js';
 import { extension_settings } from '../../../extensions.js';
 import { delay } from '../../../utils.js';
-//import { ContextMenu } from './src/ContextMenu.js';
-//import { MenuItem } from './src/MenuItem.js';
+
+import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.js';
+import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
+import { ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument } from '../../../slash-commands/SlashCommandArgument.js';
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
+
+const chatDump = () => { log(chat); }
 
 
 ///////////////////////////////////////////////////////////////////////////////////
@@ -178,7 +182,7 @@ const RenderButtonsAll = () => {
 
 const noopt = () => { };
 
-// On application intialized, load settings and begin event registration.
+// On application intialized, load settings and begin event/command registration.
 eventSource.on(event_types.APP_READY, ()=>{
 
     LoadSettings();
@@ -198,6 +202,18 @@ eventSource.on(event_types.APP_READY, ()=>{
 
     for (const [e, f] of Object.entries(registeredEvents))
         eventSource.on(event_types[e], async(...args) => { log(e, args); f(...args); });
+
+    let registeredCommands = [
+        {
+            name: "emfc-dump",
+            callback: chatDump,
+            helpString: "Debug object dump of all chat message objects",
+            returns: "See console log"
+        },
+    ];
+
+    for (const command in registeredCommands)
+        SlashCommandParser.addCommandObject(SlashCommand.fromProps(command));
 
     log('Initilization Complete');
 });
