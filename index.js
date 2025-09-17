@@ -96,12 +96,12 @@ const onGenerationStopped = async()=>{
 
 // on click/command to undo
 const onUndo = () => {
-
+    log('undo');
 }
 
 // on click/command to set continue position (cotinue history)
 const onSetHead = (swipe_id, continue_head) => {
-
+    log("setHead", swipe_id, continue_head);
 }
 
 
@@ -260,7 +260,28 @@ eventSource.on(event_types.APP_READY, ()=>{
             name: "emfc-dump",
             callback: chatDump,
             helpString: "Debug object dump of all chat message objects",
-            returns: "See console log"
+        },
+        {
+            name: "emfc-undo",
+            callback: onUndo,
+            helpString: "Undo last continue",
+        },
+        {
+            name: "emfc-sethead",
+            callback: onSetHead,
+            helpString: "Undo last continue",
+            unnamedArgumentList: [
+                SlashCommandArgument.fromProps({
+                    description: "swipe_id",
+                    typeList: [ARGUMENT_TYPE.STRING],
+                    isRequired: true,
+                }),
+                SlashCommandArgument.fromProps({
+                    description: "continue_head",
+                    typeList: [ARGUMENT_TYPE.STRING],
+                    isRequired: true,
+                }),
+            ]
         },
     ];
 
