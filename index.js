@@ -79,61 +79,20 @@ let startMes;
 
 // on GENERATION_STARTED event handler.
 const onGenerationStarted = async(type, namedArgs, dryRun) => {
+
+    chatDump();
+    log('test!!!')
+
     // Ignore dry runs and types not of: continue, swipe
     if (dryRun || !['continue', 'swipe'].includes(type)) return;
 
     // Grab the latest message and update metadata
     const mes = chat.slice(-1)[0];
-    InjectContinueDataToMsg(mes);
-
-    if (type == 'continue') {
-        isListening = true;
-        startMes = mes.mes;
-    } else if (type == 'swipe') {
-        isListening = true;
-        startMes = '';
-    }
 };
 
 
-let patchid = 0;
 const onMessageDone = async(mesIdx)=>{
-    if(mesIdx)
-        patchid=mesIdx;
-    else
-        mesIdx=patchid;
 
-    // Handle Swipes
-    // addSwipesButton(mesIdx, true);
-    RenderButtonsAll();
-
-    const mes = chat[mesIdx];
-    insertContinueData(mes);
-    if (!isListening) return;
-    if (mes.mes == startMes) return;
-    if (mes.mes == '...') return;
-    isListening = false;
-    log(mes.mes, mes);
-    // eslint-disable-next-line no-unused-vars
-    if (startMes == '') {
-        mes.continueHistory[mes.swipe_id ?? 0].mes = mes.mes;
-    } else {
-        const [_, ...rest] = mes.mes.split(startMes);
-        const newMes = rest.join(startMes);
-        const swipe = {
-            mes: newMes,
-            swipes: [],
-            parent: [...mes.continueSwipe.parent, mes.continueSwipeId],
-        };
-        let swipes = mes.continueHistory;
-        swipe.parent.forEach(it=>swipes = swipes[it].swipes);
-        swipes.push(swipe);
-        mes.continueSwipe = swipe;
-        mes.continueSwipeId = swipes.length - 1;
-        mes.continueHistory[mes.swipe_id ?? 0].active = [...mes.continueSwipe.parent, mes.continueSwipeId];
-        log(mes);
-    }
-    RenderButtonsAll();
 };
 
 
