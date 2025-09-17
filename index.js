@@ -30,10 +30,10 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
  *             {                                   // - mes holds generated text fragment for a continue
  *                 mes: "generated continue text"  // - each continue adds a child
  *                 continues: [...]                // - each regen adds a sibling
- *             }                                   // Top level is base for each swipe
+ *             }                                   // - Top level is base for each swipe
  *         ],
- *         continue_head: [ 0, 1, 2, ...]          // pointer head for current mes. Traverse continues array to derive msg
- *     }, ...
+ *         continue_head: [[ 0, 1, 2, ...], ...]   // pointer heads for current mes (one for each swipe).
+ *     }, ...                                      // - Traverse continues array to derive msg
  * ]
  *
  * Basic Operations
@@ -41,60 +41,68 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
  * - New (normal) generations start with an empty continue tree
  * - New (swipe) generations add to the base level of the continue tree
  * - New (continue) generations add a child to the location at the current head
- * - Regens operations move the head one level up to add a new sibling via (continue)
+ * - Undo moves the head one level up.
+ * - Regens performs an undo to add a new sibling via (continue) generation
  * - History use move the head to the appropriate node within the continue tree and update mes/swipes accordingly
  * - Edit - TBD
  */
 
-// Generate metadata to hold continues in ST messages & update
-const InjectContinueDataToMsg = (mes) => {
-
-    // If message has no history metadata or no data for current swipe, generate
-    if (!mes.continueHistory || !mes.continueHistory[mes.swipe_id ?? 0]) {
-        if (!mes.continueHistory) {
-            mes.continueHistory = (mes.swipes ?? [mes.mes]).map(it=>({
-                mes: it,
-                swipes: [],
-                parent: [],
-                active: null,
-            }));
-        } else if (!mes.continueHistory[mes.swipe_id ?? 0]) {
-            mes.continueHistory[mes.swipe_id ?? 0] = {
-                mes: mes.swipe_id === undefined ? mes.mes : mes.swipes[mes.swipe_id],
-                swipes: [],
-                parent: [],
-            };
-        }
-
-        // Save additional metadata
-        mes.continueSwipeId = mes.swipe_id ?? 0;
-        mes.continueSwipe = mes.continueHistory[mes.swipe_id ?? 0];
-        mes.continueHistory[mes.swipe_id ?? 0].active = [...mes.continueSwipe.parent, mes.continueSwipeId];
-    }
-};
-
-// State variables, ignore for now
-let isListening = false;
-let startMes;
-
 // on GENERATION_STARTED event handler.
 const onGenerationStarted = async(type, namedArgs, dryRun) => {
 
-    chatDump();
-    log('test!!!')
-
-    // Ignore dry runs and types not of: continue, swipe
-    if (dryRun || !['continue', 'swipe'].includes(type)) return;
+    // Ignore dry runs and types not of: continue, swipe, undefined (normal gen)
+    if (dryRun || !['continue', 'swipe', undefined].includes(type)) return;
 
     // Grab the latest message and update metadata
-    const mes = chat.slice(-1)[0];
+    const message = chat.slice(-1)[0];
+
+    // Continues not available to user messages
+    if (message.is_user) {
+        log('onGenerationStarted','aborted','is_user is true')
+        return;
+    }
+
+    if (type === undefined)
+    {   // New message, initialize EMFC metadata to message
+
+        message.continues = [ { mes: '', continues: [] } ];
+        message.continues_head = [ [] ];
+    }
+    else if (type == 'swipe')
+    {   // New swipe. Push swipe metadata to root continues.
+
+        message.continues.push( { mes: '', continues: [] } );
+        message.continues_head.push( [] );
+    }
+    else if (type == 'continue')
+    {   // Continue. Traverse continues and push metadata as a child to the current head
+
+        let ptr = message.continues[message.swipe_id];
+        for (let step of message.continues_head[message.swipe_id])
+            ptr = ptr.continues[step];
+        message.continues_head[message.swipe_id].push(ptr.continues.length)
+        ptr.continues.push( { mes: '', continues: [] } );
+    }
 };
 
+// on GENERATION_STOPPED + related event handlers for finishing/terminating generation events
+const onGenerationStopped = async()=>{
 
-const onMessageDone = async(mesIdx)=>{
+    // Grab the latest message and update metadata
+    const message = chat.slice(-1)[0];
 
+    log('GEN STOPPED',message);
 };
 
+// on click/command to undo
+const onUndo = () => {
+
+}
+
+// on click/command to set continue position (cotinue history)
+const onSetHead = (swipe_id, continue_head) => {
+
+}
 
 
 ///////////////////////////////////////////////////////////////////////////////////
@@ -240,9 +248,9 @@ eventSource.on(event_types.APP_READY, ()=>{
 
     let registeredEvents = {
         GENERATION_STARTED: onGenerationStarted,
-        GENERATION_STOPPED: onMessageDone,
-        CHARACTER_MESSAGE_RENDERED: onMessageDone,
-        USER_MESSAGE_RENDERED: onMessageDone,
+        GENERATION_STOPPED: onGenerationStopped,
+        CHARACTER_MESSAGE_RENDERED: onGenerationStopped,
+        USER_MESSAGE_RENDERED: onGenerationStopped,
         MESSAGE_EDITED: noopt,
         CHAT_CHANGED: noopt,
         MESSAGE_DELETED: noopt,
