@@ -14,6 +14,38 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
 ///////////////////////////////////////////////////////////////////////////////////
 // Continue Logic
 
+/**
+ *
+ * (adjusted) chat object structure
+ *
+ * [
+ *     {
+ *         // Existing
+ *         is_user: false,                         // Only act on non-user generated content
+ *         mes: "Full chat string",                // Current Full text string to be rendered. Should match swipes when updated
+ *         swipes: ["Base String per swipe", ...], // Full text strings per swipe. Should match mes for swipe_id when updated
+ *         swipe_id: 0,                            // Index of swipes for current swipe.
+ *         // Added by EMFC
+ *         continues: [                            // Tree root for recursive {mes,continues} objects
+ *             {                                   // - mes holds generated text fragment for a continue
+ *                 mes: "generated continue text"  // - each continue adds a child
+ *                 continues: [...]                // - each regen adds a sibling
+ *             }                                   // Top level is base for each swipe
+ *         ],
+ *         continue_head: [ 0, 1, 2, ...]          // pointer head for current mes. Traverse continues array to derive msg
+ *     }, ...
+ * ]
+ *
+ * Basic Operations
+ * - Set the head within onGenerationStarted for the location to write
+ * - New (normal) generations start with an empty continue tree
+ * - New (swipe) generations add to the base level of the continue tree
+ * - New (continue) generations add a child to the location at the current head
+ * - Regens operations move the head one level up to add a new sibling via (continue)
+ * - History use move the head to the appropriate node within the continue tree and update mes/swipes accordingly
+ * - Edit - TBD
+ */
+
 // Generate metadata to hold continues in ST messages & update
 const InjectContinueDataToMsg = (mes) => {
 
