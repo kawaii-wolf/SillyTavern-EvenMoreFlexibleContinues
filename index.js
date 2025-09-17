@@ -209,11 +209,6 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 // Renders buttons as appropriate/needed for all chat messaging
 const RenderButtonsAll = () => {
 
-    // Initialize/load metadata for each chat message
-    for (const mes of chat) {
-        InjectContinueDataToMsg(mes);
-    }
-
     // Generate/remove top/bottom buttons depending on settings
     const chatElements = Array.from(document.querySelectorAll('#chat .mes'));
     for (const chatElement of chatElements){
