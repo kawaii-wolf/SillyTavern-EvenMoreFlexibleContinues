@@ -145,7 +145,7 @@ const onGenerationStopped = async(message_id)=>{
 };
 
 // on click/command to undo. set the last arg to true to skip emits
-const onUndo = (...args /* , skip_emit = false */) => {
+const onUndo = async (...args /* , skip_emit = false */) => {
 
     // TODO: Validate position for deleted messages.
     // TODO: Validate metadata exists
@@ -169,22 +169,72 @@ const onUndo = (...args /* , skip_emit = false */) => {
 
     ReRenderLastMessage();
 
-    if(skipEmit) return;
-
-    eventSource.emit(event_types.MESSAGE_EDITED, generationDetails.message_id)
+    if(!skipEmit)
+        eventSource.emit(event_types.MESSAGE_EDITED, generationDetails.message_id);
 }
 
-// on click/command to undo
-const onRegen = () => {
+// on click/command to regen
+const onRegen = async () => {
     log('regen');
+
+    // Undo & continue
     onUndo(true);
-
-
+    await Generate('continue');
 }
 
 // on click/command to set continue position (cotinue history)
-const onSetHead = (_, swipe_id, continues_head) => {
-    log("setHead", "[", swipe_id, "|", continues_head, "]");
+const onSetHead = (_, head) => {
+
+    // Test for valid formatting
+    if (!head.match(/^[0-9]+(\s*,\s*[0-9]+)*$/))
+    {
+        log("setHead invalid formatting: ", head);
+        return;
+    }
+
+    // Test for valid parsing
+    let target;
+    try // Parse head for valid format: [swipe_id, ...continues_head]
+    {
+        target = JSON.parse("[" + head + "]");
+    } catch (error) { log("setHead unable to parse:", head); return; }
+
+    // Validate target values
+
+    if (target.length == 0) return;
+
+    const message = chat[chat.length - 1];
+    const swipe_id = Array.shift(target);
+    if (swipe_id < 0 || swipe_id >= message.swipes.length)
+    {
+        log("setHead swipe_id too high,",swipe_id, "not within 0 -", message.swipes.length);
+        return;
+    }
+
+    // Step through and validate each index in target is valid
+
+    let ptr = message.continues[generationDetails.swipe_id];
+    for (let branch of target)
+    {
+        if (branch < 0 || branch >= ptr.continues.length)
+        {
+            log("setHead index ", branch, "of", target, "too high");
+            return;
+        }
+        ptr = ptr.continues[branch];
+    }
+
+    // Okay, head is valid, overwrite and apply.
+    message.continues_head = target;
+
+    ptr = message.continues[generationDetails.swipe_id];
+    for (let branch of message.continues_head[generationDetails.swipe_id])
+        ptr = ptr.continues[branch];
+    message.mes = ptr.mes;
+
+    ReRenderLastMessage();
+
+    eventSource.emit(event_types.MESSAGE_EDITED, generationDetails.message_id);
 }
 
 
@@ -377,7 +427,7 @@ eventSource.on(event_types.APP_READY, ()=>{
         {
             name: "emfc-sethead",
             callback: onSetHead,
-            helpString: "Undo last continue",
+            helpString: "Sets continue head for the current/last message. Must be a string of: 'swipe_id,continues ...' ex: '0' or '0,0,1'",
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
                     description: "json array for continues_head: '[swipe_id, continue_index, continue_index, ...]'",
