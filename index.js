@@ -150,7 +150,7 @@ const onUndo = () => {
     // TODO: Validate position for deleted messages.
     // TODO: Validate metadata exists
 
-    args = ArgumentsToArray(arguments);
+    args = [].slice.apply(arguments);
     log('undo',args);
 
     let skipEmit = false;
