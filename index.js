@@ -58,6 +58,9 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
  * - Regens performs an undo to add a new sibling via (continue) generation
  * - History use move the head to the appropriate node within the continue tree and update mes/swipes accordingly
  * - Edit - TBD
+ *
+ * Notes:
+ * - Unless edited, a parent mes in continues will be a prefix to all children
  */
 
 // Save generation details from onGenerationStarted
@@ -142,33 +145,44 @@ const onGenerationStopped = async(message_id)=>{
 };
 
 // on click/command to undo
-const onUndo = () => {
-    log('undo', 'gen metadata: ', generationDetails);
-    log('undo', 'chat: ', chat);
-    log('undo', 'current message: ', chat[generationDetails.message_id]);
+const onUndo = (skipEmit = false) => {
 
-    log('undo start', chat[generationDetails.message_id].continue_head);
+    // TODO: Validate position for deleted messages.
+    // TODO: Validate metadata exists
 
-    chat[generationDetails.message_id].continues_head[generationDetails.swipe_id].pop();
+    log('undo',skipEmit);
+    if (! skipEmit) log('undo');
 
-    let ptr = chat[generationDetails.message_id].continues[generationDetails.swipe_id];
-    for (let branch of chat[generationDetails.message_id].continues_head[generationDetails.swipe_id])
+    const message = chat[generationDetails.message_id];
+
+    // Cannot undo at the base of message.
+    if (message.continues_head.length == 0) return;
+
+    // Pop the head pointer, moving to the parent continue
+    message.continues_head[generationDetails.swipe_id].pop();
+
+    // Set the current message to the head's message and rerender.
+    let ptr = message.continues[generationDetails.swipe_id];
+    for (let branch of message.continues_head[generationDetails.swipe_id])
         ptr = ptr.continues[branch];
-    chat[generationDetails.message_id].mes = ptr.mes;
+    message.mes = ptr.mes;
 
     ReRenderLastMessage();
 
-    log('undo ended', chat[generationDetails.message_id].continue_head);
+    if(skipEmit) return;
+    // TODO: Emit events
 }
 
 // on click/command to undo
 const onRegen = () => {
     log('regen');
+
+
 }
 
 // on click/command to set continue position (cotinue history)
-const onSetHead = (_, swipe_id, continue_head) => {
-    log("setHead", "[", swipe_id, "|", continue_head, "]");
+const onSetHead = (_, swipe_id, continues_head) => {
+    log("setHead", "[", swipe_id, "|", continues_head, "]");
 }
 
 
@@ -364,7 +378,7 @@ eventSource.on(event_types.APP_READY, ()=>{
             helpString: "Undo last continue",
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
-                    description: "json array for continue_head: '[swipe_id, continue_index, continue_index, ...]'",
+                    description: "json array for continues_head: '[swipe_id, continue_index, continue_index, ...]'",
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: true,
                 })
