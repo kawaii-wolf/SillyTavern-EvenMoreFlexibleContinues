@@ -116,6 +116,8 @@ const onGenerationStopped = async(message_id)=>{
     else if (generationDetails.type == 'continue')
     {   // Continue. Traverse continues and push metadata as the last child to the current head
 
+        log("continue: ", message.mes);
+
         let ptr = message.continues[message.swipe_id];
         for (let branch of message.continues_head[message.swipe_id])
             ptr = ptr.continues[branch];
