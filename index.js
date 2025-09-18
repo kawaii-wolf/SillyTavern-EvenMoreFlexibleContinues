@@ -121,6 +121,10 @@ const onGenerationStopped = async(message_id)=>{
         let ptr = message.continues[message.swipe_id];
         for (let branch of message.continues_head[message.swipe_id])
             ptr = ptr.continues[branch];
+
+        // No new messaging, skip this iteration
+        if (message.mes == ptr.mes) return;
+
         message.continues_head[message.swipe_id].push(ptr.continues.length)
         ptr.continues.push( { mes: message.mes, continues: [] } );
     }
