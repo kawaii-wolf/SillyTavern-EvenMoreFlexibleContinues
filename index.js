@@ -63,6 +63,12 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
  * - Unless edited, a parent mes in continues will be a prefix to all children
  */
 
+/**
+ * NOTES:
+ *   generateQuietPrompt @ https://docs.sillytavern.app/for-contributors/writing-extensions/
+ *
+ */
+
 // Save generation details from onGenerationStarted
 const generationDetails = {
     type: null,
@@ -179,7 +185,8 @@ const onRegen = async () => {
 
     // Undo & continue
     onUndo(true);
-    await Generate('continue');
+    $('#option_continue').trigger('click');
+    //await Generate('continue');
 }
 
 // on click/command to set continue position (cotinue history)
