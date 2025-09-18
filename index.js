@@ -84,6 +84,8 @@ const onGenerationStarted = async(type, namedArgs, dryRun) => {
         message.continues_head[message.swipe_id].push(ptr.continues.length)
         ptr.continues.push( { mes: '', continues: [] } );
     }
+
+    saveChatDebounced();
 };
 
 // on GENERATION_STOPPED + related event handlers for finishing/terminating generation events
