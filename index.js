@@ -1,10 +1,12 @@
-import { Generate, callPopup, chat, eventSource, event_types, messageFormatting, saveChatConditional, saveChatDebounced, saveSettingsDebounced, substituteParams } from '../../../../script.js';
+import { Generate, callPopup, chat, messageFormatting, saveChatConditional, saveChatDebounced, saveSettingsDebounced, substituteParams } from '../../../../script.js';
 import { extension_settings } from '../../../extensions.js';
 import { delay } from '../../../utils.js';
 
 import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.js';
 import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import { ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument } from '../../../slash-commands/SlashCommandArgument.js';
+
+const { eventSource, event_types } = SillyTavern.getContext();
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
 
@@ -84,13 +86,9 @@ const onGenerationStopped = async(message_id)=>{
 
     log ("Stopping ", generationDetails, message_id);
 
-    return;
 
     // Grab the latest message and update metadata
-    //const message = chat.slice(-1)[0];
-
-//    let message = chat.slice(-1)[0];
-    let message = chat[chat.length -1];
+    const message = chat[0];
 
     while ( message.continues === undefined ) {
         log ("Waiting on continues data.")
