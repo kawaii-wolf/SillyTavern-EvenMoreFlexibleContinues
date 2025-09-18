@@ -3,7 +3,7 @@
 const {
     eventSource, event_types,
     extensionSettings, saveSettingsDebounced,
-    chat,
+    chat, Generate,
     messageFormatting, substituteParams,
     delay,
     SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument
