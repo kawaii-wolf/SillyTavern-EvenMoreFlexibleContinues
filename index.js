@@ -135,9 +135,13 @@ const onGenerationStopped = async(message_id)=>{
 
 // on click/command to undo
 const onUndo = () => {
-    log('undo started', chat[generationDetails.message_id].continue_head);
-    chat[generationDetails.message_id].continue_head[generationDetails.swipe_id].pop();
-    log('undo ended', chat[generationDetails.message_id].continue_head);
+    log('undo started', 'gen metadata: ', generationDetails);
+    log('undo started', 'chat: ', chat);
+    log('undo started', 'current message: ', chat[generationDetails.message_id]);
+
+    //log('undo start', chat[generationDetails.message_id].continue_head);
+    //chat[generationDetails.message_id].continue_head[generationDetails.swipe_id].pop();
+    //log('undo ended', chat[generationDetails.message_id].continue_head);
 }
 
 // on click/command to undo
