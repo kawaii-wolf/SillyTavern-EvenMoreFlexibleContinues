@@ -85,7 +85,7 @@ const onGenerationStarted = async(type, namedArgs, dryRun) => {
         ptr.continues.push( { mes: '', continues: [] } );
     }
 
-    saveChatDebounced();
+    log("OK, Started,", message, chat);
 };
 
 // on GENERATION_STOPPED + related event handlers for finishing/terminating generation events
