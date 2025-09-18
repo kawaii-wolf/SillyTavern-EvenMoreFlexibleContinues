@@ -1,9 +1,10 @@
-//import { Generate, callPopup, messageFormatting, saveChatConditional, saveChatDebounced, substituteParams } from '../../../../script.js';
+//import { Generate, callPopup, saveChatConditional, saveChatDebounced } from '../../../../script.js';
 
 const {
     eventSource, event_types,
     extensionSettings, saveSettingsDebounced,
     chat,
+    messageFormatting, substituteParams,
     delay,
     SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument
 } = SillyTavern.getContext();
@@ -155,6 +156,7 @@ const onUndo = () => {
         ptr = ptr.continues[branch];
     chat[generationDetails.message_id].mes = ptr.mes;
 
+    ReRenderLastMessage();
 
     log('undo ended', chat[generationDetails.message_id].continue_head);
 }
@@ -182,6 +184,21 @@ function LoadSettings() {
         if ( extensionSettings.emfc[k] == null )
             extensionSettings.emfc[k] = v;
     saveSettingsDebounced();
+}
+
+// Re-render last text message if mes is altered without generation (undo/history)
+const ReRenderLastMessage = () => {
+    // TODO: Validation
+
+    const message = chat[chat.length -1];
+    const txt = messageFormatting (
+        substituteParams(message.mes),
+        message.name,
+        false,
+        message.is_user,
+        null
+    );
+    document.querySelector('#chat .last_mes .mes_text').innerHTML = txt;
 }
 
 // Render HTML settings
