@@ -11,6 +11,7 @@ const {
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
 
 const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
+const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", message.continues, message.continue_head); }
 
 
 ///////////////////////////////////////////////////////////////////////////////////
@@ -299,6 +300,11 @@ eventSource.on(event_types.APP_READY, ()=>{
             name: "emfc-dump",
             callback: chatDump,
             helpString: "Debug object dump of all chat message objects",
+        },
+        {
+            name: "emfc-meta",
+            callback: metaDump,
+            helpString: "Debug dump of last chat emfc metadata objects"
         },
         {
             name: "emfc-undo",
