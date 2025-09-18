@@ -1,12 +1,10 @@
 //import { Generate, callPopup, messageFormatting, saveChatConditional, saveChatDebounced, substituteParams } from '../../../../script.js';
-
+const { extensionSettings, saveSettingsDebounced } = SillyTavern.getContext();
 const {
     eventSource, event_types,
-    saveSettingsDebounced, extension_settings,
     chat,
     delay,
     SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument
-
 } = SillyTavern.getContext();
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
