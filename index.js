@@ -11,7 +11,7 @@ const {
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
 
 const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
-const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", message.continues, message.continue_head); }
+const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", message.continues, message.continues_head); }
 
 
 ///////////////////////////////////////////////////////////////////////////////////
