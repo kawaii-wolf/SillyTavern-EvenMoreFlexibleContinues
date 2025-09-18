@@ -36,9 +36,16 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
  *                 continues: [...]                // - each regen adds a sibling
  *             }                                   // - Top level is base for each swipe
  *         ],
- *         continue_head: [[ 0, 1, 2, ...], ...]   // pointer heads for current mes (one for each swipe).
+ *         continues_head: [[ 0, 1, 2, ...], ...]  // pointer heads for current mes (one for each swipe).
  *     }, ...                                      // - Traverse continues array to derive msg
  * ]
+ *
+ * continues_head example:
+ *
+ *  Ex: [ [], [ 1 2 0] ]
+ *
+ *      For swipe_id = 0, mes stored in: message.continues.mes
+ *      For swipe_id = 1, mes stored in: message.continues[1].continues[2].continues[0].mes
  *
  * Basic Operations
  * - Set the message type & metadata within onGenerationStarted for use in onGenerationStopped
@@ -135,13 +142,13 @@ const onGenerationStopped = async(message_id)=>{
 
 // on click/command to undo
 const onUndo = () => {
-    log('undo started', 'gen metadata: ', generationDetails);
-    log('undo started', 'chat: ', chat);
-    log('undo started', 'current message: ', chat[generationDetails.message_id]);
+    log('undo', 'gen metadata: ', generationDetails);
+    log('undo', 'chat: ', chat);
+    log('undo', 'current message: ', chat[generationDetails.message_id]);
 
-    //log('undo start', chat[generationDetails.message_id].continue_head);
-    //chat[generationDetails.message_id].continue_head[generationDetails.swipe_id].pop();
-    //log('undo ended', chat[generationDetails.message_id].continue_head);
+    log('undo start', chat[generationDetails.message_id].continue_head);
+    chat[generationDetails.message_id].continue_head[generationDetails.swipe_id].pop();
+    log('undo ended', chat[generationDetails.message_id].continue_head);
 }
 
 // on click/command to undo
