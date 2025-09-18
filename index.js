@@ -25,6 +25,7 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
  *         mes: "Full chat string",                // Current Full text string to be rendered. Should match swipes when updated
  *         swipes: ["Base String per swipe", ...], // Full text strings per swipe. Should match mes for swipe_id when updated
  *         swipe_id: 0,                            // Index of swipes for current swipe.
+ *
  *         // Added by EMFC
  *         continues: [                            // Tree root for recursive {mes,continues} objects
  *             {                                   // - mes holds generated text fragment for a continue
@@ -90,6 +91,12 @@ const onGenerationStopped = async()=>{
 
     // Grab the latest message and update metadata
     const message = chat.slice(-1)[0];
+
+    let ptr = message.continues[message.swipe_id];
+    for (let step of message.continues_head[message.swipe_id])
+        ptr = ptr.continues[step];
+
+    ptr.mes = message.mes;
 
     log('GEN STOPPED',message);
 };
@@ -245,7 +252,7 @@ eventSource.on(event_types.APP_READY, ()=>{
         GENERATION_STARTED: onGenerationStarted,
         GENERATION_STOPPED: onGenerationStopped,
         CHARACTER_MESSAGE_RENDERED: onGenerationStopped,
-        USER_MESSAGE_RENDERED: onGenerationStopped,
+//        USER_MESSAGE_RENDERED: onGenerationStopped,
         MESSAGE_EDITED: noopt,
         CHAT_CHANGED: noopt,
         MESSAGE_DELETED: noopt,
@@ -278,7 +285,7 @@ eventSource.on(event_types.APP_READY, ()=>{
                 }),
                 SlashCommandArgument.fromProps({
                     description: "continue_head",
-                    typeList: [ARGUMENT_TYPE.STRING],
+                    typeList: [ARGUMENT_TYPE.INT],
                     isRequired: true,
                 }),
             ]
