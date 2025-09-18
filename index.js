@@ -1,5 +1,4 @@
 //import { Generate, callPopup, messageFormatting, saveChatConditional, saveChatDebounced, substituteParams } from '../../../../script.js';
-import { extension_settings } from '../../../extensions.js';
 
 const {
     eventSource, event_types,
@@ -55,7 +54,6 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
 // Save generation details from onGenerationStarted
 const generationDetails = {
     type: null,
-    next_swipe: null
 };
 
 // on GENERATION_STARTED event handler.
@@ -66,17 +64,14 @@ const onGenerationStarted = async(type, namedArgs, dryRun) => {
     if (type === undefined)
     {
         generationDetails.type = 'normal';
-        generationDetails.next_swipe = null;
     }
     else if (type == "continue")
     {
         generationDetails.type = type;
-        generationDetails.next_swipe = null
     }
     else if (type == "swipe")
     {
         generationDetails.type = type;
-        generationDetails.next_swipe = chat.slice(-1)[0].swipes.length;
     }
 
     log("OK, Started,", type, generationDetails);
@@ -87,50 +82,40 @@ const onGenerationStopped = async(message_id)=>{
 
     log ("Stopping ", generationDetails, message_id);
 
-
     // Grab the latest message and update metadata
-    const message = chat[0];
-
-    while ( message.continues === undefined ) {
-        log ("Waiting on continues data.")
-        await delay (100);
-        message = chat[chat.length -1];
-    }
+    const message = chat[message_id];
 
     if (generationDetails.type == 'normal')
     {   // New message, initialize EMFC metadata to message
 
-        message.continues = [ { mes: '', continues: [] } ];
+        message.continues = [ { mes: message.mes, continues: [] } ];
         message.continues_head = [ [] ];
     }
     else if (generationDetails.type == 'swipe')
     {   // New swipe. Push swipe metadata to root continues.
 
-        message.continues.push( { mes: '', continues: [] } );
+        message.continues.push( { mes: message.mes, continues: [] } );
         message.continues_head.push( [] );
     }
     else if (generationDetails.type == 'continue')
-    {   // Continue. Traverse continues and push metadata as a child to the current head
+    {   // Continue. Traverse continues and push metadata as the last child to the current head
 
         let ptr = message.continues[message.swipe_id];
-        for (let step of message.continues_head[message.swipe_id])
-            ptr = ptr.continues[step];
+        for (let branch of message.continues_head[message.swipe_id])
+            ptr = ptr.continues[branch];
         message.continues_head[message.swipe_id].push(ptr.continues.length)
-        ptr.continues.push( { mes: '', continues: [] } );
+        ptr.continues.push( { mes: message.mes, continues: [] } );
     }
-
-    let ptr = message.continues[message.swipe_id];
-    for (let step of message.continues_head[message.swipe_id])
-        ptr = ptr.continues[step];
-
-    ptr.mes = message.mes;
-
-    log('GEN STOPPED',message);
 };
 
 // on click/command to undo
 const onUndo = () => {
     log('undo');
+}
+
+// on click/command to undo
+const onRegen = () => {
+    log('regen');
 }
 
 // on click/command to set continue position (cotinue history)
@@ -273,7 +258,7 @@ eventSource.on(event_types.APP_READY, ()=>{
 
     LoadSettings();
     RenderSettings();
-    RenderButtonsAll();
+//    RenderButtonsAll();
 
     let registeredEvents = {
         GENERATION_STARTED: onGenerationStarted,
@@ -301,18 +286,23 @@ eventSource.on(event_types.APP_READY, ()=>{
             helpString: "Undo last continue",
         },
         {
+            name: "emfc-regen",
+            callback: onRegen,
+            helpString: "Regen last continue",
+        },
+        {
             name: "emfc-sethead",
             callback: onSetHead,
             helpString: "Undo last continue",
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
                     description: "swipe_id",
-                    typeList: [ARGUMENT_TYPE.STRING],
+                    typeList: [ARGUMENT_TYPE.INT],
                     isRequired: true,
                 }),
                 SlashCommandArgument.fromProps({
                     description: "continue_head",
-                    typeList: [ARGUMENT_TYPE.INT],
+                    typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: true,
                 }),
             ]
