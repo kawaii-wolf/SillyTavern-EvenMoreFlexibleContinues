@@ -55,7 +55,9 @@ const onGenerationStarted = async(type, namedArgs, dryRun) => {
     if (dryRun || !['continue', 'swipe', undefined].includes(type)) return;
 
     // Grab the latest message and update metadata
-    const message = chat.slice(-1)[0];
+    //const message = chat.slice(-1)[0];
+
+    const message = chat[chat.length -1];
 
     // Continues not available to user messages
 /*    if (message.is_user) {
