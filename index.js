@@ -48,50 +48,27 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
  * - Edit - TBD
  */
 
+// Save generation details from onGenerationStarted
+const generationDetails = {
+    type: null,
+};
+
 // on GENERATION_STARTED event handler.
 const onGenerationStarted = async(type, namedArgs, dryRun) => {
 
-    // Ignore dry runs and types not of: continue, swipe, undefined (normal gen)
-    if (dryRun || !['continue', 'swipe', undefined].includes(type)) return;
+    if (dryRun) return;
 
-    // Grab the latest message and update metadata
-    //const message = chat.slice(-1)[0];
+    if (type === undefined) generationDetails.type = 'normal';
+    if (['continue', 'swipe'].includes(type)) generationDetails.type = type;
 
-    const message = chat[chat.length -1];
-
-    // Continues not available to user messages
-/*    if (message.is_user) {
-        log('onGenerationStarted','aborted','is_user is true')
-        return;
-    }
-*/
-    if (type === undefined)
-    {   // New message, initialize EMFC metadata to message
-
-        message.continues = [ { mes: '', continues: [] } ];
-        message.continues_head = [ [] ];
-    }
-    else if (type == 'swipe')
-    {   // New swipe. Push swipe metadata to root continues.
-
-        message.continues.push( { mes: '', continues: [] } );
-        message.continues_head.push( [] );
-    }
-    else if (type == 'continue')
-    {   // Continue. Traverse continues and push metadata as a child to the current head
-
-        let ptr = message.continues[message.swipe_id];
-        for (let step of message.continues_head[message.swipe_id])
-            ptr = ptr.continues[step];
-        message.continues_head[message.swipe_id].push(ptr.continues.length)
-        ptr.continues.push( { mes: '', continues: [] } );
-    }
-
-    log("OK, Started,", message, chat);
+    log("OK, Started,", type, generationDetails);
 };
 
 // on GENERATION_STOPPED + related event handlers for finishing/terminating generation events
 const onGenerationStopped = async()=>{
+
+    log ("Stopping ", generationDetails);
+    return;
 
     // Grab the latest message and update metadata
     //const message = chat.slice(-1)[0];
@@ -103,6 +80,28 @@ const onGenerationStopped = async()=>{
         log ("Waiting on continues data.")
         await delay (100);
         message = chat[chat.length -1];
+    }
+
+    if (generationDetails.type === normal)
+    {   // New message, initialize EMFC metadata to message
+
+        message.continues = [ { mes: '', continues: [] } ];
+        message.continues_head = [ [] ];
+    }
+    else if (generationDetails.type == 'swipe')
+    {   // New swipe. Push swipe metadata to root continues.
+
+        message.continues.push( { mes: '', continues: [] } );
+        message.continues_head.push( [] );
+    }
+    else if (generationDetails.type == 'continue')
+    {   // Continue. Traverse continues and push metadata as a child to the current head
+
+        let ptr = message.continues[message.swipe_id];
+        for (let step of message.continues_head[message.swipe_id])
+            ptr = ptr.continues[step];
+        message.continues_head[message.swipe_id].push(ptr.continues.length)
+        ptr.continues.push( { mes: '', continues: [] } );
     }
 
     let ptr = message.continues[message.swipe_id];
