@@ -54,6 +54,8 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
 // Save generation details from onGenerationStarted
 const generationDetails = {
     type: null,
+    swipe_id: null,
+    message_id: null
 };
 
 // on GENERATION_STARTED event handler.
@@ -106,11 +108,16 @@ const onGenerationStopped = async(message_id)=>{
         message.continues_head[message.swipe_id].push(ptr.continues.length)
         ptr.continues.push( { mes: message.mes, continues: [] } );
     }
+
+    generationDetails.swipe_id = message.swipe_id;
+    generationDetails.message_id = message_id;
 };
 
 // on click/command to undo
 const onUndo = () => {
-    log('undo');
+    log('undo started', chat[generationDetails.message_id].continue_head);
+    chat[generationDetails.message_id].continue_head[generationDetails.swipe_id].pop();
+    log('undo ended', chat[generationDetails.message_id].continue_head);
 }
 
 // on click/command to undo
@@ -296,15 +303,10 @@ eventSource.on(event_types.APP_READY, ()=>{
             helpString: "Undo last continue",
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
-                    description: "swipe_id",
-                    typeList: [ARGUMENT_TYPE.NUMBER],
+                    description: "json array for continue_head: '[swipe_id, continue_index, continue_index, ...]'",
+                    typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: true,
-                }),
-                SlashCommandArgument.fromProps({
-                    description: "continue_head",
-                    typeList: [ARGUMENT_TYPE.LIST],
-                    isRequired: true,
-                }),
+                })
             ]
         },
     ];
