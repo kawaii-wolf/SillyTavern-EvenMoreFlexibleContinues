@@ -3,7 +3,7 @@
 const {
     eventSource, event_types,
     extensionSettings, saveSettingsDebounced,
-    chat, Generate,
+    chat,
     messageFormatting, substituteParams,
     delay,
     SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument
@@ -211,7 +211,7 @@ const onSetHead = (_, head) => {
     if (target.length == 0) return;
 
     const message = chat[chat.length - 1];
-    const swipe_id = Array.shift(target);
+    const swipe_id = target.shift();
     if (swipe_id < 0 || swipe_id >= message.swipes.length)
     {
         log("setHead swipe_id too high,",swipe_id, "not within 0 -", message.swipes.length);
