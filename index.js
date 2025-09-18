@@ -95,6 +95,10 @@ const onGenerationStopped = async()=>{
     //const message = chat.slice(-1)[0];
 
     let message = chat.slice(-1)[0];
+
+    log ("BTW: Message is",message.mes);
+    return;
+
     while ( message.continues === undefined ) {
         log ("Waiting on continues data.")
         await delay (100);
