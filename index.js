@@ -96,12 +96,13 @@ const onGenerationStopped = async()=>{
     // Grab the latest message and update metadata
     //const message = chat.slice(-1)[0];
 
-    let message = chat.slice(-1)[0];
+//    let message = chat.slice(-1)[0];
+    let message = chat[chat.length -1];
 
     while ( message.continues === undefined ) {
         log ("Waiting on continues data.")
         await delay (100);
-        message = chat.slice(-1)[0];
+        message = chat[chat.length -1];
     }
 
     let ptr = message.continues[message.swipe_id];
