@@ -297,12 +297,12 @@ eventSource.on(event_types.APP_READY, ()=>{
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
                     description: "swipe_id",
-                    typeList: [ARGUMENT_TYPE.INT],
+                    typeList: [ARGUMENT_TYPE.NUMBER],
                     isRequired: true,
                 }),
                 SlashCommandArgument.fromProps({
                     description: "continue_head",
-                    typeList: [ARGUMENT_TYPE.STRING],
+                    typeList: [ARGUMENT_TYPE.LIST],
                     isRequired: true,
                 }),
             ]
