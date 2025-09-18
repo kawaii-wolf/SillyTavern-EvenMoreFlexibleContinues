@@ -145,7 +145,7 @@ const onGenerationStopped = async(message_id)=>{
 };
 
 // on click/command to undo
-const onUndo = (_, skipEmit = false) => {
+const onUndo = (_,_, skipEmit = false) => {
 
     // TODO: Validate position for deleted messages.
     // TODO: Validate metadata exists
