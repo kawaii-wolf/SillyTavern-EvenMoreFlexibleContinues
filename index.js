@@ -119,7 +119,7 @@ const onRegen = () => {
 }
 
 // on click/command to set continue position (cotinue history)
-const onSetHead = (swipe_id, continue_head) => {
+const onSetHead = (_, swipe_id, continue_head) => {
     log("setHead", "[", swipe_id, "|", continue_head, "]");
 }
 
