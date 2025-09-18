@@ -1,12 +1,13 @@
-import { Generate, callPopup, messageFormatting, saveChatConditional, saveChatDebounced, substituteParams } from '../../../../script.js';
-import { extension_settings } from '../../../extensions.js';
-import { delay } from '../../../utils.js';
+//import { Generate, callPopup, messageFormatting, saveChatConditional, saveChatDebounced, substituteParams } from '../../../../script.js';
 
-import { SlashCommandParser } from '../../../slash-commands/SlashCommandParser.js';
-import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
-import { ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument } from '../../../slash-commands/SlashCommandArgument.js';
+const {
+    eventSource, event_types,
+    saveSettingsDebounced, extension_settings,
+    chat,
+    delay,
+    SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument
 
-const { eventSource, event_types, saveSettingsDebounced, chat } = SillyTavern.getContext();
+} = SillyTavern.getContext();
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
 
