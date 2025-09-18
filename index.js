@@ -148,7 +148,7 @@ const onUndo = () => {
 
     log('undo start', chat[generationDetails.message_id].continue_head);
 
-    chat[generationDetails.message_id].continue_head[generationDetails.swipe_id].pop();
+    chat[generationDetails.message_id].continues_head[generationDetails.swipe_id].pop();
 
     let ptr = message.continues[generationDetails.swipe_id];
     for (let branch of message.continues_head[generationDetails.swipe_id])
