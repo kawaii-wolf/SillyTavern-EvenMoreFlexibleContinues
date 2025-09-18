@@ -170,12 +170,14 @@ const onUndo = (...args /* , skip_emit = false */) => {
     ReRenderLastMessage();
 
     if(skipEmit) return;
-    // TODO: Emit events
+
+    eventSource.emit(event_types.MESSAGE_EDITED, generationDetails.message_id)
 }
 
 // on click/command to undo
 const onRegen = () => {
     log('regen');
+    onUndo(true);
 
 
 }
