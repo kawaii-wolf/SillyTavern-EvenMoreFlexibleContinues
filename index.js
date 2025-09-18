@@ -38,8 +38,8 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
  * ]
  *
  * Basic Operations
- * - Set the message type within onGenerationStarted
- * head within onGenerationStarted for the location to write
+ * - Set the message type & metadata within onGenerationStarted for use in onGenerationStopped
+ * - Set head within onGenerationStopped for the location to write
  * - New (normal) generations start with an empty continue tree
  * - New (swipe) generations add to the base level of the continue tree
  * - New (continue) generations add a child to the location at the current head
@@ -52,7 +52,7 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
 // Save generation details from onGenerationStarted
 const generationDetails = {
     type: null,
-    last_swipe: null
+    next_swipe: null
 };
 
 // on GENERATION_STARTED event handler.
@@ -63,26 +63,27 @@ const onGenerationStarted = async(type, namedArgs, dryRun) => {
     if (type === undefined)
     {
         generationDetails.type = 'normal';
-        generationDetails.last_swipe = null;
+        generationDetails.next_swipe = null;
     }
     else if (type == "continue")
     {
         generationDetails.type = type;
-        generationDetails.last_swipe = null
+        generationDetails.next_swipe = null
     }
     else if (type == "swipe")
     {
         generationDetails.type = type;
-        generationDetails.last_swipe = chat.slice(-1)[0].swipes.length;
+        generationDetails.next_swipe = chat.slice(-1)[0].swipes.length;
     }
 
     log("OK, Started,", type, generationDetails);
 };
 
 // on GENERATION_STOPPED + related event handlers for finishing/terminating generation events
-const onGenerationStopped = async()=>{
+const onGenerationStopped = async(message_id)=>{
 
-    log ("Stopping ", generationDetails);
+    log ("Stopping ", generationDetails, message_id);
+
     return;
 
     // Grab the latest message and update metadata
@@ -97,7 +98,7 @@ const onGenerationStopped = async()=>{
         message = chat[chat.length -1];
     }
 
-    if (generationDetails.type === normal)
+    if (generationDetails.type == 'normal')
     {   // New message, initialize EMFC metadata to message
 
         message.continues = [ { mes: '', continues: [] } ];
@@ -277,7 +278,7 @@ eventSource.on(event_types.APP_READY, ()=>{
 
     let registeredEvents = {
         GENERATION_STARTED: onGenerationStarted,
-        GENERATION_STOPPED: onGenerationStopped,
+//        GENERATION_STOPPED: onGenerationStopped,
         CHARACTER_MESSAGE_RENDERED: onGenerationStopped,
 //        USER_MESSAGE_RENDERED: onGenerationStopped,
         MESSAGE_EDITED: noopt,
