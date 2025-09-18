@@ -38,7 +38,8 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
  * ]
  *
  * Basic Operations
- * - Set the head within onGenerationStarted for the location to write
+ * - Set the message type within onGenerationStarted
+ * head within onGenerationStarted for the location to write
  * - New (normal) generations start with an empty continue tree
  * - New (swipe) generations add to the base level of the continue tree
  * - New (continue) generations add a child to the location at the current head
@@ -51,6 +52,7 @@ const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
 // Save generation details from onGenerationStarted
 const generationDetails = {
     type: null,
+    last_swipe: null
 };
 
 // on GENERATION_STARTED event handler.
@@ -58,8 +60,21 @@ const onGenerationStarted = async(type, namedArgs, dryRun) => {
 
     if (dryRun) return;
 
-    if (type === undefined) generationDetails.type = 'normal';
-    if (['continue', 'swipe'].includes(type)) generationDetails.type = type;
+    if (type === undefined)
+    {
+        generationDetails.type = 'normal';
+        generationDetails.last_swipe = null;
+    }
+    else if (type == "continue")
+    {
+        generationDetails.type = type;
+        generationDetails.last_swipe = null
+    }
+    else if (type == "swipe")
+    {
+        generationDetails.type = type;
+        generationDetails.last_swipe = chat.slice(-1)[0].swipes.length;
+    }
 
     log("OK, Started,", type, generationDetails);
 };
