@@ -145,11 +145,11 @@ const onSetHead = (swipe_id, continue_head) => {
 // load extension_settings
 const defaultSettings = { buttonsTop: true, buttonsBottom: true, hotkey: '' };
 function LoadSettings() {
-    if ( ! extension_settings.emfc )
-        extension_settings.emfc = {};
+    if ( ! extension_settings['emfc'] )
+        extension_settings['emfc'] = {};
     for (const [k, v] of Object.entries(defaultSettings))
-        if ( extension_settings.emfc[k] == null )
-            extension_settings.emfc[k] = v;
+        if ( extension_settings['emfc'][k] == null )
+            extension_settings['emfc'][k] = v;
     saveSettingsDebounced();
 }
 
@@ -178,28 +178,28 @@ const RenderSettings = () => {
     document.querySelector('#extensions_settings').insertAdjacentHTML('beforeend',html);
 
     const top = document.querySelector('#emfc--buttonsTop');
-    top.checked = extension_settings.emfc.buttonsTop ?? true;
+    top.checked = extension_settings['emfc'].buttonsTop ?? true;
     top.addEventListener('click', ()=>{
         log('Setting change for','buttonsTop',top.checked);
-        extension_settings.emfc.buttonsTop = top.checked;
+        extension_settings['emfc'].buttonsTop = top.checked;
         saveSettingsDebounced();
         RenderButtonsAll();
     });
 
     const bot = document.querySelector('#emfc--buttonsBottom');
-    bot.checked = extension_settings.emfc.buttonsBottom ?? true;
+    bot.checked = extension_settings['emfc'].buttonsBottom ?? true;
     bot.addEventListener('click', ()=>{
         log('Setting change for','buttonsBottom',bot.checked);
-        extension_settings.emfc.buttonsBottom = bot.checked;
+        extension_settings['emfc'].buttonsBottom = bot.checked;
         saveSettingsDebounced();
         RenderButtonsAll();
     });
 
     const hotkey_txt = document.querySelector('#emfc--refreshHotkey');
-    hotkey_txt.value = extension_settings.emfc.hotkey ?? '';
+    hotkey_txt.value = extension_settings['emfc'].hotkey ?? '';
     hotkey_txt.addEventListener('change',()=>{
         log('Setting change for','hotkey',hotkey_txt.value);
-        extension_settings.emfc.hotkey = hotkey_txt.value;
+        extension_settings['emfc'].hotkey = hotkey_txt.value;
         saveSettingsDebounced();
     });
 }
@@ -250,17 +250,17 @@ const RenderButtonsAll = () => {
         const chatElementBot = chatElement;
 
         // If top buttons enabled and chat element doesn't have buttons, add them'
-        if (extension_settings.emfc.buttonsTop && !chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
+        if (extension_settings['emfc'].buttonsTop && !chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
             chatElementTop.append(BuildButtonsFor(chatElement,'top'));
         // If they are disabled but exist, remove them
-        else if (!extension_settings.emfc.buttonsTop && chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
+        else if (!extension_settings['emfc'].buttonsTop && chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
             chatElementTop.querySelector('.emfc--root[data-emfc="top"]').remove();
 
         // If bottom buttons enabled and chat element doesn't have buttons, add them'
-        if (extension_settings.emfc.buttonsBottom && !chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
+        if (extension_settings['emfc'].buttonsBottom && !chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
             chatElementBot.append(BuildButtonsFor(chatElement,'bottom'));
         // If they are disabled but exist, remove them
-        else if (!extension_settings.emfc.buttonsBottom && chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
+        else if (!extension_settings['emfc'].buttonsBottom && chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
             chatElementBot.querySelector('.emfc--root[data-emfc="bottom"]').remove();
     }
 
