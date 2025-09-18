@@ -144,15 +144,13 @@ const onGenerationStopped = async(message_id)=>{
     generationDetails.message_id = message_id;
 };
 
-// on click/command to undo
-const onUndo = (...args) => {
+// on click/command to undo. set the last arg to true to skip emits
+const onUndo = (...args /* , skip_emit = false */) => {
 
     // TODO: Validate position for deleted messages.
     // TODO: Validate metadata exists
 
-    log('undo',args);
-
-    let skipEmit = false;
+    const skipEmit = ( args.length == 0 ? false : (args[args.length - 1] === true) );
     if (! skipEmit) log('undo');
 
     const message = chat[generationDetails.message_id];
