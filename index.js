@@ -87,17 +87,30 @@ const onGenerationStopped = async(message_id)=>{
     // Grab the latest message and update metadata
     const message = chat[message_id];
 
+    // Skip for inprogress message placeholder
+    if (message.mes == '...') return;
+
     if (generationDetails.type == 'normal')
     {   // New message, initialize EMFC metadata to message
 
-        message.continues = [ { mes: message.mes, continues: [] } ];
-        message.continues_head = [ [] ];
+        if ( message.continues === undefined )
+        {
+            message.continues = [ { mes: message.mes, continues: [] } ];
+            message.continues_head = [ [] ];
+        }
+        else
+            message.continues[0].mes = message.mes;
     }
     else if (generationDetails.type == 'swipe')
     {   // New swipe. Push swipe metadata to root continues.
 
-        message.continues.push( { mes: message.mes, continues: [] } );
-        message.continues_head.push( [] );
+        if (message.swipe_id == message.continues.length)
+        {
+            message.continues.push( { mes: message.mes, continues: [] } );
+            message.continues_head.push( [] );
+        }
+        else
+            message.continues[swipe_id] = message.mes;
     }
     else if (generationDetails.type == 'continue')
     {   // Continue. Traverse continues and push metadata as the last child to the current head
