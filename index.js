@@ -58,11 +58,11 @@ const onGenerationStarted = async(type, namedArgs, dryRun) => {
     const message = chat.slice(-1)[0];
 
     // Continues not available to user messages
-    if (message.is_user) {
+/*    if (message.is_user) {
         log('onGenerationStarted','aborted','is_user is true')
         return;
     }
-
+*/
     if (type === undefined)
     {   // New message, initialize EMFC metadata to message
 
