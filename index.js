@@ -307,7 +307,7 @@ const RenderSettings = () => {
                     <input type="checkbox" id="emfc--buttonsBottom"> <span>Show buttons at the bottom of a message</span>
                 </label>
                 <label class="flex-container">
-                    <input type="checkbox" id="emfc--buttonsUndo"> <span>Show Undo buttons</span>
+                    <input type="checkbox" id="emfc--buttonsUndo"> <span>Show Undo button</span>
                 </label>
                 <label class="flex-container">
                     <input type="checkbox" id="emfc--buttonsRegen"> <span>Show Regen button</span>
@@ -385,7 +385,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         buttonSet.append(redoButton);
 
         const swipesButton = document.createElement('span'); {
-            swipesButton.classList.add('emfc--swipes');
+            swipesButton.classList.add('emfc--history');
             swipesButton.classList.add('emfc--action');
             swipesButton.textContent = '▤';
             swipesButton.title = "Show History for all continues";
@@ -428,7 +428,6 @@ eventSource.on(event_types.APP_READY, ()=>{
 
     LoadSettings();
     RenderSettings();
-//    RenderButtonsAll();
 
     let registeredEvents = {
         GENERATION_STARTED: onGenerationStarted,
@@ -439,7 +438,6 @@ eventSource.on(event_types.APP_READY, ()=>{
         MESSAGE_DELETED: RenderButtonsAll,
         MESSAGE_SWIPED: RenderButtonsAll,
         //GENERATION_STOPPED: RenderButtonsAll
-
     };
 
     for (const [e, f] of Object.entries(registeredEvents))

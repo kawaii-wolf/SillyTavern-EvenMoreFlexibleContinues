@@ -5,17 +5,19 @@
   left: 0.5em;
 }
 
-.emfc--root > .emfc--action:not(.emfc--swipes) {
-  display: none;
-}
+
 
 .last_mes .emfc--root[data-emfc-orientation="top"] > .emfc--action {
   font-size: 2em;
 }
 
+.emfc--root > .emfc--action {
+  display: none;
+}
 .last_mes .emfc--root > .emfc--action {
   display: inline-block;
 }
+
 .emfc--action {
   display: inline-block;
   cursor: pointer;
