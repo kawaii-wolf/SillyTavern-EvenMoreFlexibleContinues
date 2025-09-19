@@ -1,11 +1,11 @@
 //import { Generate, callPopup, saveChatConditional,  } from '../../../../script.js';
 
-import { saveSettingsDebounced } from '../../../../script.js';
+import { saveChatDebounced } from '../../../../script.js';
 
 const {
     eventSource, event_types,
-    extensionSettings,
-    chat, saveChatDebounced,
+    extensionSettings, saveSettingsDebounced,
+    chat,
     messageFormatting, substituteParams,
 //    delay,
     SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument
