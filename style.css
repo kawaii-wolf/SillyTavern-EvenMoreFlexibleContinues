@@ -19,7 +19,7 @@
 .emfc--action {
   display: inline-block;
   cursor: pointer;
-  width: 1em;
+  width: 2em;
   text-align: center;
   opacity: 0.75;
 }

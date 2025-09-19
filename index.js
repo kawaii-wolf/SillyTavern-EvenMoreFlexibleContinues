@@ -1,4 +1,4 @@
-//import { Generate, callPopup, saveChatConditional,  } from '../../../../script.js';
+//import { Generate, callPopup, saveChatConditional, SlashCommandNamedArgument } from '../../../../script.js';
 
 import { saveChatDebounced } from '../../../../script.js';
 
@@ -8,7 +8,7 @@ const {
     chat,
     messageFormatting, substituteParams,
 //    delay,
-    SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument
+    SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument,
 } = SillyTavern.getContext();
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
@@ -68,7 +68,7 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
 /**
  * NOTES:
  *   generateQuietPrompt @ https://docs.sillytavern.app/for-contributors/writing-extensions/
- *
+ *   TODO: Hold on actions if still generating
  */
 
 // Save generation details from onGenerationStarted
@@ -77,7 +77,7 @@ const generationDetails = {
 };
 
 // on GENERATION_STARTED event handler.
-const onGenerationStarted = async(type, namedArgs, dryRun) => {
+const onGenerationStarted = async(type, _, dryRun) => {
 
     if (dryRun) return;
 
@@ -272,10 +272,12 @@ function LoadSettings() {
     saveSettingsDebounced();
 }
 
-// Re-render last text message if mes is altered without generation (undo/history)
+// Re-render last text message if mes is altered outside of a generation (Ex: Undo, history, etc)
 const ReRenderLastMessage = () => {
 
+    // sanity check, don't operate on empty chat.
     if (chat.length == 0) return;
+
 
     const message = chat[chat.length -1];
     const txt = messageFormatting (
@@ -349,7 +351,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         const undoButton = document.createElement('span'); {
             undoButton.classList.add('emfc--undo');
             undoButton.classList.add('emfc--action');
-            undoButton.textContent = '↶';
+            undoButton.textContent = '⮌';
             undoButton.title = "Remove last continue";
         };
         buttonSet.append(undoButton);
@@ -362,21 +364,31 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         };
         buttonSet.append(regenButton);
 
+        const redoButton =  document.createElement('span'); {
+            redoButton.classList.add('emfc--redo');
+            redoButton.classList.add('emfc--action');
+            redoButton.textContent = '⮓';
+            redoButton.title = "Show continues for this branch";
+        };
+        buttonSet.append(redoButton);
+
         const swipesButton = document.createElement('span'); {
             swipesButton.classList.add('emfc--swipes');
             swipesButton.classList.add('emfc--action');
             swipesButton.textContent = '▤';
-            swipesButton.title = 'Show continues'
+            swipesButton.title = 'Show all continues'
 
         };
         buttonSet.append(swipesButton);
-
     }
     return buttonSet;
 }
 
 // Renders buttons as appropriate/needed for all chat messaging
 const RenderButtonsAll = () => {
+
+    // TODO this
+    // TODO pass chat message for history/redo, not the html
 
     // Generate/remove top/bottom buttons depending on settings
     const chatElements = Array.from(document.querySelectorAll('#chat .mes'));
@@ -398,10 +410,7 @@ const RenderButtonsAll = () => {
         else if (!extensionSettings.emfc.buttonsBottom && chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
             chatElementBot.querySelector('.emfc--root[data-emfc="bottom"]').remove();
     }
-
 }
-
-const noopt = () => { };
 
 // On application intialized, load settings and begin event/command registration.
 eventSource.on(event_types.APP_READY, ()=>{
@@ -414,11 +423,11 @@ eventSource.on(event_types.APP_READY, ()=>{
         GENERATION_STARTED: onGenerationStarted,
         CHARACTER_MESSAGE_RENDERED: onGenerationStopped,
         MESSAGE_EDITED: onMessageEdited,
-        USER_MESSAGE_RENDERED: noopt,
-        CHAT_CHANGED: noopt,
-        MESSAGE_DELETED: noopt,
-        MESSAGE_SWIPED: noopt
-        //GENERATION_STOPPED: onGenerationStopped
+        USER_MESSAGE_RENDERED: RenderButtonsAll,
+        CHAT_CHANGED: RenderButtonsAll,
+        MESSAGE_DELETED: RenderButtonsAll,
+        MESSAGE_SWIPED: RenderButtonsAll,
+        //GENERATION_STOPPED: RenderButtonsAll
 
     };
 
