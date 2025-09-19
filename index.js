@@ -352,7 +352,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             undoButton.classList.add('emfc--undo');
             undoButton.classList.add('emfc--action');
             undoButton.textContent = '⮌';
-            undoButton.title = "Remove last continue";
+            undoButton.title = "Undo last continue";
         };
         buttonSet.append(undoButton);
 
@@ -360,7 +360,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             regenButton.classList.add('emfc--regen');
             regenButton.classList.add('emfc--action');
             regenButton.textContent = '↻';
-            regenButton.title = "Regenerate last continue";
+            regenButton.title = "Regen last continue";
         };
         buttonSet.append(regenButton);
 
@@ -368,7 +368,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             redoButton.classList.add('emfc--redo');
             redoButton.classList.add('emfc--action');
             redoButton.textContent = '⮓';
-            redoButton.title = "Show continues for this branch";
+            redoButton.title = "Redo a previous regen/continue";
         };
         buttonSet.append(redoButton);
 
@@ -376,8 +376,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             swipesButton.classList.add('emfc--swipes');
             swipesButton.classList.add('emfc--action');
             swipesButton.textContent = '▤';
-            swipesButton.title = 'Show all continues'
-
+            swipesButton.title = "Show History for all continues";
         };
         buttonSet.append(swipesButton);
     }
