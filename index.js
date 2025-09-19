@@ -306,6 +306,18 @@ const RenderSettings = () => {
                 <label class="flex-container">
                     <input type="checkbox" id="emfc--buttonsBottom"> <span>Show buttons at the bottom of a message</span>
                 </label>
+                <label class="flex-container">
+                    <input type="checkbox" id="emfc--buttonsUndo"> <span>Show Undo buttons</span>
+                </label>
+                <label class="flex-container">
+                    <input type="checkbox" id="emfc--buttonsRegen"> <span>Show Regen button</span>
+                </label>
+                <label class="flex-container">
+                    <input type="checkbox" id="emfc--buttonsRedo"> <span>Show Redo button</span>
+                </label>
+                <label class="flex-container">
+                    <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
+                </label>
                 <label for="emfc--refreshHotkey" class="flex-container"><span>Refresh Hotkey</span></label>
                 <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact"> <a href="https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values">Cheat Sheet</a>
             </div>
