@@ -1,11 +1,13 @@
 //import { Generate, callPopup, saveChatConditional,  } from '../../../../script.js';
 
+import { saveSettingsDebounced } from '../../../../script.js';
+
 const {
     eventSource, event_types,
-    extensionSettings, saveSettingsDebounced,
+    extensionSettings,
     chat, saveChatDebounced,
     messageFormatting, substituteParams,
-    delay,
+//    delay,
     SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument
 } = SillyTavern.getContext();
 
