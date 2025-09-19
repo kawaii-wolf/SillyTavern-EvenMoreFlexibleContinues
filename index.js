@@ -220,7 +220,7 @@ const onSetHead = (_, head) => {
 
     // Step through and validate each index in target is valid
 
-    let ptr = message.continues[generationDetails.swipe_id];
+    let ptr = message.continues[swipe_id];
     for (let branch of target)
     {
         if (branch < 0 || branch >= ptr.continues.length)
@@ -234,14 +234,14 @@ const onSetHead = (_, head) => {
     // Okay, head is valid, overwrite and apply.
     message.continues_head = target;
 
-    ptr = message.continues[generationDetails.swipe_id];
-    for (let branch of message.continues_head[generationDetails.swipe_id])
+    ptr = message.continues[swipe_id];
+    for (let branch of message.continues_head[swipe_id])
         ptr = ptr.continues[branch];
     message.mes = ptr.mes;
 
     ReRenderLastMessage();
 
-    eventSource.emit(event_types.MESSAGE_EDITED, generationDetails.message_id);
+    eventSource.emit(event_types.MESSAGE_EDITED, chat.length - 1);
 }
 
 
