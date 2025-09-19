@@ -57,7 +57,7 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
  * - Undo moves the head one level up.
  * - Regens performs an undo to add a new sibling via (continue) generation
  * - History use move the head to the appropriate node within the continue tree and update mes/swipes accordingly
- * - Edit - TBD
+ * - Edit - set continues to the currently edited msg
  *
  * Notes:
  * - Unless edited, a parent mes in continues will be a prefix to all children
@@ -143,13 +143,11 @@ const onGenerationStopped = async(message_id)=>{
         message.continues_head[message.swipe_id].push(ptr.continues.length)
         ptr.continues.push( { mes: message.mes, continues: [] } );
     }
+    saveChatDebounced();
 };
 
 // on click/command to undo. set the last arg to true to skip emits
 const onUndo = async (...args /* , skip_emit = false */) => {
-
-    // TODO: Validate position for deleted messages.
-    // TODO: Validate metadata exists
 
     const skipEmit = ( args.length == 0 ? false : (args[args.length - 1] === true) );
     if (! skipEmit) log('undo');
@@ -160,8 +158,8 @@ const onUndo = async (...args /* , skip_emit = false */) => {
     const message = chat[message_id];
     const swipe_id = message.swipe_id;
 
-    // Cannot undo at the base of message.
-    if (message.continues_head.length == 0) return;
+    // Cannot undo at the base of message (or unitilitialized messages)
+    if (message.continues_head === undefined || message.continues_head.length == 0) return;
 
     // Pop the head pointer, moving to the parent continue
     message.continues_head[swipe_id].pop();
@@ -172,10 +170,9 @@ const onUndo = async (...args /* , skip_emit = false */) => {
         ptr = ptr.continues[branch];
     message.mes = ptr.mes;
 
-    ReRenderLastMessage();
-
     if(!skipEmit)
         eventSource.emit(event_types.MESSAGE_EDITED, message_id);
+    ReRenderLastMessage();
 }
 
 // on click/command to regen
@@ -191,7 +188,7 @@ const onRegen = async () => {
 // on click/command to set continue position (cotinue history)
 const onSetHead = (_, head) => {
 
-    // Test for valid formatting
+    // Regex Test for valid formatting
     if (!head.match(/^[0-9]+(\s*,\s*[0-9]+)*$/))
     {
         log("setHead invalid formatting: ", head);
@@ -225,7 +222,7 @@ const onSetHead = (_, head) => {
     {
         if (branch < 0 || branch >= ptr.continues.length)
         {
-            log("setHead index ", branch, "of", target, "too high");
+            log("setHead index ", branch, "of", head, "too high for", target);
             return;
         }
         ptr = ptr.continues[branch];
@@ -239,9 +236,8 @@ const onSetHead = (_, head) => {
         ptr = ptr.continues[branch];
     message.mes = ptr.mes;
 
-    ReRenderLastMessage();
-
     eventSource.emit(event_types.MESSAGE_EDITED, message_id);
+    ReRenderLastMessage();
 }
 
 // on MESSAGE_EDITED event handler. Save message back to continues
@@ -255,6 +251,8 @@ const onMessageEdited = async (message_id) => {
     for (let branch of message.continues_head[swipe_id])
         ptr = ptr.continues[branch];
     ptr.mes = message.mes;
+
+    saveChatDebounced();
 }
 
 
@@ -412,13 +410,14 @@ eventSource.on(event_types.APP_READY, ()=>{
 
     let registeredEvents = {
         GENERATION_STARTED: onGenerationStarted,
-//        GENERATION_STOPPED: onGenerationStopped,
         CHARACTER_MESSAGE_RENDERED: onGenerationStopped,
-//        USER_MESSAGE_RENDERED: onGenerationStopped,
         MESSAGE_EDITED: onMessageEdited,
+        USER_MESSAGE_RENDERED: noopt,
         CHAT_CHANGED: noopt,
         MESSAGE_DELETED: noopt,
         MESSAGE_SWIPED: noopt
+        //GENERATION_STOPPED: onGenerationStopped
+
     };
 
     for (const [e, f] of Object.entries(registeredEvents))
@@ -451,7 +450,7 @@ eventSource.on(event_types.APP_READY, ()=>{
             helpString: "Sets continue head for the current/last message. Must be a string of: 'swipe_id,continues ...' ex: '0' or '0,0,1'",
             unnamedArgumentList: [
                 SlashCommandArgument.fromProps({
-                    description: "json array for continues_head: '[swipe_id, continue_index, continue_index, ...]'",
+                    description: "comma separated list for continues_head: '[swipe_id, continue_index, continue_index, ...]'",
                     typeList: [ARGUMENT_TYPE.STRING],
                     isRequired: true,
                 })
