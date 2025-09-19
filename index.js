@@ -71,9 +71,7 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
 
 // Save generation details from onGenerationStarted
 const generationDetails = {
-    type: null,
-    swipe_id: null,
-    message_id: null
+    type: null
 };
 
 // on GENERATION_STARTED event handler.
@@ -145,9 +143,6 @@ const onGenerationStopped = async(message_id)=>{
         message.continues_head[message.swipe_id].push(ptr.continues.length)
         ptr.continues.push( { mes: message.mes, continues: [] } );
     }
-
-    generationDetails.swipe_id = message.swipe_id;
-    generationDetails.message_id = message_id;
 };
 
 // on click/command to undo. set the last arg to true to skip emits
@@ -159,24 +154,28 @@ const onUndo = async (...args /* , skip_emit = false */) => {
     const skipEmit = ( args.length == 0 ? false : (args[args.length - 1] === true) );
     if (! skipEmit) log('undo');
 
-    const message = chat[generationDetails.message_id];
+    if (chat.length == 0) return;
+
+    const message_id = chat.length - 1;
+    const message = chat[message_id];
+    const swipe_id = message.swipe_id;
 
     // Cannot undo at the base of message.
     if (message.continues_head.length == 0) return;
 
     // Pop the head pointer, moving to the parent continue
-    message.continues_head[generationDetails.swipe_id].pop();
+    message.continues_head[swipe_id].pop();
 
     // Set the current message to the head's message and rerender.
-    let ptr = message.continues[generationDetails.swipe_id];
-    for (let branch of message.continues_head[generationDetails.swipe_id])
+    let ptr = message.continues[swipe_id];
+    for (let branch of message.continues_head[swipe_id])
         ptr = ptr.continues[branch];
     message.mes = ptr.mes;
 
     ReRenderLastMessage();
 
     if(!skipEmit)
-        eventSource.emit(event_types.MESSAGE_EDITED, generationDetails.message_id);
+        eventSource.emit(event_types.MESSAGE_EDITED, message_id);
 }
 
 // on click/command to regen
@@ -210,7 +209,8 @@ const onSetHead = (_, head) => {
 
     if (target.length == 0) return;
 
-    const message = chat[chat.length - 1];
+    const message_id = chat.length - 1;
+    const message = chat[message_id];
     const swipe_id = target.shift();
     if (swipe_id < 0 || swipe_id >= message.swipes.length)
     {
@@ -241,7 +241,20 @@ const onSetHead = (_, head) => {
 
     ReRenderLastMessage();
 
-    eventSource.emit(event_types.MESSAGE_EDITED, chat.length - 1);
+    eventSource.emit(event_types.MESSAGE_EDITED, message_id);
+}
+
+// on MESSAGE_EDITED event handler. Save message back to continues
+const onMessageEdited = async (message_id) {
+
+    const message = chat[message_id];
+    const swipe_id = message.swipe_id;
+
+    // Save current message back into continues.
+    let ptr = message.continues[swipe_id];
+    for (let branch of message.continues_head[swipe_id])
+        ptr = ptr.continues[branch];
+    ptr.mes = message.mes;
 }
 
 
@@ -261,7 +274,8 @@ function LoadSettings() {
 
 // Re-render last text message if mes is altered without generation (undo/history)
 const ReRenderLastMessage = () => {
-    // TODO: Validation
+
+    if (chat.length == 0) return;
 
     const message = chat[chat.length -1];
     const txt = messageFormatting (
@@ -401,7 +415,7 @@ eventSource.on(event_types.APP_READY, ()=>{
 //        GENERATION_STOPPED: onGenerationStopped,
         CHARACTER_MESSAGE_RENDERED: onGenerationStopped,
 //        USER_MESSAGE_RENDERED: onGenerationStopped,
-        MESSAGE_EDITED: noopt,
+        MESSAGE_EDITED: onMessageEdited,
         CHAT_CHANGED: noopt,
         MESSAGE_DELETED: noopt,
         MESSAGE_SWIPED: noopt
