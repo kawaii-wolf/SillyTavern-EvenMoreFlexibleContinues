@@ -245,7 +245,7 @@ const onSetHead = (_, head) => {
 }
 
 // on MESSAGE_EDITED event handler. Save message back to continues
-const onMessageEdited = async (message_id) {
+const onMessageEdited = async (message_id) => {
 
     const message = chat[message_id];
     const swipe_id = message.swipe_id;
