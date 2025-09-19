@@ -232,7 +232,7 @@ const onSetHead = (_, head) => {
     }
 
     // Okay, head is valid, overwrite and apply.
-    message.continues_head = target;
+    message.continues_head[swipe_id] = target;
 
     ptr = message.continues[swipe_id];
     for (let branch of message.continues_head[swipe_id])
