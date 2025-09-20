@@ -387,15 +387,51 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 
     // TODO ? ⥱ For injected continue?
 
+    const buttons = [
+        {
+            class: 'emfc--undo',
+            text: '⮌',
+            title: "Undo last continue",
+            setting: "emfc--buttonsUndo"
+        },{
+            class: 'emfc--regen',
+            text: '↻',
+            title: "Regen last continue",
+            setting: "emfc--buttonsRegen"
+        },{
+            class: 'emfc--redo',
+            text: '⮓',
+            title: "Redo a previous regen/continue",
+            setting: "emfc--buttonsRedo"
+        },{
+            class: 'emfc--history',
+            text: '▤',
+            title: "Show History for all continues",
+            setting: "emfc--buttonsHistory"
+        }
+    ];
+
     const buttonGroup = document.createElement('div'); {
         buttonGroup.classList.add('emfc--root');
         buttonGroup.setAttribute('data-emfc-orientation', buttonOrientation);
 
+        for (const button of buttons) {
+            const control = document.createElement('span'); {
+                control.classList.add('emfc--action');
+                control.classList.add(button.class);
+                control.textContent = button.text;
+                control.title = button.title;
+                control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
+            }
+            buttonGroup.append(control);
+        }
+        /*
         const undoButton = document.createElement('span'); {
             undoButton.classList.add('emfc--undo');
             undoButton.classList.add('emfc--action');
             undoButton.textContent = '⮌';
             undoButton.title = "Undo last continue";
+            undoButton.style.display = (extensionSettings.emfc["emfc--buttonsUndo"] ? '' : 'none');
         };
         buttonGroup.append(undoButton);
 
@@ -404,6 +440,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             regenButton.classList.add('emfc--action');
             regenButton.textContent = '↻';
             regenButton.title = "Regen last continue";
+            regenButton.style.display = (extensionSettings.emfc["emfc--buttonsRegen"] ? '' : 'none');
         };
         buttonGroup.append(regenButton);
 
@@ -412,6 +449,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             redoButton.classList.add('emfc--action');
             redoButton.textContent = '⮓';
             redoButton.title = "Redo a previous regen/continue";
+            redoButton.style.display = (extensionSettings.emfc["emfc--buttonsRedo"] ? '' : 'none');
         };
         buttonGroup.append(redoButton);
 
@@ -420,8 +458,10 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             swipesButton.classList.add('emfc--action');
             swipesButton.textContent = '▤';
             swipesButton.title = "Show History for all continues";
+            swipesButton.style.display = (extensionSettings.emfc["emfc--buttonsHistory"] ? '' : 'none');
         };
         buttonGroup.append(swipesButton);
+        */
     }
     return buttonGroup;
 }
