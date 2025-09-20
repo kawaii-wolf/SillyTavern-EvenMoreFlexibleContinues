@@ -75,8 +75,7 @@
   padding: 0;
 }
 .emfc--ctx-blocker {
-  backdrop-filter: blur(10px);
-  background-color: rgba(0 0 0 / 10%);
+  background-color: rgba(0 0 0 / 20%);
   bottom: 0;
   left: 0;
   position: fixed;
