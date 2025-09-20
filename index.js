@@ -447,7 +447,7 @@ const RenderHistoryMenu = (message_id, flat) => {
     }
     const blocker = document.createElement('div'); {
         blocker.classList.add('emfc--ctx-blocker');
-        blocker.addEventListener('click', ()=>{ blocker.remove(); });
+        //blocker.addEventListener('click', ()=>{ blocker.remove(); });
         blocker.append(content);
         const rect = swipesTrigger.getBoundingClientRect();
         content.style.setProperty('--triggerTop', `${rect.bottom}px`);
