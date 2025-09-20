@@ -340,7 +340,7 @@ const RenderSettings = () => {
     hotkey_txt.value = extensionSettings.emfc['emfc--refreshHotkey'] ?? defaultSettings['emfc--refreshHotkey'];
     hotkey_txt.addEventListener('change',()=>{
         log('Setting change for','hotkey',hotkey_txt.value);
-        extensionSettings.emfc.['emfc--refreshHotkey'] = hotkey_txt.value;
+        extensionSettings.emfc['emfc--refreshHotkey'] = hotkey_txt.value;
         saveSettingsDebounced();
     });
 
