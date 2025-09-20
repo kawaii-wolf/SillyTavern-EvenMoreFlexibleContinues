@@ -29,22 +29,22 @@
 
 /**/
 
-.mfc--ctx-blocker:has(.mfc--tree) {
+.emfc--ctx-blocker:has(.emfc--tree) {
   font-size: smaller;
 }
-.mfc--ctx-blocker:has(.mfc--tree) > .mfc--tree > .mfc--treeText {
+.emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree > .emfc--treeText {
   color: var(--SmartThemeQuoteColor);
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--active {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--active {
   opacity: 0.8;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--active:hover {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--active:hover {
   opacity: 1;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--active > .mfc--tree > .mfc--treeText {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--active > .emfc--tree > .emfc--treeText {
   color: var(--SmartThemeQuoteColor);
 }
-.mfc--ctx-blocker:has(.mfc--tree) > .mfc--tree {
+.emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree {
   --triggerTop: 0px;
   --triggerRight: 0px;
   position: absolute;
@@ -54,29 +54,29 @@
   max-height: calc(100vh - 1em - var(--triggerTop));
   overflow: auto;
 }
-.mfc--ctx-blocker:has(.mfc--tree) > .mfc--tree.mfc--flipV {
+.emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree.emfc--flipV {
   top: unset;
   bottom: calc(100vh - var(--triggerTop));
   max-height: calc(100vh - 1em - (100vh - var(--triggerTop)));
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--treeText {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--treeText {
   white-space: pre-line;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--treeText:hover {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--treeText:hover {
   text-decoration: dotted underline;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--tree {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--tree {
   font-size: 1em;
   cursor: default;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--tree .list-group-item {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--tree .list-group-item {
   cursor: default;
 }
-.mfc--ctx-blocker:has(.mfc--tree) .mfc--tree > .mfc--children {
+.emfc--ctx-blocker:has(.emfc--tree) .emfc--tree > .emfc--children {
   margin: 0;
   padding: 0;
 }
-.mfc--ctx-blocker {
+.emfc--ctx-blocker {
   /* backdrop-filter: blur(1px); */
   /* background-color: rgba(0 0 0 / 10%); */
   bottom: 0;
