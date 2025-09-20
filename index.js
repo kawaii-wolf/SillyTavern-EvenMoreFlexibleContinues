@@ -439,7 +439,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 
 // Render blocking menu for continues.
 const RenderHistoryMenu = (message_id, flat, buttons) => {
-    log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'));
+    log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'),"around",buttons);
 
     const content = document.createElement('span'); {
         content.textContent = "TEST";
