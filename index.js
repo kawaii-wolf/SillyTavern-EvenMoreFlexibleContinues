@@ -443,6 +443,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
 
     const content = document.createElement('span'); {
         content.textContent = "TEST";
+        content.classList.add("emfc--tree");
     }
     const blocker = document.createElement('div'); {
         blocker.classList.add('emfc--ctx-blocker');
