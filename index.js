@@ -69,6 +69,7 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
  * NOTES:
  *   generateQuietPrompt @ https://docs.sillytavern.app/for-contributors/writing-extensions/
  *   TODO: Hold on actions if still generating
+ *   TODO: onhover/onunhover highlights
  */
 
 // Save generation details from onGenerationStarted
@@ -408,13 +409,13 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             text: '⮓',
             title: "Redo a previous regen/continue",
             setting: "emfc--buttonsRedo",
-            event: () => {},
+            event: () => { RenderHistoryMenu(message_id, true); },
         },{
             class: 'emfc--history',
             text: '▤',
             title: "Show History for all continues",
             setting: "emfc--buttonsHistory",
-            event: () => {},
+            event: () => { RenderHistoryMenu(message_id, false); },
         }
     ];
 
@@ -435,6 +436,11 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         }
     }
     return buttonGroup;
+}
+
+// Render blocking menu for continues.
+const RenderHistoryMenu = (message_id, flat) => {
+    log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'));
 }
 
 // Renders buttons as appropriate/needed for all chat messaging
