@@ -5,8 +5,6 @@
   left: 0.5em;
 }
 
-
-
 .last_mes .emfc--root[data-emfc-orientation="top"] > .emfc--action {
   font-size: 2em;
 }
@@ -27,6 +25,66 @@
 }
 .emfc--action:hover {
   opacity: 1;
+}
+
+/**/
+
+.mfc--ctx-blocker:has(.mfc--tree) {
+  font-size: smaller;
+}
+.mfc--ctx-blocker:has(.mfc--tree) > .mfc--tree > .mfc--treeText {
+  color: var(--SmartThemeQuoteColor);
+}
+.mfc--ctx-blocker:has(.mfc--tree) .mfc--active {
+  opacity: 0.8;
+}
+.mfc--ctx-blocker:has(.mfc--tree) .mfc--active:hover {
+  opacity: 1;
+}
+.mfc--ctx-blocker:has(.mfc--tree) .mfc--active > .mfc--tree > .mfc--treeText {
+  color: var(--SmartThemeQuoteColor);
+}
+.mfc--ctx-blocker:has(.mfc--tree) > .mfc--tree {
+  --triggerTop: 0px;
+  --triggerRight: 0px;
+  position: absolute;
+  top: var(--triggerTop);
+  left: var(--triggerRight);
+  max-width: calc(100vw - 1em - var(--triggerRight));
+  max-height: calc(100vh - 1em - var(--triggerTop));
+  overflow: auto;
+}
+.mfc--ctx-blocker:has(.mfc--tree) > .mfc--tree.mfc--flipV {
+  top: unset;
+  bottom: calc(100vh - var(--triggerTop));
+  max-height: calc(100vh - 1em - (100vh - var(--triggerTop)));
+}
+.mfc--ctx-blocker:has(.mfc--tree) .mfc--treeText {
+  white-space: pre-line;
+}
+.mfc--ctx-blocker:has(.mfc--tree) .mfc--treeText:hover {
+  text-decoration: dotted underline;
+}
+.mfc--ctx-blocker:has(.mfc--tree) .mfc--tree {
+  font-size: 1em;
+  cursor: default;
+}
+.mfc--ctx-blocker:has(.mfc--tree) .mfc--tree .list-group-item {
+  cursor: default;
+}
+.mfc--ctx-blocker:has(.mfc--tree) .mfc--tree > .mfc--children {
+  margin: 0;
+  padding: 0;
+}
+.mfc--ctx-blocker {
+  /* backdrop-filter: blur(1px); */
+  /* background-color: rgba(0 0 0 / 10%); */
+  bottom: 0;
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 999;
 }
 
 
@@ -122,63 +180,6 @@
 .emfc--branchPoint > .emfc--carousel > .emfc--child > .emfc--body {
   height: 100px;
   overflow-y: auto;
-}
-.emfc--ctx-blocker:has(.emfc--tree) {
-  font-size: smaller;
-}
-.emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree > .emfc--treeText {
-  color: var(--SmartThemeQuoteColor);
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--active {
-  opacity: 0.8;
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--active:hover {
-  opacity: 1;
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--active > .emfc--tree > .emfc--treeText {
-  color: var(--SmartThemeQuoteColor);
-}
-.emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree {
-  --triggerTop: 0px;
-  --triggerRight: 0px;
-  position: absolute;
-  top: var(--triggerTop);
-  left: var(--triggerRight);
-  max-width: calc(100vw - 1em - var(--triggerRight));
-  max-height: calc(100vh - 1em - var(--triggerTop));
-  overflow: auto;
-}
-.emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree.emfc--flipV {
-  top: unset;
-  bottom: calc(100vh - var(--triggerTop));
-  max-height: calc(100vh - 1em - (100vh - var(--triggerTop)));
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--treeText {
-  white-space: pre-line;
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--treeText:hover {
-  text-decoration: dotted underline;
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--tree {
-  font-size: 1em;
-  cursor: default;
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--tree .list-group-item {
-  cursor: default;
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--tree > .emfc--children {
-  margin: 0;
-  padding: 0;
-}
-.emfc--ctx-blocker {
-  /* backdrop-filter: blur(1px); * /
-  /* background-color: rgba(0 0 0 / 10%); * /
-  bottom: 0;
-  left: 0;
-  position: fixed;
-  right: 0;
-  top: 0;
-  z-index: 999;
 }
 .emfc--ctx-menu {
   position: absolute;

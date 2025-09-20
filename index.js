@@ -441,6 +441,21 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 // Render blocking menu for continues.
 const RenderHistoryMenu = (message_id, flat) => {
     log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'));
+
+    const content = document.createElement('span'); {
+        content.textContent = "TEST";
+    }
+    const blocker = document.createElement('div'); {
+        blocker.classList.add('emfc--ctx-blocker');
+        blocker.addEventListener('click', ()=>{ blocker.remove(); });
+        blocker.append(content);
+        const rect = swipesTrigger.getBoundingClientRect();
+        content.style.setProperty('--triggerTop', `${rect.bottom}px`);
+        content.style.setProperty('--triggerRight', `${rect.right}px`);
+        content.classList[rect.top > window.innerHeight / 2 ? 'add' : 'remove']('emfc--flipV');
+        document.body.append(blocker);
+    }
+
 }
 
 // Renders buttons as appropriate/needed for all chat messaging
