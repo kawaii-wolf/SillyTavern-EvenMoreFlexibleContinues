@@ -388,27 +388,33 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 
     // TODO ? ⥱ For injected continue?
 
+    const message_id = chatElement.getAttribute("mesid");
+
     const buttons = [
         {
             class: 'emfc--undo',
             text: '⮌',
             title: "Undo last continue",
-            setting: "emfc--buttonsUndo"
+            setting: "emfc--buttonsUndo",
+            event: onUndo,
         },{
             class: 'emfc--regen',
             text: '↻',
             title: "Regen last continue",
-            setting: "emfc--buttonsRegen"
+            setting: "emfc--buttonsRegen",
+            event: onRegen,
         },{
             class: 'emfc--redo',
             text: '⮓',
             title: "Redo a previous regen/continue",
-            setting: "emfc--buttonsRedo"
+            setting: "emfc--buttonsRedo",
+            event: () => {},
         },{
             class: 'emfc--history',
             text: '▤',
             title: "Show History for all continues",
-            setting: "emfc--buttonsHistory"
+            setting: "emfc--buttonsHistory",
+            event: () => {},
         }
     ];
 
@@ -423,6 +429,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
                 control.textContent = button.text;
                 control.title = button.title;
                 control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
+                control.addEventListener('click', button.event);
             }
             buttonGroup.append(control);
         }
