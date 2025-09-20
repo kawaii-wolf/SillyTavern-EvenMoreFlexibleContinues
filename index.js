@@ -389,6 +389,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 
     // TODO ? ⥱ For injected continue?
 
+    const buttonGroup = document.createElement('div');
     const message_id = chatElement.getAttribute("mesid");
 
     const buttons = [
@@ -409,37 +410,35 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             text: '⮓',
             title: "Redo a previous regen/continue",
             setting: "emfc--buttonsRedo",
-            event: () => { RenderHistoryMenu(message_id, true); },
+            event: () => { RenderHistoryMenu(message_id, true, buttonGroup); },
         },{
             class: 'emfc--history',
             text: '▤',
             title: "Show History for all continues",
             setting: "emfc--buttonsHistory",
-            event: () => { RenderHistoryMenu(message_id, false); },
+            event: () => { RenderHistoryMenu(message_id, false, buttonGroup); },
         }
     ];
 
-    const buttonGroup = document.createElement('div'); {
-        buttonGroup.classList.add('emfc--root');
-        buttonGroup.setAttribute('data-emfc-orientation', buttonOrientation);
+    buttonGroup.classList.add('emfc--root');
+    buttonGroup.setAttribute('data-emfc-orientation', buttonOrientation);
 
-        for (const button of buttons) {
-            const control = document.createElement('span'); {
-                control.classList.add('emfc--action');
-                control.classList.add(button.class);
-                control.textContent = button.text;
-                control.title = button.title;
-                control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
-                control.addEventListener('click', button.event);
-            }
-            buttonGroup.append(control);
+    for (const button of buttons) {
+        const control = document.createElement('span'); {
+            control.classList.add('emfc--action');
+            control.classList.add(button.class);
+            control.textContent = button.text;
+            control.title = button.title;
+            control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
+            control.addEventListener('click', button.event);
         }
+        buttonGroup.append(control);
     }
     return buttonGroup;
 }
 
 // Render blocking menu for continues.
-const RenderHistoryMenu = (message_id, flat) => {
+const RenderHistoryMenu = (message_id, flat, buttons) => {
     log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'));
 
     const content = document.createElement('span'); {
@@ -449,7 +448,7 @@ const RenderHistoryMenu = (message_id, flat) => {
         blocker.classList.add('emfc--ctx-blocker');
         //blocker.addEventListener('click', ()=>{ blocker.remove(); });
         blocker.append(content);
-        const rect = swipesTrigger.getBoundingClientRect();
+        const rect = buttons.getBoundingClientRect();
         content.style.setProperty('--triggerTop', `${rect.bottom}px`);
         content.style.setProperty('--triggerRight', `${rect.right}px`);
         content.classList[rect.top > window.innerHeight / 2 ? 'add' : 'remove']('emfc--flipV');
