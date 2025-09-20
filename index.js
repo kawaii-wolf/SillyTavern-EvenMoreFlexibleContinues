@@ -301,6 +301,7 @@ const ReRenderLastMessage = () => {
 
 // Render HTML settings
 const RenderSettings = () => {
+    // Set HTML for settings
     const html = `
     <div class="emfc--settings">
         <div class="inline-drawer">
@@ -425,43 +426,6 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             }
             buttonGroup.append(control);
         }
-        /*
-        const undoButton = document.createElement('span'); {
-            undoButton.classList.add('emfc--undo');
-            undoButton.classList.add('emfc--action');
-            undoButton.textContent = '⮌';
-            undoButton.title = "Undo last continue";
-            undoButton.style.display = (extensionSettings.emfc["emfc--buttonsUndo"] ? '' : 'none');
-        };
-        buttonGroup.append(undoButton);
-
-        const regenButton = document.createElement('span'); {
-            regenButton.classList.add('emfc--regen');
-            regenButton.classList.add('emfc--action');
-            regenButton.textContent = '↻';
-            regenButton.title = "Regen last continue";
-            regenButton.style.display = (extensionSettings.emfc["emfc--buttonsRegen"] ? '' : 'none');
-        };
-        buttonGroup.append(regenButton);
-
-        const redoButton =  document.createElement('span'); {
-            redoButton.classList.add('emfc--redo');
-            redoButton.classList.add('emfc--action');
-            redoButton.textContent = '⮓';
-            redoButton.title = "Redo a previous regen/continue";
-            redoButton.style.display = (extensionSettings.emfc["emfc--buttonsRedo"] ? '' : 'none');
-        };
-        buttonGroup.append(redoButton);
-
-        const swipesButton = document.createElement('span'); {
-            swipesButton.classList.add('emfc--history');
-            swipesButton.classList.add('emfc--action');
-            swipesButton.textContent = '▤';
-            swipesButton.title = "Show History for all continues";
-            swipesButton.style.display = (extensionSettings.emfc["emfc--buttonsHistory"] ? '' : 'none');
-        };
-        buttonGroup.append(swipesButton);
-        */
     }
     return buttonGroup;
 }
