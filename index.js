@@ -446,10 +446,10 @@ const RenderButtonsAll = () => {
             chatElementTop.querySelector('.emfc--root[data-emfc="top"]').remove();
 
         // If bottom buttons enabled and chat element doesn't have buttons, add them'
-        if (extensionSettings.emfc.['emfc--buttonsBottom'] && !chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
+        if (extensionSettings.emfc['emfc--buttonsBottom'] && !chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
             chatElementBot.append(BuildButtonsFor(chatElement,'bottom'));
         // If they are disabled but exist, remove them
-        else if (!extensionSettings.emfc.['emfc--buttonsBottom'] && chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
+        else if (!extensionSettings.emfc['emfc--buttonsBottom'] && chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
             chatElementBot.querySelector('.emfc--root[data-emfc="bottom"]').remove();
     }
 }
