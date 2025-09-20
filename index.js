@@ -356,7 +356,7 @@ const RenderSettings = () => {
             log("Setting change for", group, control.value);
             extensionSettings.emfc[group] = control.checked;
             saveSettingsDebounced();
-            RenderButtonsAll();
+            RenderButtonGroups();
         });
     }
 
@@ -376,7 +376,7 @@ const RenderSettings = () => {
             saveSettingsDebounced();
 
             document.querySelectorAll('.' + action).forEach( (e) => {
-                e.style.visibility = (control.checked ? '' : 'none');
+                e.style.display = (control.checked ? '' : 'none');
             });
         });
     }
@@ -387,9 +387,9 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 
     // TODO ? ⥱ For injected continue?
 
-    const buttonSet = document.createElement('div'); {
-        buttonSet.classList.add('emfc--root');
-        buttonSet.setAttribute('data-emfc-orientation', buttonOrientation);
+    const buttonGroup = document.createElement('div'); {
+        buttonGroup.classList.add('emfc--root');
+        buttonGroup.setAttribute('data-emfc-orientation', buttonOrientation);
 
         const undoButton = document.createElement('span'); {
             undoButton.classList.add('emfc--undo');
@@ -397,7 +397,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             undoButton.textContent = '⮌';
             undoButton.title = "Undo last continue";
         };
-        buttonSet.append(undoButton);
+        buttonGroup.append(undoButton);
 
         const regenButton = document.createElement('span'); {
             regenButton.classList.add('emfc--regen');
@@ -405,7 +405,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             regenButton.textContent = '↻';
             regenButton.title = "Regen last continue";
         };
-        buttonSet.append(regenButton);
+        buttonGroup.append(regenButton);
 
         const redoButton =  document.createElement('span'); {
             redoButton.classList.add('emfc--redo');
@@ -413,7 +413,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             redoButton.textContent = '⮓';
             redoButton.title = "Redo a previous regen/continue";
         };
-        buttonSet.append(redoButton);
+        buttonGroup.append(redoButton);
 
         const swipesButton = document.createElement('span'); {
             swipesButton.classList.add('emfc--history');
@@ -421,13 +421,13 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             swipesButton.textContent = '▤';
             swipesButton.title = "Show History for all continues";
         };
-        buttonSet.append(swipesButton);
+        buttonGroup.append(swipesButton);
     }
-    return buttonSet;
+    return buttonGroup;
 }
 
 // Renders buttons as appropriate/needed for all chat messaging
-const RenderButtonsAll = () => {
+const RenderButtonGroups = () => {
 
     // TODO this
     // TODO pass chat message for history/redo, not the html
@@ -464,10 +464,10 @@ eventSource.on(event_types.APP_READY, ()=>{
         GENERATION_STARTED: onGenerationStarted,
         CHARACTER_MESSAGE_RENDERED: onGenerationStopped,
         MESSAGE_EDITED: onMessageEdited,
-        USER_MESSAGE_RENDERED: RenderButtonsAll,
-        CHAT_CHANGED: RenderButtonsAll,
-        MESSAGE_DELETED: RenderButtonsAll,
-        MESSAGE_SWIPED: RenderButtonsAll,
+        USER_MESSAGE_RENDERED: RenderButtonGroups,
+        CHAT_CHANGED: RenderButtonGroups,
+        MESSAGE_DELETED: RenderButtonGroups,
+        MESSAGE_SWIPED: RenderButtonGroups,
         //GENERATION_STOPPED: RenderButtonsAll
     };
 
