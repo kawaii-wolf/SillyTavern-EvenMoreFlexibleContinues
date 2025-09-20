@@ -27,8 +27,6 @@
   opacity: 1;
 }
 
-/**/
-
 .emfc--ctx-blocker:has(.emfc--tree) {
   font-size: smaller;
 }
@@ -87,25 +85,19 @@
   z-index: 999;
 }
 
+.emfc--ctx-item {
+  position: relative;
+}
 
-
-/*
-@keyframes emfc--flash {
-  0% {
-    filter: invert(0);
+@media screen and (max-width: 1000px) {
+  .emfc--ctx-blocker {
+    position: absolute;
   }
-  50% {
-    filter: invert(1);
-  }
-  100% {
-    filter: invert(0);
+  .list-group .list-group-item.emfc--ctx-item {
+    padding: 1em;
   }
 }
 
-
-.last_mes .emfc--root[data-emfc-orientation="top"] > .emfc--undo {
-  display: none;
-}
 .emfc--hover {
   position: relative;
 }
@@ -123,120 +115,3 @@
 .emfc--hover *.emfc--hoverOverlay * {
   opacity: 1;
 }
-.emfc--flash {
-  animation-name: flash;
-  animation-duration: 500ms;
-  animation-timing-function: linear;
-  animation-delay: 0s;
-  animation-iteration-count: 1;
-}
-.emfc--trigger {
-  display: inline-block;
-  cursor: pointer;
-}
-.emfc--branchPoint ::-webkit-scrollbar {
-  height: 10px;
-}
-.emfc--branchPoint ::-webkit-scrollbar-thumb {
-  border-top: 2px solid transparent;
-}
-.emfc--branchPoint > .emfc--header {
-  background-color: #505050;
-  cursor: pointer;
-  text-align: center;
-  opacity: 0.75;
-}
-.emfc--branchPoint > .emfc--header:hover {
-  opacity: 1;
-}
-.emfc--branchPoint > .emfc--carousel {
-  display: none;
-  flex: 0 0 100px;
-  gap: 1em;
-  justify-Content: flex-start;
-  overflow-x: auto;
-}
-.emfc--branchPoint > .emfc--carousel.emfc--active {
-  display: flex;
-}
-.emfc--branchPoint > .emfc--carousel > .emfc--child {
-  flex: 0 0 30%;
-  cursor: pointer;
-  width: 30%;
-  border: 2px solid #505050;
-  font-size: smaller;
-  opacity: 0.5;
-}
-.emfc--branchPoint > .emfc--carousel > .emfc--child:hover {
-  opacity: 1;
-}
-.emfc--branchPoint > .emfc--carousel > .emfc--child.emfc--current {
-  border-color: blue;
-}
-.emfc--branchPoint > .emfc--carousel > .emfc--child > .emfc--header {
-  font-style: italic;
-  border-bottom: 1px solid #505050;
-}
-.emfc--branchPoint > .emfc--carousel > .emfc--child > .emfc--body {
-  height: 100px;
-  overflow-y: auto;
-}
-.emfc--ctx-menu {
-  position: absolute;
-  overflow: visible;
-  font-size: smaller;
-}
-.list-group .list-group-item.emfc--ctx-header {
-  font-weight: bold;
-  cursor: default;
-}
-.emfc--ctx-item + .emfc--ctx-header {
-  border-top: 1px solid;
-}
-.emfc--ctx-item {
-  position: relative;
-}
-.emfc--ctx-expander {
-  border-left: 1px solid;
-  margin-left: 1em;
-  text-align: center;
-  width: 2em;
-}
-.emfc--ctx-expander:hover {
-  font-weight: bold;
-}
-.emfc--ctx-sub-menu {
-  position: absolute;
-  top: 0;
-  left: 100%;
-}
-@media screen and (max-width: 1000px) {
-  .emfc--ctx-blocker {
-    position: absolute;
-  }
-  .list-group .list-group-item.emfc--ctx-item {
-    padding: 1em;
-  }
-}
-.emfc--swipesModal .emfc--swipe {
-  cursor: pointer;
-  border: 1px solid var(--SmartThemeBorderColor);
-  border-radius: 10px;
-  padding: 10px;
-  text-align: justify;
-  opacity: 0.5;
-  transition: 200ms;
-  margin-bottom: 1em;
-  position: relative;
-  margin-left: 0.7em;
-}
-.emfc--swipesModal .emfc--swipe:hover {
-  opacity: 1;
-}
-.emfc--swipesModal .emfc--swipe.emfc--current {
-  opacity: 0.75;
-}
-.emfc--swipesModal .emfc--swipe.emfc--current:hover {
-  opacity: 1;
-}
-*/

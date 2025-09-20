@@ -455,7 +455,6 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
         content.classList[rect.top > window.innerHeight / 2 ? 'add' : 'remove']('emfc--flipV');
         document.body.append(blocker);
     }
-
 }
 
 // Renders buttons as appropriate/needed for all chat messaging
