@@ -147,6 +147,7 @@ const onGenerationStopped = async(message_id)=>{
         ptr.continues.push( { mes: message.mes, continues: [] } );
     }
     saveChatDebounced();
+    RenderButtonGroups();
 };
 
 // on click/command to undo. set the last arg to true to skip emits
@@ -629,7 +630,6 @@ eventSource.on(event_types.APP_READY, ()=>{
         CHAT_CHANGED: RenderButtonGroups,
         MESSAGE_DELETED: RenderButtonGroups,
         MESSAGE_SWIPED: RenderButtonGroups,
-        GENERATION_STOPPED: RenderButtonGroups,
     };
 
     for (const [e, f] of Object.entries(registeredEvents))
