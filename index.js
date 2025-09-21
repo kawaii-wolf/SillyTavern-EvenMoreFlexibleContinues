@@ -480,12 +480,15 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
         content = recursiveHistoryTreeBuild(ptr, lastMessage, swipe_id, true);
 
         if (message.continues_head[swipe_id].length > 0)
-            content.querySelector('ul').children[message.continues_head[swipe_id][message.continues_head[swipe_id].length - 1]].classList.add('mfc--active');
+        {
+            const last_id = message.continues_head[swipe_id][message.continues_head[swipe_id].length - 1];
+            content.querySelector('ul').children[last_id].classList.add('emfc--active');
+        }
     } else {
         content = recursiveHistoryTreeBuild(message.continues[swipe_id], "", swipe_id, false);
     }
 
-    // TODO : li.classList.add('mfc--active');
+    // TODO : li.classList.add('emfc--active');
 
     const blocker = document.createElement('div');
     blocker.classList.add('emfc--ctx-blocker');
