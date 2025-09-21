@@ -495,7 +495,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
 }
 
 // Recurive build for entire tree for all continues of a swipe. Skip recursion if flat
-const recursiveHistoryTreeBuild = (ptr, parentText, path, flat) => {
+const recursiveHistoryTreeBuild = (ptr, parentText, path, flat, stop = false) => {
 
     // Container element
     const el = document.createElement('div');
@@ -513,6 +513,9 @@ const recursiveHistoryTreeBuild = (ptr, parentText, path, flat) => {
     textLink.addEventListener('click', ()=>{ onSetHead ("", path); } );
     el.append(textLink);
 
+    // For flat trees, don't recurse past the first set of children'
+    if (stop) return el;
+
     // If continues, create ui + li for each child continues
     if (ptr.continues.length > 0) {
         const ul = document.createElement('ul');
@@ -520,8 +523,10 @@ const recursiveHistoryTreeBuild = (ptr, parentText, path, flat) => {
         for (let i = 0; i < ptr.continues.length; i++) {
             const li = document.createElement('li');
             li.classList.add('list-group-item');
-            if (!flat)
-                li.append(recursiveHistoryTreeBuild(ptr.continues[i], ptr.mes, path + ',' + i, flat));
+            if (flat)
+                li.append(recursiveHistoryTreeBuild(ptr.continues[i], ptr.mes, path + ',' + i, flat, true));
+            else
+                li.append(recursiveHistoryTreeBuild(ptr.continues[i], ptr.mes, path + ',' + i, flat, false));
             ul.append(li);
         }
         el.append(ul);
