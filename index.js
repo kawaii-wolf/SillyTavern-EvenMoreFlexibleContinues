@@ -425,8 +425,6 @@ const RenderSettings = () => {
                 e.style.display = (control.checked ? '' : 'none');
             });
         });
-        control.addEventListener('pointerenter',onHoverHighlight);
-        control.addEventListener('pointerleave',onUnHoverHighlight);
     }
 }
 
@@ -503,6 +501,8 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         control.title = button.title;
         control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
         control.addEventListener('click', button.event);
+        control.addEventListener('pointerenter',onHoverHighlight);
+        control.addEventListener('pointerleave',onUnHoverHighlight);
         buttonGroup.append(control);
     }
     return buttonGroup;
@@ -596,7 +596,6 @@ const recursiveHistoryTreeBuild = (ptr, parentText, path, flat, stop = false) =>
     }
     return el;
 };
-
 
 // On application intialized, load settings and begin event/command registration.
 eventSource.on(event_types.APP_READY, ()=>{
