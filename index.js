@@ -479,7 +479,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
             text = text.substring(parentText.length);
         const textLink = document.createElement('div');
         textLink.classList.add('mfc--treeText');
-        textLink.textContent = text + JSON.stringify(ptr);
+        textLink.textContent = text;
         //textLink.addEventListener('click', ()=>{} ); // TODO event listener
         el.append(textLink);
 
