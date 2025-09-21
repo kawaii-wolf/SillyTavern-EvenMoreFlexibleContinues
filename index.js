@@ -302,6 +302,8 @@ const ReRenderLastMessage = () => {
 
 const onHoverHighlight = () => {
 
+    log('hovering');
+
     const message = chat[chat.length - 1];
     const swipe_id = message.swipe_id;
 
@@ -333,6 +335,9 @@ const onHoverHighlight = () => {
 }
 
 const onUnHoverHighlight = () => {
+
+    log('done hovering');
+
     document.querySelectorAll('.emfc--hoverOverlay').forEach( (e) => { e.remove(); } );
     document.querySelectorAll('.emfc--hover').forEach( (e) => { e.classList.remove('emfc--hover'); } );
 }
