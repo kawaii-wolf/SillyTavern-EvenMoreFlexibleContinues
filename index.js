@@ -469,7 +469,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     const swipe_id = chat[message_id].swipe_id;
 
     const recurse = (ptr, parentText) => {
-        el = document.createElement('div');
+        const el = document.createElement('div');
         el.classList.add('mfc--tree');
         el.classList.add('list-group');
         el.classList.add('mfc--ctx-item');
