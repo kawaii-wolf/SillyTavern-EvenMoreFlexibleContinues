@@ -470,15 +470,15 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
 
     const recurse = (ptr, parentText) => {
         const el = document.createElement('div');
-        el.classList.add('mfc--tree');
+        el.classList.add('emfc--tree');
         el.classList.add('list-group');
-        el.classList.add('mfc--ctx-item');
+        el.classList.add('emfc--ctx-item');
 
         let text = ptr.mes;
         if (text.startsWith(parentText))
             text = text.substring(parentText.length);
         const textLink = document.createElement('div');
-        textLink.classList.add('mfc--treeText');
+        textLink.classList.add('emfc--treeText');
         textLink.textContent = text;
         //textLink.addEventListener('click', ()=>{} ); // TODO event listener
         el.append(textLink);
@@ -486,7 +486,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
         if (ptr.continues.length > 0) {
 
             const ul = document.createElement('ul');
-            ul.classList.add('mfc--children');
+            ul.classList.add('emfc--children');
             for (const child of ptr.continues) {
                 const li = document.createElement('li');
                 li.classList.add('list-group-item');
