@@ -384,6 +384,31 @@ const RenderSettings = () => {
     }
 }
 
+// Renders buttons as appropriate/needed for chat messages
+const RenderButtonGroups = () => {
+
+    // Generate/remove top/bottom buttons depending on settings
+    const chatElements = Array.from(document.querySelectorAll('#chat .mes'));
+    for (const chatElement of chatElements){
+        const chatElementTop = chatElement.querySelector('.name_text').parentElement;
+        const chatElementBot = chatElement;
+
+        // If top buttons enabled and chat element doesn't have buttons, add them'
+        if (extensionSettings.emfc['emfc--buttonsTop'] && !chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
+            chatElementTop.append(BuildButtonsFor(chatElement,'top'));
+        // If they are disabled but exist, remove them
+        else if (!extensionSettings.emfc['emfc--buttonsTop'] && chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
+            chatElementTop.querySelector('.emfc--root[data-emfc-orientation="top"]').remove();
+
+        // If bottom buttons enabled and chat element doesn't have buttons, add them'
+        if (extensionSettings.emfc['emfc--buttonsBottom'] && !chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
+            chatElementBot.append(BuildButtonsFor(chatElement,'bottom'));
+        // If they are disabled but exist, remove them
+        else if (!extensionSettings.emfc['emfc--buttonsBottom'] && chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
+            chatElementBot.querySelector('.emfc--root[data-emfc-orientation="bottom"]').remove();
+    }
+}
+
 // Build UI button sets for RenderButtonsAll
 const BuildButtonsFor = (chatElement, buttonOrientation) => {
 
@@ -420,31 +445,68 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         }
     ];
 
+    // Set properties for button group div and add buttons to group.
     buttonGroup.classList.add('emfc--root');
     buttonGroup.setAttribute('data-emfc-orientation', buttonOrientation);
 
     for (const button of buttons) {
-        const control = document.createElement('span'); {
-            control.classList.add('emfc--action');
-            control.classList.add(button.class);
-            control.textContent = button.text;
-            control.title = button.title;
-            control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
-            control.addEventListener('click', button.event);
-        }
+        const control = document.createElement('span');
+        control.classList.add('emfc--action');
+        control.classList.add(button.class);
+        control.textContent = button.text;
+        control.title = button.title;
+        control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
+        control.addEventListener('click', button.event);
         buttonGroup.append(control);
     }
     return buttonGroup;
 }
 
-// Render blocking menu for continues.
+// Render blocking menu for continues History/Redo.
 const RenderHistoryMenu = (message_id, flat, buttons) => {
-    log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'),"around",buttons);
 
-    const content = document.createElement('span'); {
-        content.textContent = "TEST";
-        content.classList.add("emfc--tree");
-    }
+    log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'),"around", buttons);
+    const swipe_id = chat[message_id].swipe_id;
+
+    const recurse = (ptr, parentText) => {
+        el = document.createElement('div');
+        el.classList.add('mfc--tree');
+        el.classList.add('list-group');
+        el.classList.add('mfc--ctx-item');
+
+        let text = ptr.mes;
+        if (text.startsWith(parentText))
+            text = text.substring(parentText.length);
+        const textLink = document.createElement('div');
+        textLink.classList.add('mfc--treeText');
+        textLink.textContent = text + JSON.stringify(ptr);
+        //textLink.addEventListener('click', ()=>{} ); // TODO event listener
+        el.append(textLink);
+
+        if (ptr.continues.length > 0) {
+
+            const ul = document.createElement('ul');
+            ul.classList.add('mfc--children');
+            for (const child of ptr.continues) {
+                const li = document.createElement('li');
+                li.classList.add('list-group-item');
+                li.append(recurse(child, ptr.mes));
+                ul.append(li);
+            }
+            el.append(ul);
+        }
+        return el;
+    };
+
+    //    const content = document.createElement('span'); {
+    //        content.textContent = "TEST";
+    //        content.classList.add("emfc--tree");
+    //    }
+
+    const content = render(chat[message_id].continues[swipe_id], "");
+
+    // TODO : li.classList.add('mfc--active');
+
     const blocker = document.createElement('div'); {
         blocker.classList.add('emfc--ctx-blocker');
         blocker.addEventListener('click', ()=>{ blocker.remove(); });
@@ -457,33 +519,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     }
 }
 
-// Renders buttons as appropriate/needed for all chat messaging
-const RenderButtonGroups = () => {
 
-    // TODO this
-    // TODO pass chat message for history/redo, not the html
-
-    // Generate/remove top/bottom buttons depending on settings
-    const chatElements = Array.from(document.querySelectorAll('#chat .mes'));
-    for (const chatElement of chatElements){
-        const chatElementTop = chatElement.querySelector('.name_text').parentElement;
-        const chatElementBot = chatElement;
-
-        // If top buttons enabled and chat element doesn't have buttons, add them'
-        if (extensionSettings.emfc['emfc--buttonsTop'] && !chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
-            chatElementTop.append(BuildButtonsFor(chatElement,'top'));
-        // If they are disabled but exist, remove them
-        else if (!extensionSettings.emfc['emfc--buttonsTop'] && chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
-            chatElementTop.querySelector('.emfc--root[data-emfc-orientation="top"]').remove();
-
-        // If bottom buttons enabled and chat element doesn't have buttons, add them'
-        if (extensionSettings.emfc['emfc--buttonsBottom'] && !chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
-            chatElementBot.append(BuildButtonsFor(chatElement,'bottom'));
-        // If they are disabled but exist, remove them
-        else if (!extensionSettings.emfc['emfc--buttonsBottom'] && chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
-            chatElementBot.querySelector('.emfc--root[data-emfc-orientation="bottom"]').remove();
-    }
-}
 
 // On application intialized, load settings and begin event/command registration.
 eventSource.on(event_types.APP_READY, ()=>{
