@@ -7,7 +7,7 @@ const {
     extensionSettings, saveSettingsDebounced,
     chat,
     messageFormatting, substituteParams,
-//    delay,
+    delay,
     SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument,
 } = SillyTavern.getContext();
 
@@ -151,6 +151,7 @@ const onGenerationStopped = async(message_id)=>{
 
 // on click/command to undo. set the last arg to true to skip emits
 const onUndo = async (...args /* , skip_emit = false */) => {
+    if (IsBusy()) return;
 
     const skipEmit = ( args.length == 0 ? false : (args[args.length - 1] === true) );
     if (! skipEmit) log('undo');
@@ -182,6 +183,8 @@ const onUndo = async (...args /* , skip_emit = false */) => {
 const onRegen = async () => {
     log('regen');
 
+    if (IsBusy()) return;
+
     // Undo & continue
     onUndo(true);
     $('#option_continue').trigger('click');
@@ -192,6 +195,7 @@ const onRegen = async () => {
 const onSetHead = (_, head) => {
 
     log("setting head",head);
+    if (IsBusy()) return;
 
     // Regex Test for valid formatting
     if (!head.match(/^[0-9]+(\s*,\s*[0-9]+)*$/))
@@ -264,6 +268,11 @@ const onMessageEdited = async (message_id) => {
 ///////////////////////////////////////////////////////////////////////////////////
 // UI & ST Work
 
+// Avoid operations when actively generating
+const IsBusy = () => {
+    return (document.querySelector('#mes_stop').style.display != 'none');
+}
+
 // Load extension_settings
 const defaultSettings = {
     "emfc--refreshHotkey": '',
@@ -302,9 +311,9 @@ const ReRenderLastMessage = () => {
     document.querySelector('#chat .last_mes .mes_text').innerHTML = txt;
 }
 
+// Create a hover overlay that dims last continue if possible in current last message
 const onHoverHighlight = () => {
-
-    log('hovering');
+    if (IsBusy()) return;
 
     const message = chat[chat.length - 1];
     const swipe_id = message.swipe_id;
@@ -318,6 +327,9 @@ const onHoverHighlight = () => {
     for (let i = 0; i < message.continues_head[swipe_id].length - 1; i++)
         ptr = ptr.continues[message.continues_head[swipe_id][i]];
 
+    // Make sure parent is a prefix of current message
+    if (!message.mes.startsWith(ptr.mes)) return;
+
     const text = messageFormatting(
         substituteParams(ptr.mes),
         message.name,
@@ -325,6 +337,7 @@ const onHoverHighlight = () => {
         message.is_user
     );
 
+    // Add hover element to dim and overlay with copy of prefix parent message
     const lastMessage = document.querySelector('#chat .last_mes .mes_text');
     lastMessage.classList.add('emfc--hover');
 
@@ -336,10 +349,8 @@ const onHoverHighlight = () => {
     lastMessage.append(overlay);
 }
 
+// Remove hovering overlays/dimming
 const onUnHoverHighlight = () => {
-
-    log('done hovering');
-
     document.querySelectorAll('.emfc--hoverOverlay').forEach( (e) => { e.remove(); } );
     document.querySelectorAll('.emfc--hover').forEach( (e) => { e.classList.remove('emfc--hover'); } );
 }
@@ -467,24 +478,28 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             text: '⮌',
             title: "Undo last continue",
             setting: "emfc--buttonsUndo",
+            hover: true,
             event: onUndo,
         },{
             class: 'emfc--regen',
             text: '↻',
             title: "Regen last continue",
             setting: "emfc--buttonsRegen",
+            hover: true,
             event: onRegen,
         },{
             class: 'emfc--redo',
             text: '⮓',
             title: "Redo a previous regen/continue",
             setting: "emfc--buttonsRedo",
+            hover: true,
             event: () => { RenderHistoryMenu(message_id, true, buttonGroup); },
         },{
             class: 'emfc--history',
             text: '▤',
             title: "Show History for all continues",
             setting: "emfc--buttonsHistory",
+            hover: false,
             event: () => { RenderHistoryMenu(message_id, false, buttonGroup); },
         }
     ];
@@ -501,8 +516,10 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         control.title = button.title;
         control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
         control.addEventListener('click', button.event);
-        control.addEventListener('pointerenter',onHoverHighlight);
-        control.addEventListener('pointerleave',onUnHoverHighlight);
+        if(button.hover) {
+            control.addEventListener('pointerenter',onHoverHighlight);
+            control.addEventListener('pointerleave',onUnHoverHighlight);
+        }
         buttonGroup.append(control);
     }
     return buttonGroup;
