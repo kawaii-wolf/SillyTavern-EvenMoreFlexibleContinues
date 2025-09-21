@@ -467,18 +467,22 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
 
     log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'),"around", buttons);
     const swipe_id = chat[message_id].swipe_id;
+    const message = chat[message_id];
 
     let content;
     if (flat) {
         let lastMessage = "";
-        let ptr = chat[message_id].continues[swipe_id];
-        for (let i = 0; i < chat[message_id].continues_head[swipe_id].length - 1; i++) {
+        let ptr = message.continues[swipe_id];
+        for (let i = 0; i < message.continues_head[swipe_id].length - 1; i++) {
             lastMessage = ptr.msg;
-            ptr = ptr.continues[chat[message_id].continues_head[swipe_id][i]];
+            ptr = ptr.continues[message.continues_head[swipe_id][i]];
         }
         content = recursiveHistoryTreeBuild(ptr, lastMessage, swipe_id, true);
+
+        if (message.continues_head[swipe_id].length > 0)
+            content.querySelector('ul').children[message.continues_head[swipe_id][message.continues_head[swipe_id].length - 1]].classList.add('mfc--active');
     } else {
-        content = recursiveHistoryTreeBuild(chat[message_id].continues[swipe_id], "", swipe_id, false);
+        content = recursiveHistoryTreeBuild(message.continues[swipe_id], "", swipe_id, false);
     }
 
     // TODO : li.classList.add('mfc--active');
@@ -494,7 +498,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     document.body.append(blocker);
 }
 
-// Recurive build for entire tree for all continues of a swipe. Skip recursion if flat
+// Recurive build for entire tree for all continues of a swipe. Stop recursion after first recurse if flat
 const recursiveHistoryTreeBuild = (ptr, parentText, path, flat, stop = false) => {
 
     // Container element
