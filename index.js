@@ -468,52 +468,66 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'),"around", buttons);
     const swipe_id = chat[message_id].swipe_id;
 
-    const recurse = (ptr, parentText, path) => {
-        const el = document.createElement('div');
-        el.classList.add('emfc--tree');
-        el.classList.add('list-group');
-        el.classList.add('emfc--ctx-item');
-
-        let text = ptr.mes;
-        if (text.startsWith(parentText))
-            text = text.substring(parentText.length);
-        const textLink = document.createElement('div');
-        textLink.classList.add('emfc--treeText');
-        textLink.textContent = text + path;
-        //textLink.addEventListener('click', ()=>{} ); // TODO event listener
-        el.append(textLink);
-
-        if (ptr.continues.length > 0) {
-
-            const ul = document.createElement('ul');
-            ul.classList.add('emfc--children');
-            for (let i = 0; i < ptr.continues.length; i++) {
-                const li = document.createElement('li');
-                li.classList.add('list-group-item');
-                li.append(recurse(ptr.continues[i], ptr.mes, path + ',' + i));
-                ul.append(li);
-            }
-            el.append(ul);
+    let content;
+    if (flat) {
+        let lastMessage = "";
+        let ptr = chat[message_id].continues[swipe_id];
+        for (let i = 0; i < chat[message_id].continues_head[swipe_id].length - 1; i++) {
+            lastMessage = ptr.msg;
+            ptr = ptr.continues[chat[message_id].continues_head[swipe_id][i]];
         }
-        return el;
-    };
-
-    const content = recurse(chat[message_id].continues[swipe_id], "", swipe_id);
+        content = recursiveHistoryTreeBuild(ptr, lastMessage, swipe_id, true);
+    } else {
+        content = recursiveHistoryTreeBuild(chat[message_id].continues[swipe_id], "", swipe_id, false);
+    }
 
     // TODO : li.classList.add('mfc--active');
 
-    const blocker = document.createElement('div'); {
-        blocker.classList.add('emfc--ctx-blocker');
-        blocker.addEventListener('click', ()=>{ blocker.remove(); });
-        blocker.append(content);
-        const rect = buttons.getBoundingClientRect();
-        content.style.setProperty('--triggerTop', `${rect.bottom}px`);
-        content.style.setProperty('--triggerRight', `${rect.right}px`);
-        content.classList[rect.top > window.innerHeight / 2 ? 'add' : 'remove']('emfc--flipV');
-        document.body.append(blocker);
-    }
+    const blocker = document.createElement('div');
+    blocker.classList.add('emfc--ctx-blocker');
+    blocker.addEventListener('click', ()=>{ blocker.remove(); });
+    blocker.append(content);
+    const rect = buttons.getBoundingClientRect();
+    content.style.setProperty('--triggerTop', `${rect.bottom}px`);
+    content.style.setProperty('--triggerRight', `${rect.right}px`);
+    content.classList[rect.top > window.innerHeight / 2 ? 'add' : 'remove']('emfc--flipV');
+    document.body.append(blocker);
 }
 
+// Recurive build for entire tree for all continues of a swipe. Skip recursion if flat
+const recursiveHistoryTreeBuild = (ptr, parentText, path, flat) => {
+
+    // Container element
+    const el = document.createElement('div');
+    el.classList.add('emfc--tree');
+    el.classList.add('list-group');
+    el.classList.add('emfc--ctx-item');
+
+    // Set text linkable text content, trunkating parents if prefixed. Will be the case unless edited
+    let text = ptr.mes;
+    if (text.startsWith(parentText))
+        text = text.substring(parentText.length); //
+    const textLink = document.createElement('div');
+    textLink.classList.add('emfc--treeText');
+    textLink.textContent = text;
+    textLink.addEventListener('click', ()=>{ onSetHead ("", path); } );
+    el.append(textLink);
+
+    // If continues, create ui + li for each child continues
+    if (ptr.continues.length > 0) {
+        const ul = document.createElement('ul');
+        ul.classList.add('emfc--children');
+        for (let i = 0; i < ptr.continues.length; i++) {
+            const li = document.createElement('li');
+            li.classList.add('list-group-item');
+            if (!flat)
+                li.append(recursiveHistoryTreeBuild(ptr.continues[i], ptr.mes, path + ',' + i, flat));
+            ul.append(li);
+        }
+        el.append(ul);
+    }
+    return el;
+};
 
 
 // On application intialized, load settings and begin event/command registration.
