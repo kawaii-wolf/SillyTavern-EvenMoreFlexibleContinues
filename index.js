@@ -300,6 +300,43 @@ const ReRenderLastMessage = () => {
     document.querySelector('#chat .last_mes .mes_text').innerHTML = txt;
 }
 
+const onHoverHighlight = () => {
+
+    const message = chat[chat.length - 1];
+    const swipe_id = message.swipe_id;
+
+    // Make sure there's continue data'
+    if (!message.continues_head || message.continues_head[swipe_id].length == 0)
+        return;
+
+    // Get pointer to parent message
+    let ptr = message.continues[swipe_id];
+    for (let i = 0; i < message.continues_head[swipe_id].length - 1; i++)
+        ptr = ptr.continues[message.continues_head[swipe_id][i]];
+
+    const text = messageFormatting(
+        substituteParams(ptr.mes),
+        message.name,
+        false,
+        message.is_user
+    );
+
+    const lastMessage = document.querySelector('#chat .last_mes .mes_text');
+    lastMessage.classList.add('emfc--hover');
+
+    const overlay = document.createElement('div');
+    overlay.classList.add('emfc--hoverOverlay');
+    overlay.innerHTML = text;
+    overlay.style.padding = window.getComputedStyle(lastMessage).padding;
+
+    lastMessage.append(overlay);
+}
+
+const onUnHoverHighlight = () => {
+    document.querySelectorAll('.emfc--hoverOverlay').forEach( (e) => { e.remove(); } );
+    document.querySelectorAll('.emfc--hover').forEach( (e) => { e.classList.remove('emfc--hover'); } );
+}
+
 // Render HTML settings
 const RenderSettings = () => {
     // Set HTML for settings
@@ -381,6 +418,8 @@ const RenderSettings = () => {
                 e.style.display = (control.checked ? '' : 'none');
             });
         });
+        control.addEventListener('pointerenter',onHoverHighlight);
+        control.addEventListener('pointerleave',onUnHoverHighlight);
     }
 }
 
