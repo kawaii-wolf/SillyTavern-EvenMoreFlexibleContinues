@@ -191,6 +191,8 @@ const onRegen = async () => {
 // on click/command to set continue position (cotinue history)
 const onSetHead = (_, head) => {
 
+    log("setting head",head);
+
     // Regex Test for valid formatting
     if (!head.match(/^[0-9]+(\s*,\s*[0-9]+)*$/))
     {
