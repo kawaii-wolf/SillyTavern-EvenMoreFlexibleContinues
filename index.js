@@ -468,7 +468,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'),"around", buttons);
     const swipe_id = chat[message_id].swipe_id;
 
-    const recurse = (ptr, parentText) => {
+    const recurse = (ptr, parentText, path) => {
         const el = document.createElement('div');
         el.classList.add('emfc--tree');
         el.classList.add('list-group');
@@ -479,7 +479,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
             text = text.substring(parentText.length);
         const textLink = document.createElement('div');
         textLink.classList.add('emfc--treeText');
-        textLink.textContent = text;
+        textLink.textContent = text + path;
         //textLink.addEventListener('click', ()=>{} ); // TODO event listener
         el.append(textLink);
 
@@ -487,10 +487,10 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
 
             const ul = document.createElement('ul');
             ul.classList.add('emfc--children');
-            for (const child of ptr.continues) {
+            for (let i = 0; i < ptr.continues.length; i++) {
                 const li = document.createElement('li');
                 li.classList.add('list-group-item');
-                li.append(recurse(child, ptr.mes));
+                li.append(recurse(ptr.continues[i], ptr.mes, path + ',' + i));
                 ul.append(li);
             }
             el.append(ul);
@@ -498,12 +498,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
         return el;
     };
 
-    //    const content = document.createElement('span'); {
-    //        content.textContent = "TEST";
-    //        content.classList.add("emfc--tree");
-    //    }
-
-    const content = recurse(chat[message_id].continues[swipe_id], "");
+    const content = recurse(chat[message_id].continues[swipe_id], "", swipe_id);
 
     // TODO : li.classList.add('mfc--active');
 
