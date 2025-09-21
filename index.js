@@ -506,7 +506,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     blocker.append(content);
     const rect = buttons.getBoundingClientRect();
     content.style.setProperty('--triggerTop', `${rect.bottom}px`);
-    content.style.setProperty('--triggerRight', `${rect.right}px`);
+    content.style.setProperty('--triggerRight', `${rect.left}px`);
     content.classList[rect.top > window.innerHeight / 2 ? 'add' : 'remove']('emfc--flipV');
     document.body.append(blocker);
 }
