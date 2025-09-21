@@ -527,7 +527,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
         }
 
         // Generate flat and highlight last node of continue head
-        content = recursiveHistoryTreeBuild(ptr, lastMessage, swipe_id, true);
+        content = recursiveHistoryTreeBuild(ptr, lastMessage, ("" + swipe_id), true);
         if (message.continues_head[swipe_id].length > 0)
         {
             const last_id = message.continues_head[swipe_id][message.continues_head[swipe_id].length - 1];
@@ -535,7 +535,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
         }
     } else {
         // Generate full tree
-        content = recursiveHistoryTreeBuild(message.continues[swipe_id], "", swipe_id, false);
+        content = recursiveHistoryTreeBuild(message.continues[swipe_id], "", ("" + swipe_id), false);
 
         // Travel along continue_head and highlight.
         let ptr = content.querySelector('ul');
