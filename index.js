@@ -469,27 +469,37 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     const swipe_id = chat[message_id].swipe_id;
     const message = chat[message_id];
 
+    // Generate content window and set active child highlights
     let content;
     if (flat) {
+        // Travel to the parent node of continue_head
         let lastMessage = "";
         let ptr = message.continues[swipe_id];
         for (let i = 0; i < message.continues_head[swipe_id].length - 1; i++) {
             lastMessage = ptr.msg;
             ptr = ptr.continues[message.continues_head[swipe_id][i]];
         }
-        content = recursiveHistoryTreeBuild(ptr, lastMessage, swipe_id, true);
 
+        // Generate flat and highlight last node of continue head
+        content = recursiveHistoryTreeBuild(ptr, lastMessage, swipe_id, true);
         if (message.continues_head[swipe_id].length > 0)
         {
             const last_id = message.continues_head[swipe_id][message.continues_head[swipe_id].length - 1];
             content.querySelector('ul').children[last_id].classList.add('emfc--active');
         }
     } else {
+        // Generate full tree
         content = recursiveHistoryTreeBuild(message.continues[swipe_id], "", swipe_id, false);
+
+        // Travel along continue_head and highlight.
+        let ptr = content.querySelector('ul');
+        for (let branch of message.continues_head[swipe_id]) {
+            ptr[branch].classList.add('emfc--active');
+            ptr = ptr[branch].querySelector('ul');
+        }
     }
 
-    // TODO : li.classList.add('emfc--active');
-
+    // Create full (self closing) screen blocker and position content by button groups
     const blocker = document.createElement('div');
     blocker.classList.add('emfc--ctx-blocker');
     blocker.addEventListener('click', ()=>{ blocker.remove(); });

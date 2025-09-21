@@ -21,7 +21,7 @@
   cursor: pointer;
   width: 1em;
   text-align: center;
-  opacity: 0.75;
+  /* opacity: 0.75; */
 }
 .emfc--action:hover {
   opacity: 1;
