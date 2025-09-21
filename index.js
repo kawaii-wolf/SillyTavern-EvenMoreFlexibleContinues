@@ -270,7 +270,7 @@ const onMessageEdited = async (message_id) => {
 
 // Avoid operations when actively generating
 const IsBusy = () => {
-    return (document.querySelector('#mes_stop').style.display != 'none');
+    return (document.querySelector('#mes_stop').style.display == 'none');
 }
 
 // Load extension_settings
