@@ -494,8 +494,8 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
         // Travel along continue_head and highlight.
         let ptr = content.querySelector('ul');
         for (let branch of message.continues_head[swipe_id]) {
-            ptr[branch].classList.add('emfc--active');
-            ptr = ptr[branch].querySelector('ul');
+            ptr.children[branch].classList.add('emfc--active');
+            ptr = ptr.children[branch].querySelector('ul');
         }
     }
 
