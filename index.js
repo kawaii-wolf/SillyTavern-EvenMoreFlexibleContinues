@@ -503,7 +503,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     //        content.classList.add("emfc--tree");
     //    }
 
-    const content = render(chat[message_id].continues[swipe_id], "");
+    const content = recurse(chat[message_id].continues[swipe_id], "");
 
     // TODO : li.classList.add('mfc--active');
 
