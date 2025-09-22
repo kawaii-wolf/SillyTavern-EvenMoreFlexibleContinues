@@ -63,12 +63,6 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
  * - Unless edited, a parent mes in continues will be a prefix to all children
  */
 
-/**
- * NOTES:
- *   generateQuietPrompt @ https://docs.sillytavern.app/for-contributors/writing-extensions/
- *   TODO: Render buttons only on last message and only for character meessages
- */
-
 // Save generation details from onGenerationStarted
 const generationDetails = {
     type: null
@@ -262,7 +256,6 @@ const onMessageEdited = async (message_id) => {
     saveChatDebounced();
 }
 
-
 ///////////////////////////////////////////////////////////////////////////////////
 // UI & ST Work
 
@@ -383,7 +376,7 @@ const RenderSettings = () => {
                 <label class="flex-container">
                     <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
                 </label>
-                <label for="emfc--refreshHotkey" class="flex-container"><span>Refresh Hotkey</span></label>
+                <label for="emfc--refreshHotkey" class="flex-container"><span>Regen Hotkey</span></label>
                 <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact"> <a href="https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values">Cheat Sheet</a>
             </div>
         </div>
@@ -466,7 +459,7 @@ const RenderButtonGroups = () => {
 // Build UI button sets for RenderButtonsAll
 const BuildButtonsFor = (chatElement, buttonOrientation) => {
 
-    // TODO ? ⥱ For injected continue?
+    // TODO ? ⥱ For injected continue? - For future improvements.
 
     const buttonGroup = document.createElement('div');
     const message_id = chatElement.getAttribute("mesid");
@@ -666,6 +659,13 @@ eventSource.on(event_types.APP_READY, ()=>{
             ]
         },
     ];
+
+    // Setup hotkey listener
+    document.body.addEventListener('keyup', function (e) {
+        if(e.code === extensionSettings.emfc['emfc--refreshHotkey'])
+            onRegen();
+    });
+
 
     for (const command of registeredCommands)
         SlashCommandParser.addCommandObject(SlashCommand.fromProps(command));
