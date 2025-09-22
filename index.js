@@ -414,7 +414,7 @@ const RenderSettings = () => {
                 <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact">
                 <label for="emfc--continuesRetention" class="flex-container">
                     <span>Number of messages to keep continues</span>
-                    <span class="fa-solid fa-circle-info opacity50p" title="Set to 0 to keep all continue data any higher number will keep the last NUMBER messages of continue data. 1 will keep only the current/latest message."></span>
+                    <span class="fa-solid fa-circle-info opacity50p" title="Set to 0 to keep all continue data. Any higher number will keep the last NUMBER messages of continue data. 1 will keep only the current/latest message."></span>
                 </label>
                 <input type="text" id="emfc--continuesRetention" class="text_pole textarea_compact">
             </div>
