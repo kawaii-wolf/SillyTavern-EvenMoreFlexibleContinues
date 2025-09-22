@@ -213,6 +213,8 @@ const onSetHead = (_, head) => {
         return;
     }
 
+    if (message.continues === undefined) return;
+
     // Step through and validate each index in target is valid
 
     let ptr = message.continues[swipe_id];
@@ -243,6 +245,8 @@ const onMessageEdited = async (message_id) => {
 
     const message = chat[message_id];
     const swipe_id = message.swipe_id;
+
+    if (message.continues === undefined) return;
 
     // Save current message back into continues.
     let ptr = message.continues[swipe_id];
@@ -562,6 +566,8 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     log("Rendering History for", message_id, "type",(flat? 'Redo' : 'History'),"around", buttons);
     const swipe_id = chat[message_id].swipe_id;
     const message = chat[message_id];
+
+    if (message.continues === undefined) return;
 
     // Generate content window and set active child highlights
     let content;
