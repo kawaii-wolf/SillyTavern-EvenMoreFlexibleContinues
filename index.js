@@ -409,7 +409,7 @@ const RenderSettings = () => {
                 <label for="emfc--refreshHotkey" class="flex-container">
                     <span>Regen Hotkey</span>
                     <span class="fa-solid fa-circle-info opacity50p" title="Global Hotkey. Press to Regen last message continue."></span>
-                    <a href="https://www.keecode.com/">Cheat Sheet</a>
+                    <a href="https://www.keecode.com/" target="_blank">Cheat Sheet</a>
                 </label>
                 <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact">
                 <label for="emfc--continuesRetention" class="flex-container">
