@@ -32,10 +32,10 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
  *
  *         // Added by EMFC
  *         continues: [                            // Tree root for recursive {mes,continues} objects
- *             {                                   // - mes holds generated text fragment for a continue
+ *             {                                   // - mes holds generated full SStext for a continue
  *                 mes: "generated continue text"  // - each continue adds a child
  *                 continues: [...]                // - each regen adds a sibling
- *             }                                   // - Top level is base for each swipe
+ *             }                                   // - Top level is base for each sSwipe
  *         ],
  *         continues_head: [[ 0, 1, 2, ...], ...]  // pointer heads for current mes (one for each swipe).
  *     }, ...                                      // - Traverse continues array to derive msg
@@ -103,8 +103,14 @@ const onGenerationStopped = async(message_id)=>{
     if ( message.continues === undefined || generationDetails.type == 'normal')
     {
         // Effectively new message, initialize continues data.
-        message.continues = [ { mes: message.mes, continues: [] } ];
-        message.continues_head = [ [] ];
+        message.continues = [ ];
+        message.continues_head = [ ];
+
+        for (let i = 0; i < message.swipes.length; i++)
+        {
+            message.continues.push( { mes: message.swipes[i], continues: [] } );
+            message.continues_head.push([]);
+        }
     }
     else if (generationDetails.type == 'swipe')
     {   // New swipe. Push swipe metadata to root continues.
@@ -567,7 +573,17 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     const swipe_id = chat[message_id].swipe_id;
     const message = chat[message_id];
 
-    if (message.continues === undefined) return;
+    // Have something to render for the user so functionality appears working.
+    if (message.continues === undefined) {
+        message.continues = [ ];
+        message.continues_head = [ ];
+
+        for (let i = 0; i < message.swipes.length; i++)
+        {
+            message.continues.push( { mes: message.swipes[i], continues: [] } );
+            message.continues_head.push([]);
+        }
+    }
 
     // Generate content window and set active child highlights
     let content;
