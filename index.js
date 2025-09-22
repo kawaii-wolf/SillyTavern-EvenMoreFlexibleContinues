@@ -73,7 +73,7 @@ const onGenerationStarted = async(type, _, dryRun) => {
 
     if (dryRun) return;
 
-    if (type === undefined)
+    if (type === undefined || type == 'regenerate' || type == "impersonate")
     {
         generationDetails.type = 'normal';
     }
@@ -100,15 +100,11 @@ const onGenerationStopped = async(message_id)=>{
     // Skip for inprogress message placeholder
     if (message.mes == '...') return;
 
-    if ( message.continues === undefined )
+    if ( message.continues === undefined || generationDetails.type == 'normal')
     {
+        // Effectively new message, initialize continues data.
         message.continues = [ { mes: message.mes, continues: [] } ];
         message.continues_head = [ [] ];
-    }
-
-    if (generationDetails.type == 'normal')
-    {   // New message, initialize EMFC metadata to message
-        message.continues[0].mes = message.mes;
     }
     else if (generationDetails.type == 'swipe')
     {   // New swipe. Push swipe metadata to root continues.
