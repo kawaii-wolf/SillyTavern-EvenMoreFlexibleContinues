@@ -1,21 +1,19 @@
 //import { Generate, callPopup, saveChatConditional, SlashCommandNamedArgument } from '../../../../script.js';
+//    delay,
 
 import { saveChatDebounced } from '../../../../script.js';
 
 const {
-    eventSource, event_types,
-    extensionSettings, saveSettingsDebounced,
     chat,
     messageFormatting, substituteParams,
-    delay,
+    eventSource, event_types,
+    extensionSettings, saveSettingsDebounced,
     SlashCommand, SlashCommandParser, ARGUMENT_TYPE, SlashCommandArgument,
 } = SillyTavern.getContext();
 
 const log = (...msg) => { console.log('[EMFC]', ...msg); }
-
 const chatDump = () => { log("DEBUG DUMP",chat); return ""; }
 const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", message.continues, message.continues_head, extensionSettings.emfc); }
-
 
 ///////////////////////////////////////////////////////////////////////////////////
 // Continue Logic
@@ -68,8 +66,7 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
 /**
  * NOTES:
  *   generateQuietPrompt @ https://docs.sillytavern.app/for-contributors/writing-extensions/
- *   TODO: Hold on actions if still generating
- *   TODO: onhover/onunhover highlights
+ *   TODO: Render buttons only on last message and only for character meessages
  */
 
 // Save generation details from onGenerationStarted
@@ -445,7 +442,7 @@ const RenderSettings = () => {
 const RenderButtonGroups = () => {
 
     // Generate/remove top/bottom buttons depending on settings
-    const chatElements = Array.from(document.querySelectorAll('#chat .mes'));
+    const chatElements = Array.from(document.querySelectorAll('#chat .mes[is_user="false"][is_system="false"]'));
     for (const chatElement of chatElements){
         const chatElementTop = chatElement.querySelector('.name_text').parentElement;
         const chatElementBot = chatElement;
