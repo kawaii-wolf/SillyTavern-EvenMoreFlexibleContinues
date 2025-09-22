@@ -272,6 +272,7 @@ const purgeContinues = () => {
                 keep--;
                 continue;
             }
+            console.log("purging", message_id);
             delete chat[message_id].continues_head;
             delete chat[message_id].continues;
         }
