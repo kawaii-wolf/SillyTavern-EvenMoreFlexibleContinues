@@ -264,11 +264,14 @@ const purgeContinues = () => {
     let message_id = chat.length - 1;
 
     if (keep == 0) return;
+    log ('purging, starting with',message_id, keep)
     while (message_id >= 0) {
+        log ('purging looking at', message_id)
         if (chat[message_id].continues_head)
         {
             if (keep > 0)
             {
+                log('keep', message_id);
                 keep--;
                 continue;
             }
