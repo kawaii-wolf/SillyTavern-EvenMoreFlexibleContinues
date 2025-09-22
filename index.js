@@ -100,16 +100,15 @@ const onGenerationStopped = async(message_id)=>{
     // Skip for inprogress message placeholder
     if (message.mes == '...') return;
 
+    if ( message.continues === undefined )
+    {
+        message.continues = [ { mes: message.mes, continues: [] } ];
+        message.continues_head = [ [] ];
+    }
+
     if (generationDetails.type == 'normal')
     {   // New message, initialize EMFC metadata to message
-
-        if ( message.continues === undefined )
-        {
-            message.continues = [ { mes: message.mes, continues: [] } ];
-            message.continues_head = [ [] ];
-        }
-        else
-            message.continues[0].mes = message.mes;
+        message.continues[0].mes = message.mes;
     }
     else if (generationDetails.type == 'swipe')
     {   // New swipe. Push swipe metadata to root continues.
