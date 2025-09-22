@@ -137,6 +137,8 @@ const onGenerationStopped = async(message_id)=>{
         message.continues_head[message.swipe_id].push(ptr.continues.length)
         ptr.continues.push( { mes: message.mes, continues: [] } );
     }
+
+    purgeContinues();
     saveChatDebounced();
     RenderButtonGroups();
 };
@@ -253,7 +255,29 @@ const onMessageEdited = async (message_id) => {
         ptr = ptr.continues[branch];
     ptr.mes = message.mes;
 
+    purgeContinues();
     saveChatDebounced();
+}
+
+// Clear out old continues data from chat history
+const purgeContinues = () => {
+    let keep = extensionSettings.emfc['emfc--continuesRetention'];
+    let message_id = chat.length - 1;
+
+    if (keep == 0) return;
+    while (message_id >= 0) {
+        if (chat[message_id].continues_head)
+        {
+            if (keep > 0)
+            {
+                keep--;
+                continue;
+            }
+            delete chat[message_id].continues_head;
+            delete chat[message_id].continues;
+        }
+        message_id--;
+    }
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
@@ -396,9 +420,20 @@ const RenderSettings = () => {
     // Set optional regen hotkey
     const hotkey_txt = document.querySelector('#emfc--refreshHotkey');
     hotkey_txt.value = extensionSettings.emfc['emfc--refreshHotkey'] ?? defaultSettings['emfc--refreshHotkey'];
-    hotkey_txt.addEventListener('change',()=>{
+    hotkey_txt.addEventListener('change',() => {
         log('Setting change for','hotkey',hotkey_txt.value);
         extensionSettings.emfc['emfc--refreshHotkey'] = hotkey_txt.value;
+        saveSettingsDebounced();
+    });
+
+    // Set Continues retention settings
+    const retention = document.querySelector('#emfc--continuesRetention');
+    retention .value = extensionSettings.emfc['emfc--continuesRetention'] ?? defaultSettings['emfc--continuesRetention'];
+    retention.addEventListener('change', () => {
+        log('Setting change for','continue retention',retention.value);
+        const r = parseInt(retention.value);
+        if (r === NaN || r < 0) return;
+        extensionSettings.emfc['emfc--continuesRetention'] = r;
         saveSettingsDebounced();
     });
 
