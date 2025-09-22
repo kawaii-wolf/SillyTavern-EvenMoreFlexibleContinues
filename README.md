@@ -17,10 +17,10 @@ https://git.kawaiiwolf.com/wolf/SillyTavern-EvenMoreFlexibleContinues
 
 | Icon | Effect |
 | - |:-|
-| ⮌ | Undo last continue.
-| ↻ | Regenerate last continue.
+| ⮌ | Undo last continue.
+| ↻ | Regenerate last continue.
 | ⮓ | Redo an earlier regen from a list of continues for this branch.
-| ▤ | History of all continues for this message.
+| ▤ | History of all continues for this message.
 
 Slash Commands available are prefixed with /emfc-, ex: /emfc-undo
 
