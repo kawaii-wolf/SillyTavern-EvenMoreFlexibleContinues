@@ -409,10 +409,11 @@ const RenderSettings = () => {
                 <label for="emfc--refreshHotkey" class="flex-container">
                     <span>Regen Hotkey</span>
                     <span class="fa-solid fa-circle-info opacity50p" title="Global Hotkey. Press to Regen last message continue."></span>
+                    <a href="https://www.keecode.com/">Cheat Sheet</a>
                 </label>
-                <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact"> <a href="https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values">Cheat Sheet</a>
+                <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact">
                 <label for="emfc--continuesRetention" class="flex-container">
-                    <span>Continues to Keep</span>
+                    <span>Number of messages to keep continues</span>
                     <span class="fa-solid fa-circle-info opacity50p" title="ex: 5 to keep the last 5 messages, 0 to keep all."></span>
                 </label>
                 <input type="text" id="emfc--continuesRetention" class="text_pole textarea_compact">
