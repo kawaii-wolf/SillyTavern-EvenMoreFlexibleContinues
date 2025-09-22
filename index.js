@@ -383,7 +383,7 @@ const RenderSettings = () => {
                 </label>
                 <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact"> <a href="https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values">Cheat Sheet</a>
                 <label for="emfc--continuesRetention" class="flex-container">
-                    <span>Continues to Keep</span></label>
+                    <span>Continues to Keep</span>
                     <span class="fa-solid fa-circle-info opacity50p" title="ex: 5 to keep the last 5 messages, 0 to keep all."></span>
                 </label>
                 <input type="text" id="emfc--continuesRetention" class="text_pole textarea_compact">
