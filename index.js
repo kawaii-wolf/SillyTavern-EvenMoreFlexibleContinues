@@ -531,7 +531,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             event: onRegen,
         },{
             class: 'emfc--redo',
-            text: '⮓',
+            text: '⥱',
             title: "Redo a previous regen/continue",
             setting: "emfc--buttonsRedo",
             hover: true,
