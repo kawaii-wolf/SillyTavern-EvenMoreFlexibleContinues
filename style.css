@@ -21,7 +21,6 @@
   cursor: pointer;
   width: 1em;
   text-align: center;
-  /* opacity: 0.75; */
 }
 .emfc--action:hover {
   opacity: 1;
@@ -32,12 +31,6 @@
 }
 .emfc--ctx-blocker:has(.emfc--tree) > .emfc--tree > .emfc--treeText {
   color: var(--SmartThemeQuoteColor);
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--active {
-  opacity: 0.8;
-}
-.emfc--ctx-blocker:has(.emfc--tree) .emfc--active:hover {
-  opacity: 1;
 }
 .emfc--ctx-blocker:has(.emfc--tree) .emfc--active > .emfc--tree > .emfc--treeText {
   color: var(--SmartThemeQuoteColor);

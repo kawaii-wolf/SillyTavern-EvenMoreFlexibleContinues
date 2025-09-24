@@ -2,7 +2,7 @@
 
 Even More flexibility for continues.
 * Didn't like the last continue, click "↻" Regen or "⮌" Undo to do it over again.
-* Decide you liked it better on a previous continue, or several continues ago? Browse your "▤" History or "⮓" Redo previous continues from a list.
+* Decide you liked it better on a previous continue, or several continues ago? Browse your "▤" History or "⥱" Redo previous continues from a list.
 
 A rewrite based on LenAnderson's Even More Flexible Continues ( https://github.com/LenAnderson/SillyTavern-MoreFlexibleContinues/ )
 
@@ -19,7 +19,7 @@ https://git.kawaiiwolf.com/wolf/SillyTavern-EvenMoreFlexibleContinues
 | - |:-|
 | ⮌ | Undo last continue.
 | ↻ | Regenerate last continue.
-| ⮓ | Redo an earlier regen from a list of continues for this branch.
+| ⥱ | Redo an earlier regen from a list of continues for this branch.
 | ▤ | History of all continues for this message.
 
 Slash Commands available are prefixed with /emfc-, ex: /emfc-undo
