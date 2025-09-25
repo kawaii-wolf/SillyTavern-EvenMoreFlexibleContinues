@@ -592,13 +592,15 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
         // Travel to the parent node of continue_head
         let lastMessage = "";
         let ptr = message.continues[swipe_id];
+        let head = "" + swipe_id;
         for (let i = 0; i < message.continues_head[swipe_id].length - 1; i++) {
             lastMessage = ptr.msg;
             ptr = ptr.continues[message.continues_head[swipe_id][i]];
+            head += "," + message.continues_head[swipe_id][i];
         }
 
         // Generate flat and highlight last node of continue head
-        content = recursiveHistoryTreeBuild(ptr, lastMessage, ("" + swipe_id), true);
+        content = recursiveHistoryTreeBuild(ptr, lastMessage, head, true);
         if (message.continues_head[swipe_id].length > 0)
         {
             const last_id = message.continues_head[swipe_id][message.continues_head[swipe_id].length - 1];
