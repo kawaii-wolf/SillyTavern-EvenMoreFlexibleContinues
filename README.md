@@ -10,7 +10,7 @@ A rewrite based on LenAnderson's Even More Flexible Continues ( https://github.c
 ## Installation
 
 Use ST's inbuilt extension installer with this URL:
-https://git.kawaiiwolf.com/wolf/SillyTavern-EvenMoreFlexibleContinues
+https://github.com/kawaii-wolf/SillyTavern-EvenMoreFlexibleContinues
 
 
 ## Usage
