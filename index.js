@@ -634,7 +634,7 @@ const recursiveHistoryTreeBuild = (ptr, parentText, path, flat, stop = false) =>
     // Container element
     const el = document.createElement('div');
     el.classList.add('emfc--tree');
-    //el.classList.add('list-group');
+    el.classList.add('list-group');
     el.classList.add('emfc--ctx-item');
 
     // Set text linkable text content, trunkating parents if prefixed. Will be the case unless edited

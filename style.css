@@ -16,8 +16,8 @@
   display: inline-block;
 }
 
-.emfc--tree.list-group.emfc--ctx-item {
-  opacity: 1;
+.emfc--tree {
+  opacity: 1 !important;
 }
 .emfc--action {
   display: inline-block;
