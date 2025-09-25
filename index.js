@@ -594,7 +594,11 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
         let ptr = message.continues[swipe_id];
         let head = "" + swipe_id;
         for (let i = 0; i < message.continues_head[swipe_id].length - 1; i++) {
-            lastMessage = ptr.msg;
+            // Try to remove the last message's prefix, keeping partials inestead of the whole thing.
+            if (ptr.mes.contains(lastMessage))
+                lastMessage = ptr.msg.substring(ptr.mes.indexOf(lastMessage) + lastMessage.length);
+            else // Otherwise the message was probably edited, just use the last one to be safe.
+                lastMessage = ptr.msg;
             ptr = ptr.continues[message.continues_head[swipe_id][i]];
             head += "," + message.continues_head[swipe_id][i];
         }
