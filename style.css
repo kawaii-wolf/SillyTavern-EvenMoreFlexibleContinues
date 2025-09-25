@@ -16,16 +16,15 @@
   display: inline-block;
 }
 
+.emfc--ctx-blocker li.list-group-item {
+  opacity: 1;
+}
 
 .emfc--action {
   display: inline-block;
   cursor: pointer;
   width: 1em;
   text-align: center;
-  opacity: 1;
-}
-.emfc--action:hover {
-  opacity: 1;
 }
 
 .emfc--ctx-blocker:has(.emfc--tree) {
