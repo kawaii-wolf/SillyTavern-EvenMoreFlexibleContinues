@@ -591,20 +591,19 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
     if (flat) {
         // Travel to the parent node of continue_head
         let lastMessage = "";
+        let prefix = "";
         let ptr = message.continues[swipe_id];
         let head = "" + swipe_id;
         for (let i = 0; i < message.continues_head[swipe_id].length - 1; i++) {
-            // Try to remove the last message's prefix, keeping partials inestead of the whole thing.
-            if (ptr.mes.contains(lastMessage))
-                lastMessage = ptr.msg.substring(ptr.mes.indexOf(lastMessage) + lastMessage.length);
-            else // Otherwise the message was probably edited, just use the last one to be safe.
-                lastMessage = ptr.msg;
+            prefix = lastMessage;
+            lastMessage = ptr.msg;
             ptr = ptr.continues[message.continues_head[swipe_id][i]];
             head += "," + message.continues_head[swipe_id][i];
         }
-
+        // Get parent partial message by removing grandparent prefix if it exists.
+        let partial = (lastMessage.startsWith(prefix) ? lastMessage.substring(prefix.length) : lastMessage);
         // Generate flat and highlight last node of continue head
-        content = recursiveHistoryTreeBuild(ptr, lastMessage, head, true);
+        content = recursiveHistoryTreeBuild(ptr, partial, head, true);
         if (message.continues_head[swipe_id].length > 0)
         {
             const last_id = message.continues_head[swipe_id][message.continues_head[swipe_id].length - 1];
