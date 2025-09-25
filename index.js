@@ -601,7 +601,7 @@ const RenderHistoryMenu = (message_id, flat, buttons) => {
             head += "," + message.continues_head[swipe_id][i];
         }
         // Get parent partial message by removing grandparent prefix if it exists.
-        let partial = (lastMessage.startsWith(prefix) ? lastMessage.substring(prefix.length) : lastMessage);
+        let partial = (("" + lastMessage).startsWith(("" + prefix)) ? ("" + lastMessage).substring(prefix.length) : lastMessage);
         // Generate flat and highlight last node of continue head
         content = recursiveHistoryTreeBuild(ptr, partial, head, true);
         if (message.continues_head[swipe_id].length > 0)
