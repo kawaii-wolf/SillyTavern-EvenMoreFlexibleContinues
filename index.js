@@ -725,10 +725,11 @@ eventSource.on(event_types.APP_READY, ()=>{
 
     // Setup hotkey listener
     document.body.addEventListener('keyup', function (e) {
+        if(extensionSettings.emfc['emfc--refreshHotkey'] === undefined || extensionSettings.emfc['emfc--refreshHotkey'].length == 0)
+            return;
         if(e.code === extensionSettings.emfc['emfc--refreshHotkey'])
             onRegen();
     });
-
 
     for (const command of registeredCommands)
         SlashCommandParser.addCommandObject(SlashCommand.fromProps(command));
