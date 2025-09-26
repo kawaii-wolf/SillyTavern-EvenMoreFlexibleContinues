@@ -518,6 +518,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         {
             class: 'emfc--undo',
             text: '⮌',
+            icon: "fa-clock-rotate-left",
             title: "Undo last continue",
             setting: "emfc--buttonsUndo",
             hover: true,
@@ -525,6 +526,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         },{
             class: 'emfc--regen',
             text: '↻',
+            icon: "fa-arrow-right-rotate",
             title: "Regen last continue",
             setting: "emfc--buttonsRegen",
             hover: true,
@@ -532,6 +534,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         },{
             class: 'emfc--redo',
             text: '⥱',
+            icon: "fa-arrow-up-wide-short",
             title: "Redo a previous regen/continue",
             setting: "emfc--buttonsRedo",
             hover: true,
@@ -539,6 +542,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         },{
             class: 'emfc--history',
             text: '▤',
+            icon: "fa-table-list",
             title: "Show History for all continues",
             setting: "emfc--buttonsHistory",
             hover: false,
@@ -554,7 +558,8 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         const control = document.createElement('span');
         control.classList.add('emfc--action');
         control.classList.add(button.class);
-        control.textContent = button.text;
+        control.classList.add(button.icon);
+        //control.textContent = button.text;
         control.title = button.title;
         control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
         control.addEventListener('click', button.event);
