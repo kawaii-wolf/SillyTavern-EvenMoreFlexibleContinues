@@ -556,7 +556,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 
     for (const button of buttons) {
         const control = document.createElement('span');
-        control.classList.add('emfc--action');
+        control.classList.add('emfc--action','fa-solid');
         control.classList.add(button.class);
         control.classList.add(button.icon);
         //control.textContent = button.text;
