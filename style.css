@@ -11,6 +11,7 @@
 
 .emfc--action::before {
   margin-right: 6px;
+  display: inline-block;
 }
 
 .emfc--root > .emfc--action {
