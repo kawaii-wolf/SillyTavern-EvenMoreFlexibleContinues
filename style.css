@@ -7,7 +7,7 @@
 
 .last_mes .emfc--root[data-emfc-orientation="top"] > .emfc--action {
   --scale-top: 2;
-  font-size: calc(var(--scale-top) * 1em);
+  font-size: calc(var(--scale-top)em);
 }
 
 .emfc--action {
