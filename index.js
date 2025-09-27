@@ -471,18 +471,17 @@ const RenderSettings = () => {
         "emfc--bottomScale"
     ];
     for (const scale of buttonScales) {
-        for (const group of buttonGroups) {
-            const control = document.querySelector("#" + group);
-            control.checked = extensionSettings.emfc[group] ?? defaultSettings[group];
-            control.addEventListener('change', () => {
-                log("Setting change for", group, control.value);
-                const r = parseInt(control.value);
-                if (r === NaN || r < 0) return;
-                extensionSettings.emfc[group] = r;
-                saveSettingsDebounced();
-                AdjustButtonScale();
-            });
-        }
+        const control = document.querySelector("#" + scale);
+        control.checked = extensionSettings.emfc[scale] ?? defaultSettings[scale];
+        control.addEventListener('change', () => {
+            log("Setting change for", scale, control.value);
+            const r = parseInt(control.value);
+            if (r === NaN || r < 0) return;
+            extensionSettings.emfc[scale] = r;
+            saveSettingsDebounced();
+            AdjustButtonScale();
+        });
+    }
 
     // Set show/hide for all emfc--action elements
     const toggableActions = {
