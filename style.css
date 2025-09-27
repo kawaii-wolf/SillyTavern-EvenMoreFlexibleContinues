@@ -9,6 +9,10 @@
   font-size: 2em;
 }
 
+.emfc--action::before {
+  margin-right: 6px;
+}
+
 .emfc--root > .emfc--action {
   display: none;
 }
