@@ -422,12 +422,14 @@ const RenderSettings = () => {
 
                 <label for="emfc--topScale" class="flex-container">
                     <span>Top Button Scale</span>
+                    <span class="fa-solid fa-circle-info opacity50p" title="A decimal number to scale up top button size. Default: 2"></span>
                 </label>
                 <input type="text" id="emfc--topScale" class="text_pole textarea_compact">
 
                 <label for="emfc--bottomScale" class="flex-container">
                     <span>Buttom Button Scale</span>
-                </label>
+                    <span class="fa-solid fa-circle-info opacity50p" title="A decimal number to scale up bottom button size. Default: 1"></span>
+                    </label>
                 <input type="text" id="emfc--bottomScale" class="text_pole textarea_compact">
             </div>
         </div>
@@ -590,6 +592,8 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         control.classList.add(button.class);
         control.classList.add(button.icon);
         //control.textContent = button.text;
+        control.style.setProperty('--scale-top', extensionSettings.emfc['emfc--topScale'] );
+        control.style.setProperty('--scale-bottom', extensionSettings.emfc['emfc--bottomScale'] );
         control.title = button.title;
         control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
         control.addEventListener('click', button.event);
@@ -603,7 +607,10 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
 }
 
 const AdjustButtonScale = () => {
-
+    document.querySelectorAll('.emfc--action').forEach( (control) => {
+        control.style.setProperty('--scale-top', extensionSettings.emfc['emfc--topScale'] );
+        control.style.setProperty('--scale-bottom', extensionSettings.emfc['emfc--bottomScale'] );
+    });
 }
 
 // Render blocking menu for continues History/Redo.
