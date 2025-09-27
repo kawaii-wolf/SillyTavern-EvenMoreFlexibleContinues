@@ -7,11 +7,11 @@
 
 .last_mes .emfc--root[data-emfc-orientation="top"] > .emfc--action {
   --scale-top: 2;
-  font-size: calc(var(--scale-top)em);
+  font-size: calc(var(--scale-top) * 1em);
 }
-
-.emfc--action {
-  width: 1.2em;
+.last_mes .emfc--root[data-emfc-orientation="bottom"] > .emfc--action {
+  --scale-bottom: 1;
+  font-size: calc(var(--scale-bottom) * 1em);
 }
 
 .emfc--root > .emfc--action {
@@ -28,7 +28,7 @@
 .emfc--action {
   display: inline-block;
   cursor: pointer;
-  width: 1em;
+  width: 1.2em;
   text-align: center;
 }
 
