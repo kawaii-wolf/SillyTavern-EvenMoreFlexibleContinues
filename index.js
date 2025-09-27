@@ -481,6 +481,7 @@ const RenderSettings = () => {
                 extensionSettings.emfc[group] = r;
                 saveSettingsDebounced();
                 AdjustButtonScale();
+            });
         }
 
     // Set show/hide for all emfc--action elements
