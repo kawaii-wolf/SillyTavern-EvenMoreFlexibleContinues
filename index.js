@@ -408,7 +408,12 @@ const RenderSettings = () => {
                 <label class="flex-container">
                     <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
                 </label>
-                <label for="emfc--continuesRetention" class="flex-container">
+                <label for="emfc--refreshHotkey" class="flex-container">
+                    <span>Regen Hotkey</span>
+                    <span class="fa-solid fa-circle-info opacity50p" title="Global Hotkey. Press to Regen last message continue."></span>
+                    <a href="https://www.keecode.com/" target="_blank">Cheat Sheet</a>
+                </label>
+                <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact">                <label for="emfc--continuesRetention" class="flex-container">
                     <span>Number of messages to keep continues</span>
                     <span class="fa-solid fa-circle-info opacity50p" title="Set to 0 to keep all continue data. Any higher number will keep the last NUMBER messages of continue data. 1 will keep only the current/latest message."></span>
                 </label>
