@@ -6,8 +6,12 @@
 }
 
 .last_mes .emfc--root[data-emfc-orientation="top"] > .emfc--action {
-  font-size: 2em;
-  width: 2.2em;
+  --scale-top: 2;
+  font-size: calc(var(--scale-top) * 1em);
+}
+
+.emfc--action {
+  width: 1.2em;
 }
 
 .emfc--root > .emfc--action {
