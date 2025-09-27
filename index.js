@@ -304,6 +304,8 @@ const defaultSettings = {
     "emfc--buttonsRedo": true,
     "emfc--buttonsHistory": true,
     "emfc--continuesRetention": 0,
+    "emfc--topScale": 2,
+    "emfc--bottomScale": 1,
 };
 
 // Initialize any empty settings
@@ -406,17 +408,21 @@ const RenderSettings = () => {
                 <label class="flex-container">
                     <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
                 </label>
-                <label for="emfc--refreshHotkey" class="flex-container">
-                    <span>Regen Hotkey</span>
-                    <span class="fa-solid fa-circle-info opacity50p" title="Global Hotkey. Press to Regen last message continue."></span>
-                    <a href="https://www.keecode.com/" target="_blank">Cheat Sheet</a>
-                </label>
-                <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact">
                 <label for="emfc--continuesRetention" class="flex-container">
                     <span>Number of messages to keep continues</span>
                     <span class="fa-solid fa-circle-info opacity50p" title="Set to 0 to keep all continue data. Any higher number will keep the last NUMBER messages of continue data. 1 will keep only the current/latest message."></span>
                 </label>
                 <input type="text" id="emfc--continuesRetention" class="text_pole textarea_compact">
+
+                <label for="emfc--topScale" class="flex-container">
+                    <span>Top Button Scale</span>
+                </label>
+                <input type="text" id="emfc--topScale" class="text_pole textarea_compact">
+
+                <label for="emfc--bottomScale" class="flex-container">
+                    <span>Buttom Button Scale</span>
+                </label>
+                <input type="text" id="emfc--bottomScale" class="text_pole textarea_compact">
             </div>
         </div>
     </div>
@@ -448,16 +454,34 @@ const RenderSettings = () => {
         "emfc--buttonsTop",
         "emfc--buttonsBottom"
     ];
-    for (const group of buttonGroups){
+    for (const group of buttonGroups) {
         const control = document.querySelector("#" + group);
         control.checked = extensionSettings.emfc[group] ?? defaultSettings[group];
         control.addEventListener('click', () => {
-            log("Setting change for", group, control.value);
+            log("Setting change for", group, control.checked);
             extensionSettings.emfc[group] = control.checked;
             saveSettingsDebounced();
             RenderButtonGroups();
         });
     }
+
+    // Add controls for button scale
+    const buttonScales = [
+        "emfc--topScale",
+        "emfc--bottomScale"
+    ];
+    for (const scale of buttonScales) {
+        for (const group of buttonGroups) {
+            const control = document.querySelector("#" + group);
+            control.checked = extensionSettings.emfc[group] ?? defaultSettings[group];
+            control.addEventListener('change', () => {
+                log("Setting change for", group, control.value);
+                const r = parseInt(control.value);
+                if (r === NaN || r < 0) return;
+                extensionSettings.emfc[group] = r;
+                saveSettingsDebounced();
+                AdjustButtonScale();
+        }
 
     // Set show/hide for all emfc--action elements
     const toggableActions = {
@@ -570,6 +594,10 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         buttonGroup.append(control);
     }
     return buttonGroup;
+}
+
+const AdjustButtonScale = () => {
+
 }
 
 // Render blocking menu for continues History/Redo.
