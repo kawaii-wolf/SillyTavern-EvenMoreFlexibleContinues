@@ -10,7 +10,6 @@
   padding-right: 38px;
 }
 .last_mes .emfc--root[data-emfc-orientation="bottom"] > .emfc--action {
-  font-size: var(--mainFontSize);
   padding-right: 19px;
 }
 
