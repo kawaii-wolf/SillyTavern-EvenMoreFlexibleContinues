@@ -313,7 +313,7 @@ function LoadSettings() {
     if ( ! extensionSettings.emfc )
         extensionSettings.emfc = {};
     for (const [k, v] of Object.entries(defaultSettings))
-        if ( extensionSettings.emfc[k] == null )
+        if ( extensionSettings.emfc[k] === null || extensionSettings.emfc[k] === undefined)
             extensionSettings.emfc[k] = v;
     saveSettingsDebounced();
 }
