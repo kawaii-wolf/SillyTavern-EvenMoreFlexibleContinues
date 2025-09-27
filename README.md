@@ -1,7 +1,7 @@
 # Even More Flexible Continues
 
 Even More flexibility for continues.
-* Didn't like the last continue, click "↻" Regen or "⮌" Undo to do it over again.
+* Didn't like the last continue, click "↻" Regen or "↺" Undo to do it over again.
 * Decide you liked it better on a previous continue, or several continues ago? Browse your "▤" History or "⥱" Redo previous continues from a list.
 
 A rewrite based on LenAnderson's Even More Flexible Continues ( https://github.com/LenAnderson/SillyTavern-MoreFlexibleContinues/ )
@@ -17,7 +17,7 @@ https://github.com/kawaii-wolf/SillyTavern-EvenMoreFlexibleContinues
 
 | Icon | Effect |
 | - |:-|
-| ⮌ | Undo last continue.
+| ↺ | Undo last continue.
 | ↻ | Regenerate last continue.
 | ⥱ | Redo an earlier regen from a list of continues for this branch.
 | ▤ | History of all continues for this message.

@@ -541,15 +541,12 @@ const RenderButtonGroups = () => {
 // Build UI button sets for RenderButtonsAll
 const BuildButtonsFor = (chatElement, buttonOrientation) => {
 
-    // TODO ? ⥱ For injected continue? - For future improvements.
-
     const buttonGroup = document.createElement('div');
     const message_id = chatElement.getAttribute("mesid");
 
     const buttons = [
         {
             class: 'emfc--undo',
-            text: '⮌',
             icon: "fa-clock-rotate-left",
             title: "Undo last continue",
             setting: "emfc--buttonsUndo",
@@ -557,7 +554,6 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             event: onUndo,
         },{
             class: 'emfc--regen',
-            text: '↻',
             icon: "fa-arrow-right-rotate",
             title: "Regen last continue",
             setting: "emfc--buttonsRegen",
@@ -565,7 +561,6 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             event: onRegen,
         },{
             class: 'emfc--redo',
-            text: '⥱',
             icon: "fa-arrow-up-wide-short",
             title: "Redo a previous regen/continue",
             setting: "emfc--buttonsRedo",
@@ -573,7 +568,6 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             event: () => { RenderHistoryMenu(message_id, true, buttonGroup); },
         },{
             class: 'emfc--history',
-            text: '▤',
             icon: "fa-table-list",
             title: "Show History for all continues",
             setting: "emfc--buttonsHistory",
@@ -591,7 +585,6 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         control.classList.add('emfc--action','fa-solid');
         control.classList.add(button.class);
         control.classList.add(button.icon);
-        //control.textContent = button.text;
         control.style.setProperty('--scale-top', extensionSettings.emfc['emfc--topScale'] );
         control.style.setProperty('--scale-bottom', extensionSettings.emfc['emfc--bottomScale'] );
         control.title = button.title;
