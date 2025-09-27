@@ -413,7 +413,8 @@ const RenderSettings = () => {
                     <span class="fa-solid fa-circle-info opacity50p" title="Global Hotkey. Press to Regen last message continue."></span>
                     <a href="https://www.keecode.com/" target="_blank">Cheat Sheet</a>
                 </label>
-                <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact">                <label for="emfc--continuesRetention" class="flex-container">
+                <input type="text" id="emfc--refreshHotkey" class="text_pole textarea_compact">
+                <label for="emfc--continuesRetention" class="flex-container">
                     <span>Number of messages to keep continues</span>
                     <span class="fa-solid fa-circle-info opacity50p" title="Set to 0 to keep all continue data. Any higher number will keep the last NUMBER messages of continue data. 1 will keep only the current/latest message."></span>
                 </label>
@@ -477,10 +478,10 @@ const RenderSettings = () => {
     ];
     for (const scale of buttonScales) {
         const control = document.querySelector("#" + scale);
-        control.checked = extensionSettings.emfc[scale] ?? defaultSettings[scale];
+        control.value = extensionSettings.emfc[scale] ?? defaultSettings[scale];
         control.addEventListener('change', () => {
             log("Setting change for", scale, control.value);
-            const r = parseInt(control.value);
+            const r = parseFloat(control.value);
             if (r === NaN || r < 0) return;
             extensionSettings.emfc[scale] = r;
             saveSettingsDebounced();
