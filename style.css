@@ -7,11 +7,7 @@
 
 .last_mes .emfc--root[data-emfc-orientation="top"] > .emfc--action {
   font-size: 2em;
-}
-
-.emfc--action::before {
-  margin-right: 6px;
-  display: inline-block;
+  width: 2.2em;
 }
 
 .emfc--root > .emfc--action {
