@@ -302,9 +302,10 @@ const defaultSettings = {
     "emfc--buttonsUndo": true,
     "emfc--buttonsRegen": true,
     "emfc--buttonsRedo": true,
+    "emfc--buttonsContinue": true,
     "emfc--buttonsHistory": true,
     "emfc--continuesRetention": 0,
-    "emfc--topScale": 2,
+    "emfc--topScale": 1,
     "emfc--bottomScale": 1,
 };
 
@@ -406,6 +407,9 @@ const RenderSettings = () => {
                     <input type="checkbox" id="emfc--buttonsRedo"> <span>Show Redo button</span>
                 </label>
                 <label class="flex-container">
+                    <input type="checkbox" id="emfc--buttonsContinue"> <span>Show EMFC Continue button</span>
+                </label>
+                <label class="flex-container">
                     <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
                 </label>
                 <label for="emfc--refreshHotkey" class="flex-container">
@@ -496,6 +500,7 @@ const RenderSettings = () => {
         "emfc--buttonsUndo": "emfc--undo",
         "emfc--buttonsRegen": "emfc--regen",
         "emfc--buttonsRedo": "emfc--redo",
+        "emfc--buttonsContinue": "emfc--cont",
         "emfc--buttonsHistory": "emfc--history"
     };
     for (const [label, action] of Object.entries(toggableActions)) {
@@ -517,7 +522,7 @@ const RenderSettings = () => {
 const RenderButtonGroups = () => {
 
     // Generate/remove top/bottom buttons depending on settings
-    const chatElements = Array.from(document.querySelectorAll('#chat .mes[is_user="false"][is_system="false"]'));
+    const chatElements = Array.from(document.querySelectorAll('#chat .mes[is_system="false"]'));
     for (const chatElement of chatElements){
         const chatElementTop = chatElement.querySelector('.name_text').parentElement;
         const chatElementBot = chatElement;
@@ -562,10 +567,20 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         },{
             class: 'emfc--redo',
             icon: "fa-arrow-up-wide-short",
-            title: "Redo a previous regen/continue",
+            title: "Redo a previous regen",
             setting: "emfc--buttonsRedo",
             hover: true,
             event: () => { RenderHistoryMenu(message_id, true, buttonGroup); },
+        },{
+            class: 'emfc--cont',
+            icon: "fa-arrow-right",
+            title: "Continue message",
+            setting: "emfc--buttonsContinue",
+            hover: false,
+            event: () => {
+                if (IsBusy()) return;
+                $('#option_continue').trigger('click');
+            },
         },{
             class: 'emfc--history',
             icon: "fa-table-list",
