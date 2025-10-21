@@ -403,20 +403,20 @@ const RenderSettings = () => {
                     <input type="checkbox" id="emfc--buttonsBottom"> <span>Show buttons at the bottom of a message</span>
                 </label>
                 <label class="flex-container">
-                    <select class="emfc--select"></select>
+                    <select class="emfc--select" id="emfc--buttonsUndo2"></select>
                     <input type="checkbox" id="emfc--buttonsUndo"> <span>Show Undo button</span>
                 </label>
                 <label class="flex-container">
-                <select class="emfc--select"></select>
-                <input type="checkbox" id="emfc--buttonsRegen"> <span>Show Regen button</span>
+                    <select class="emfc--select" id="emfc--buttonsRegen2"></select>
+                    <input type="checkbox" id="emfc--buttonsRegen"> <span>Show Regen button</span>
                 </label>
                 <label class="flex-container">
-                <select class="emfc--select"></select>
-                <input type="checkbox" id="emfc--buttonsRedo"> <span>Show Redo button</span>
+                    <select class="emfc--select" id="emfc--buttonsRedo2"></select>
+                    <input type="checkbox" id="emfc--buttonsRedo"> <span>Show Redo button</span>
                 </label>
                 <label class="flex-container">
-                <select class="emfc--select"></select>
-                <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
+                    <select class="emfc--select" id="emfc--buttonsHistory2"></select>
+                    <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
                 </label>
                 <label for="emfc--refreshHotkey" class="flex-container">
                     <span>Regen Hotkey</span>
