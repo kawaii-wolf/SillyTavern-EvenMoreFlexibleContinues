@@ -26,4 +26,4 @@ Slash Commands available are prefixed with /emfc-, ex: /emfc-undo
 
 ## Requirements
 
-- Tested on: SillyTavern 1.13.3
+- Tested on: SillyTavern 1.13.5+

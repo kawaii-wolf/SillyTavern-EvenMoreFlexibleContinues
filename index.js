@@ -186,6 +186,12 @@ const onRegen = async () => {
     //await Generate('continue');
 }
 
+// on click to continue
+const onContinue = async () => {
+    log('continue');
+    if (IsBusy()) return;
+    $('#option_continue').trigger('click');};
+
 // on click/command to set continue position (cotinue history)
 const onSetHead = (_, head) => {
 
@@ -397,16 +403,20 @@ const RenderSettings = () => {
                     <input type="checkbox" id="emfc--buttonsBottom"> <span>Show buttons at the bottom of a message</span>
                 </label>
                 <label class="flex-container">
+                    <select class="emfc--select"></select>
                     <input type="checkbox" id="emfc--buttonsUndo"> <span>Show Undo button</span>
                 </label>
                 <label class="flex-container">
-                    <input type="checkbox" id="emfc--buttonsRegen"> <span>Show Regen button</span>
+                <select class="emfc--select"></select>
+                <input type="checkbox" id="emfc--buttonsRegen"> <span>Show Regen button</span>
                 </label>
                 <label class="flex-container">
-                    <input type="checkbox" id="emfc--buttonsRedo"> <span>Show Redo button</span>
+                <select class="emfc--select"></select>
+                <input type="checkbox" id="emfc--buttonsRedo"> <span>Show Redo button</span>
                 </label>
                 <label class="flex-container">
-                    <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
+                <select class="emfc--select"></select>
+                <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
                 </label>
                 <label for="emfc--refreshHotkey" class="flex-container">
                     <span>Regen Hotkey</span>
@@ -436,6 +446,16 @@ const RenderSettings = () => {
     </div>
     `;
     document.querySelector('#extensions_settings').insertAdjacentHTML('beforeend',html);
+
+    // Add Options for all select boxes dynamically
+    for (const select of document.querySelectorAll('.emfc--select')) {
+        for (const orientation of ["Top","Bottom","None","Both"]) {
+            const opt = document.createElement('option');
+            opt.setAttribute('value',orientation);
+            opt.text = orientation;
+            select.append(opt);
+        }
+    }
 
     // Set optional regen hotkey
     const hotkey_txt = document.querySelector('#emfc--refreshHotkey');
