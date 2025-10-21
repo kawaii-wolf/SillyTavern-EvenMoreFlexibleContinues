@@ -609,6 +609,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         control.style.setProperty('--scale-bottom', extensionSettings.emfc['emfc--bottomScale'] );
         control.title = button.title;
         control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
+        control.setAttribute("data-emfc-orientation", buttonOrientation);
         control.addEventListener('click', button.event);
         if(button.hover) {
             control.addEventListener('pointerenter',onHoverHighlight);
