@@ -1,4 +1,8 @@
 
+.emfc--select{
+  width: auto;
+}
+
 .emfc--root[data-emfc-orientation="bottom"] {
   position: absolute;
   bottom: 0.125em;
