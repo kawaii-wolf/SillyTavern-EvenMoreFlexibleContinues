@@ -303,8 +303,6 @@ const IsBusy = () => {
 // Load extension_settings
 const defaultSettings = {
     "emfc--refreshHotkey": '',
-    "emfc--buttonsTop": true,
-    "emfc--buttonsBottom": true,
     "emfc--buttonsUndo": true,
     "emfc--buttonsRegen": true,
     "emfc--buttonsRedo": true,
@@ -401,12 +399,6 @@ const RenderSettings = () => {
             </div>
             <div class="inline-drawer-content" style="font-size:small;">
                 <label class="flex-container">
-                    <input type="checkbox" id="emfc--buttonsTop"> <span>Show buttons at the top of a message</span>
-                </label>
-                <label class="flex-container">
-                    <input type="checkbox" id="emfc--buttonsBottom"> <span>Show buttons at the bottom of a message</span>
-                </label>
-                <label class="flex-container">
                     <select class="emfc--select" id="emfc--buttonPlacementUndo"></select>
                     <input type="checkbox" id="emfc--buttonsUndo"> <span>Show Undo button</span>
                 </label>
@@ -480,22 +472,6 @@ const RenderSettings = () => {
         extensionSettings.emfc['emfc--continuesRetention'] = r;
         saveSettingsDebounced();
     });
-
-    // Set show/hide for efmc--root button groups
-    const buttonGroups = [
-        "emfc--buttonsTop",
-        "emfc--buttonsBottom"
-    ];
-    for (const group of buttonGroups) {
-        const control = document.querySelector("#" + group);
-        control.checked = extensionSettings.emfc[group] ?? defaultSettings[group];
-        control.addEventListener('click', () => {
-            log("Setting change for", group, control.checked);
-            extensionSettings.emfc[group] = control.checked;
-            saveSettingsDebounced();
-            RenderButtonGroups();
-        });
-    }
 
     // Add controls for button scale
     const buttonScales = [
