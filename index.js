@@ -567,7 +567,7 @@ const RenderButtonGroups = () => {
     for (const chatElement of chatElements){
         const chatElementTop = chatElement.querySelector('.name_text').parentElement;
         const chatElementBot = chatElement;
-
+/*
 
         // If top buttons enabled and chat element doesn't have buttons, add them'
         if (extensionSettings.emfc['emfc--buttonsTop'] && !chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
@@ -582,9 +582,11 @@ const RenderButtonGroups = () => {
         // If they are disabled but exist, remove them
         else if (!extensionSettings.emfc['emfc--buttonsBottom'] && chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
             chatElementBot.querySelector('.emfc--root[data-emfc-orientation="bottom"]').remove();
-
-    //    chatElementTop.append(BuildButtonsFor(chatElement,'Top'));
-    //    chatElementBot.append(BuildButtonsFor(chatElement,'Bottom'));
+*/
+        if (!chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
+            chatElementTop.append(BuildButtonsFor(chatElement,'top'));
+        if (!chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
+            chatElementBot.append(BuildButtonsFor(chatElement,'bottom'));
     }
 }
 
