@@ -309,10 +309,10 @@ const defaultSettings = {
     "emfc--buttonsRegen": true,
     "emfc--buttonsRedo": true,
     "emfc--buttonsHistory": true,
-    "emfc--buttonPlacementUndo": "Both",
-    "emfc--buttonPlacementRegen": "Both",
-    "emfc--buttonPlacementRedo": "Both",
-    "emfc--buttonPlacementHistory": "Both",
+    "emfc--buttonPlacementUndo": "both",
+    "emfc--buttonPlacementRegen": "both",
+    "emfc--buttonPlacementRedo": "both",
+    "emfc--buttonPlacementHistory": "both",
     "emfc--continuesRetention": 0,
     "emfc--topScale": 2,
     "emfc--bottomScale": 1,
@@ -455,7 +455,7 @@ const RenderSettings = () => {
     for (const select of document.querySelectorAll('.emfc--select')) {
         for (const orientation of ["Top","Bottom","None","Both"]) {
             const opt = document.createElement('option');
-            opt.setAttribute('value',orientation);
+            opt.setAttribute('value',orientation.toLowerCase());
             opt.text = orientation;
             select.append(opt);
         }
@@ -570,9 +570,9 @@ const RenderButtonGroups = () => {
 
         // Draw elements if they don't currently exist for top/bottom alignment
         if (!chatElement.querySelector('.emfc--root[data-emfc-orientation="top"]'))
-            chatElementTop.append(BuildButtonsFor(chatElement,'Top'));
+            chatElementTop.append(BuildButtonsFor(chatElement,'top'));
         if (!chatElement.querySelector('.emfc--root[data-emfc-orientation="bottom"]'))
-            chatElementBot.append(BuildButtonsFor(chatElement,'Bottom'));
+            chatElementBot.append(BuildButtonsFor(chatElement,'bottom'));
     }
 }
 
