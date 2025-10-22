@@ -549,7 +549,7 @@ const RenderSettings = () => {
         control.addEventListener('change', () => {
             log('Setting change for', label, control.value);
             extensionSettings.emfc[label] = control.value;
-            saveChatDebounced();
+            saveSettingsDebounced();
 
             // Change control display
             document.querySelectorAll('.' + action).forEach( (e) => {
