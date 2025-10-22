@@ -563,28 +563,28 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
             class: 'emfc--undo',
             icon: "fa-clock-rotate-left",
             title: "Undo last continue",
-            setting: "emfc--buttonsUndo",
+            setting: "emfc--buttonPlacementUndo",
             hover: true,
             event: onUndo,
         },{
             class: 'emfc--regen',
             icon: "fa-arrow-right-rotate",
             title: "Regen last continue",
-            setting: "emfc--buttonsRegen",
+            setting: "emfc--buttonPlacementRegen",
             hover: true,
             event: onRegen,
         },{
             class: 'emfc--redo',
             icon: "fa-arrow-up-wide-short",
             title: "Redo a previous regen/continue",
-            setting: "emfc--buttonsRedo",
+            setting: "emfc--buttonPlacementRedo",
             hover: true,
             event: () => { RenderHistoryMenu(message_id, true, buttonGroup); },
         },{
             class: 'emfc--history',
             icon: "fa-table-list",
             title: "Show History for all continues",
-            setting: "emfc--buttonsHistory",
+            setting: "emfc--buttonPlacementHistory",
             hover: false,
             event: () => { RenderHistoryMenu(message_id, false, buttonGroup); },
         }
@@ -602,7 +602,10 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         control.style.setProperty('--scale-top', extensionSettings.emfc['emfc--topScale'] );
         control.style.setProperty('--scale-bottom', extensionSettings.emfc['emfc--bottomScale'] );
         control.title = button.title;
-        control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
+
+        control.style.display = ([buttonOrientation,'both'].contains(extensionSettings.emfc[button.setting]) ? '' : 'none')
+
+//        control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
         control.setAttribute("data-emfc-orientation", buttonOrientation);
         control.addEventListener('click', button.event);
         if(button.hover) {
