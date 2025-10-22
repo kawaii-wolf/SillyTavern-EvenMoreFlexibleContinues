@@ -546,7 +546,7 @@ const RenderSettings = () => {
     for (const [label, action] of Object.entries(toggableActions)) {
         const control = document.querySelector('#' + label);
         control.value = extensionSettings.emfc[label] ?? defaultSettings[label];
-        control.addEventListener('onchange', () => {
+        control.addEventListener('change', () => {
             log('Setting change for', label, control.value);
             extensionSettings.emfc[label] = control.value;
             saveChatDebounced();
