@@ -411,15 +411,15 @@ const RenderSettings = () => {
                     <input type="checkbox" id="emfc--buttonsUndo"> <span>Show Undo button</span>
                 </label>
                 <label class="flex-container">
-                    <select class="emfc--select" id="emfc--buttonPlacementRegen2"></select>
+                    <select class="emfc--select" id="emfc--buttonPlacementRegen"></select>
                     <input type="checkbox" id="emfc--buttonsRegen"> <span>Show Regen button</span>
                 </label>
                 <label class="flex-container">
-                    <select class="emfc--select" id="emfc--buttonPlacementRedo2"></select>
+                    <select class="emfc--select" id="emfc--buttonPlacementRedo"></select>
                     <input type="checkbox" id="emfc--buttonsRedo"> <span>Show Redo button</span>
                 </label>
                 <label class="flex-container">
-                    <select class="emfc--select" id="emfc--buttonPlacementHistory2"></select>
+                    <select class="emfc--select" id="emfc--buttonPlacementHistory"></select>
                     <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
                 </label>
                 <label for="emfc--refreshHotkey" class="flex-container">
