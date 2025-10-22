@@ -309,6 +309,10 @@ const defaultSettings = {
     "emfc--buttonsRegen": true,
     "emfc--buttonsRedo": true,
     "emfc--buttonsHistory": true,
+    "emfc--buttonPlacementUndo": "Both",
+    "emfc--buttonPlacementRegen": "Both",
+    "emfc--buttonPlacementRedo": "Both",
+    "emfc--buttonPlacementHistory": "Both",
     "emfc--continuesRetention": 0,
     "emfc--topScale": 2,
     "emfc--bottomScale": 1,
@@ -403,19 +407,19 @@ const RenderSettings = () => {
                     <input type="checkbox" id="emfc--buttonsBottom"> <span>Show buttons at the bottom of a message</span>
                 </label>
                 <label class="flex-container">
-                    <select class="emfc--select" id="emfc--buttonsUndo2"></select>
+                    <select class="emfc--select" id="emfc--buttonPlacementUndo"></select>
                     <input type="checkbox" id="emfc--buttonsUndo"> <span>Show Undo button</span>
                 </label>
                 <label class="flex-container">
-                    <select class="emfc--select" id="emfc--buttonsRegen2"></select>
+                    <select class="emfc--select" id="emfc--buttonPlacementRegen2"></select>
                     <input type="checkbox" id="emfc--buttonsRegen"> <span>Show Regen button</span>
                 </label>
                 <label class="flex-container">
-                    <select class="emfc--select" id="emfc--buttonsRedo2"></select>
+                    <select class="emfc--select" id="emfc--buttonPlacementRedo2"></select>
                     <input type="checkbox" id="emfc--buttonsRedo"> <span>Show Redo button</span>
                 </label>
                 <label class="flex-container">
-                    <select class="emfc--select" id="emfc--buttonsHistory2"></select>
+                    <select class="emfc--select" id="emfc--buttonPlacementHistory2"></select>
                     <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
                 </label>
                 <label for="emfc--refreshHotkey" class="flex-container">
@@ -512,13 +516,13 @@ const RenderSettings = () => {
     }
 
     // Set show/hide for all emfc--action elements
-    const toggableActions = {
+    const toggableActionsTemp = {
         "emfc--buttonsUndo": "emfc--undo",
         "emfc--buttonsRegen": "emfc--regen",
         "emfc--buttonsRedo": "emfc--redo",
         "emfc--buttonsHistory": "emfc--history"
     };
-    for (const [label, action] of Object.entries(toggableActions)) {
+    for (const [label, action] of Object.entries(toggableActionsTemp)) {
         const control = document.querySelector('#' + label);
         control.checked = extensionSettings.emfc[label] ?? defaultSettings[label];
         control.addEventListener('click', () => {
@@ -528,6 +532,28 @@ const RenderSettings = () => {
 
             document.querySelectorAll('.' + action).forEach( (e) => {
                 e.style.display = (control.checked ? '' : 'none');
+            });
+        });
+    }
+
+    // Set show/hide for all emfc--action elements
+    const toggableActions = {
+        "emfc--buttonPlacementUndo": "emfc--undo",
+        "emfc--buttonPlacementRegen": "emfc--regen",
+        "emfc--buttonPlacementRedo": "emfc--redo",
+        "emfc--buttonPlacementHistory": "emfc--history"
+    };
+    for (const [label, action] of Object.entries(toggableActions)) {
+        const control = document.querySelector('#' + label);
+        control.value = extensionSettings.emfc[label] ?? defaultSettings[label];
+        control.addEventListener('onchange', () => {
+            log('Setting change for', label, control.value);
+            extensionSettings.emfc[label] = control.value;
+            saveChatDebounced();
+
+            // Change control display
+            document.querySelectorAll('.' + action).forEach( (e) => {
+                //e.style.display = (control.checked ? '' : 'none');
             });
         });
     }
