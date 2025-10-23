@@ -65,7 +65,8 @@ const metaDump = () => { const message = chat.slice(-1)[0]; log("DEBUG META", me
 
 // Save generation details from onGenerationStarted
 const generationDetails = {
-    type: null
+    type: null,
+    last: ""
 };
 
 // on GENERATION_STARTED event handler.
@@ -85,6 +86,9 @@ const onGenerationStarted = async(type, _, dryRun) => {
     {
         generationDetails.type = type;
     }
+
+    if(chat.length > 0)
+        generationDetails.last = chat[chat.length - 1].mes;
 
     log("OK, Started,", type, generationDetails);
 };
@@ -180,8 +184,9 @@ const onRegen = async () => {
 
     if (IsBusy()) return;
 
-    // Undo & continue
-    onUndo(true);
+    if(chat.length > 0 && generationDetails.last != chat[chat.length - 1].mes )
+        onUndo(true);
+
     $('#option_continue').trigger('click');
     //await Generate('continue');
 }
@@ -303,6 +308,7 @@ const IsBusy = () => {
 // Load extension_settings
 const defaultSettings = {
     "emfc--refreshHotkey": '',
+    "emfc--buttonPlacementContinue": "none",
     "emfc--buttonPlacementUndo": "both",
     "emfc--buttonPlacementRegen": "both",
     "emfc--buttonPlacementRedo": "both",
@@ -347,7 +353,7 @@ const onHoverHighlight = () => {
     const swipe_id = message.swipe_id;
 
     // Make sure there's continue data'
-    if (!message.continues_head || message.continues_head[swipe_id].length == 0)
+    if (!message.continues_head || !message.continues_head[swipe_id] || message.continues_head[swipe_id].length == 0)
         return;
 
     // Get pointer to parent message
@@ -394,6 +400,10 @@ const RenderSettings = () => {
                 <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
             </div>
             <div class="inline-drawer-content" style="font-size:small;">
+                <label class="flex-container">
+                    <select class="emfc--select" id="emfc--buttonPlacementContinue"></select>
+                    <span>Show Continue button</span>
+                </label>
                 <label class="flex-container">
                     <select class="emfc--select" id="emfc--buttonPlacementUndo"></select>
                     <span>Show Undo button</span>
@@ -537,6 +547,14 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
     const message_id = chatElement.getAttribute("mesid");
 
     const buttons = [
+        {
+            class: 'emfc--continue',
+            icon: "fa-arrow-right",
+            title: "Continue",
+            setting: "emfc--buttonPlacementContinue",
+            hover: false,
+            event: onContinue,
+        },
         {
             class: 'emfc--undo',
             icon: "fa-clock-rotate-left",
