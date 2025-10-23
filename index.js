@@ -603,7 +603,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         control.style.setProperty('--scale-bottom', extensionSettings.emfc['emfc--bottomScale'] );
         control.title = button.title;
 
-        control.style.display = ([buttonOrientation,'both'].contains(extensionSettings.emfc[button.setting]) ? '' : 'none')
+        control.style.display = ([buttonOrientation,'both'].includes(extensionSettings.emfc[button.setting]) ? '' : 'none')
 
 //        control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
         control.setAttribute("data-emfc-orientation", buttonOrientation);
