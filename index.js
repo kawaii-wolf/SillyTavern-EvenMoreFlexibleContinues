@@ -303,10 +303,6 @@ const IsBusy = () => {
 // Load extension_settings
 const defaultSettings = {
     "emfc--refreshHotkey": '',
-    "emfc--buttonsUndo": true,
-    "emfc--buttonsRegen": true,
-    "emfc--buttonsRedo": true,
-    "emfc--buttonsHistory": true,
     "emfc--buttonPlacementUndo": "both",
     "emfc--buttonPlacementRegen": "both",
     "emfc--buttonPlacementRedo": "both",
@@ -400,19 +396,19 @@ const RenderSettings = () => {
             <div class="inline-drawer-content" style="font-size:small;">
                 <label class="flex-container">
                     <select class="emfc--select" id="emfc--buttonPlacementUndo"></select>
-                    <input type="checkbox" id="emfc--buttonsUndo"> <span>Show Undo button</span>
+                    <span>Show Undo button</span>
                 </label>
                 <label class="flex-container">
                     <select class="emfc--select" id="emfc--buttonPlacementRegen"></select>
-                    <input type="checkbox" id="emfc--buttonsRegen"> <span>Show Regen button</span>
+                    <span>Show Regen button</span>
                 </label>
                 <label class="flex-container">
                     <select class="emfc--select" id="emfc--buttonPlacementRedo"></select>
-                    <input type="checkbox" id="emfc--buttonsRedo"> <span>Show Redo button</span>
+                    <span>Show Redo button</span>
                 </label>
                 <label class="flex-container">
                     <select class="emfc--select" id="emfc--buttonPlacementHistory"></select>
-                    <input type="checkbox" id="emfc--buttonsHistory"> <span>Show History button</span>
+                    <span>Show History button</span>
                 </label>
                 <label for="emfc--refreshHotkey" class="flex-container">
                     <span>Regen Hotkey</span>
@@ -492,27 +488,6 @@ const RenderSettings = () => {
     }
 
     // Set show/hide for all emfc--action elements
-    const toggableActionsTemp = {
-        "emfc--buttonsUndo": "emfc--undo",
-        "emfc--buttonsRegen": "emfc--regen",
-        "emfc--buttonsRedo": "emfc--redo",
-        "emfc--buttonsHistory": "emfc--history"
-    };
-    for (const [label, action] of Object.entries(toggableActionsTemp)) {
-        const control = document.querySelector('#' + label);
-        control.checked = extensionSettings.emfc[label] ?? defaultSettings[label];
-        control.addEventListener('click', () => {
-            log('Setting change for', label, control.checked);
-            extensionSettings.emfc[label] = control.checked;
-            saveSettingsDebounced();
-
-            document.querySelectorAll('.' + action).forEach( (e) => {
-                e.style.display = (control.checked ? '' : 'none');
-            });
-        });
-    }
-
-    // Set show/hide for all emfc--action elements
     const toggableActions = {
         "emfc--buttonPlacementUndo": "emfc--undo",
         "emfc--buttonPlacementRegen": "emfc--regen",
@@ -528,8 +503,11 @@ const RenderSettings = () => {
             saveSettingsDebounced();
 
             // Change control display
-            document.querySelectorAll('.' + action).forEach( (e) => {
-                //e.style.display = (control.checked ? '' : 'none');
+            document.querySelectorAll('.' + action + '[data-emfc-orientation="top"]').forEach( (e) => {
+                e.style.display = (['top','both'].includes(control.value) ? '' : 'none');
+            });
+            document.querySelectorAll('.' + action + '[data-emfc-orientation="bottom"]').forEach( (e) => {
+                e.style.display = (['bottom','both'].includes(control.value) ? '' : 'none');
             });
         });
     }
@@ -602,10 +580,7 @@ const BuildButtonsFor = (chatElement, buttonOrientation) => {
         control.style.setProperty('--scale-top', extensionSettings.emfc['emfc--topScale'] );
         control.style.setProperty('--scale-bottom', extensionSettings.emfc['emfc--bottomScale'] );
         control.title = button.title;
-
-        control.style.display = ([buttonOrientation,'both'].includes(extensionSettings.emfc[button.setting]) ? '' : 'none')
-
-//        control.style.display = (extensionSettings.emfc[button.setting] ? '' : 'none');
+        control.style.display = ([buttonOrientation,'both'].includes(extensionSettings.emfc[button.setting]) ? '' : 'none');
         control.setAttribute("data-emfc-orientation", buttonOrientation);
         control.addEventListener('click', button.event);
         if(button.hover) {
