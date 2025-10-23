@@ -499,6 +499,7 @@ const RenderSettings = () => {
 
     // Set show/hide for all emfc--action elements
     const toggableActions = {
+        "emfc--buttonPlacementContinue": "emfc--continue",
         "emfc--buttonPlacementUndo": "emfc--undo",
         "emfc--buttonPlacementRegen": "emfc--regen",
         "emfc--buttonPlacementRedo": "emfc--redo",
