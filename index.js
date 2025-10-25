@@ -157,6 +157,8 @@ const onUndo = async (...args /* , skip_emit = false */) => {
 
     if (chat.length == 0) return;
 
+    generationDetails.last = "";
+
     const message_id = chat.length - 1;
     const message = chat[message_id];
     const swipe_id = message.swipe_id;
@@ -220,6 +222,8 @@ const onSetHead = (_, head) => {
     // Validate target values
 
     if (target.length == 0) return;
+
+    generationDetails.last = "";
 
     const message_id = chat.length - 1;
     const message = chat[message_id];
