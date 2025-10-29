@@ -184,7 +184,15 @@ const onUndo = async (...args /* , skip_emit = false */) => {
 const onRegen = async () => {
     log('regen');
 
-    if (IsBusy()) return;
+    // If stopOnRegen is set, hit the stop button, wait that long and try again.
+    if (IsBusy()) {
+        if(extensionSettings.emfc['emfc--stopOnRegen'] > 0)
+            setTimeout(() => {
+                $('mes_stop').click();
+                onRegen();
+            },extensionSettings.emfc['emfc--stopOnRegen']);
+        return;
+    }
 
     if(chat.length > 0 && generationDetails.last != chat[chat.length - 1].mes )
         onUndo(true);
@@ -320,6 +328,7 @@ const defaultSettings = {
     "emfc--continuesRetention": 0,
     "emfc--topScale": 2,
     "emfc--bottomScale": 1,
+    "emfc--stopOnRegen": 0,
 };
 
 // Initialize any empty settings
@@ -445,8 +454,13 @@ const RenderSettings = () => {
                 <label for="emfc--bottomScale" class="flex-container">
                     <span>Buttom Button Scale</span>
                     <span class="fa-solid fa-circle-info opacity50p" title="A decimal number to scale up bottom button size. Default: 1"></span>
-                    </label>
+                </label>
                 <input type="text" id="emfc--bottomScale" class="text_pole textarea_compact">
+                <label for="emfc--stopOnRegen" class="flex-container">
+                    <span>Stop delay on Regen</span>
+                    <span class="fa-solid fa-circle-info opacity50p" title="If not 0, the delay in MS between stopping and regen if generating. Set to 0 to disable."></span>
+                </label>
+                <input type="text" id="emfc--stopOnRegen" class="text_pole textarea_compact">
             </div>
         </div>
     </div>
@@ -472,30 +486,37 @@ const RenderSettings = () => {
         saveSettingsDebounced();
     });
 
+    const integerOptions = [
+        "emfc--continuesRetention",
+        "emfc--stopOnRegen"
+    ];
     // Set Continues retention settings
-    const retention = document.querySelector('#emfc--continuesRetention');
-    retention .value = extensionSettings.emfc['emfc--continuesRetention'] ?? defaultSettings['emfc--continuesRetention'];
-    retention.addEventListener('change', () => {
-        log('Setting change for','continue retention',retention.value);
-        const r = parseInt(retention.value);
-        if (r === NaN || r < 0) return;
-        extensionSettings.emfc['emfc--continuesRetention'] = r;
-        saveSettingsDebounced();
-    });
+    for (const opt of integerOptions)
+    {
+        const control = document.querySelector('#' + opt);
+        control .value = extensionSettings.emfc[opt] ?? defaultSettings[opt];
+        control.addEventListener('change', () => {
+            log('Setting change for',opt,control.value);
+            const r = parseInt(control.value);
+            if (r === NaN || r < 0) return;
+            extensionSettings.emfc[opt] = r;
+            saveSettingsDebounced();
+        });
+    }
 
     // Add controls for button scale
-    const buttonScales = [
+    const floatOptions = [
         "emfc--topScale",
         "emfc--bottomScale"
     ];
-    for (const scale of buttonScales) {
-        const control = document.querySelector("#" + scale);
-        control.value = extensionSettings.emfc[scale] ?? defaultSettings[scale];
+    for (const opt of floatOptions) {
+        const control = document.querySelector("#" + opt);
+        control.value = extensionSettings.emfc[opt] ?? defaultSettings[opt];
         control.addEventListener('change', () => {
-            log("Setting change for", scale, control.value);
+            log("Setting change for", opt, control.value);
             const r = parseFloat(control.value);
             if (r === NaN || r < 0) return;
-            extensionSettings.emfc[scale] = r;
+            extensionSettings.emfc[opt] = r;
             saveSettingsDebounced();
             AdjustButtonScale();
         });

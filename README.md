@@ -31,6 +31,9 @@ Slash Commands available are prefixed with /emfc-, ex: /emfc-undo
 
 # Changelog
 
+## 3.1.7
+- Added stop on regen feature. If set > 0, hitting regen will stop, wait for this amount of time (in ms) and regen as normal. This prevents needing to hit STOP then Regen when a continue goes awry.
+
 ## 3.1.6
 - Changed top/bottom checkboxes to dropdowns to allow for Top/Bottom/Both/None orientation of all buttons
 - Added back the Continue → buttons
