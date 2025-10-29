@@ -459,7 +459,7 @@ const RenderSettings = () => {
                 <input type="text" id="emfc--bottomScale" class="text_pole textarea_compact">
                 <label for="emfc--stopOnRegen" class="flex-container">
                     <span>Stop delay on Regen</span>
-                    <span class="fa-solid fa-circle-info opacity50p" title="If not 0, the delay in MS between stopping and regen if generating. Set to 0 to disable."></span>
+                    <span class="fa-solid fa-circle-info opacity50p" title="If not 0, the delay in MS between stopping and attempts to regen if generating. Set to 0 to disable. Set to 1000 to check every second."></span>
                 </label>
                 <input type="text" id="emfc--stopOnRegen" class="text_pole textarea_compact">
             </div>
