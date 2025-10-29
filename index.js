@@ -186,11 +186,12 @@ const onRegen = async () => {
 
     // If stopOnRegen is set, hit the stop button, wait that long and try again.
     if (IsBusy()) {
-        if(extensionSettings.emfc['emfc--stopOnRegen'] > 0)
+        if(extensionSettings.emfc['emfc--stopOnRegen'] > 0) {
+            $('#mes_stop').click();
             setTimeout(() => {
-                $('#mes_stop').click();
                 onRegen();
             },extensionSettings.emfc['emfc--stopOnRegen']);
+        }
         return;
     }
 
