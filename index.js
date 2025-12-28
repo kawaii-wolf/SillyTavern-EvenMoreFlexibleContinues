@@ -272,17 +272,17 @@ const onSetHead = (_, head) => {
 
 // on MESSAGE_EDITED event handler. Save message back to continues
 const onMessageEdited = async (message_id) => {
-
-    const message = chat[message_id];
-    const swipe_id = message.swipe_id;
-
-    if (message.continues === undefined) return;
-
-    // Save current message back into continues.
-    let ptr = message.continues[swipe_id];
-    for (let branch of message.continues_head[swipe_id])
+    let ptr = message.continues[message.swipe_id];
+    for (let branch of message.continues_head[message.swipe_id])
         ptr = ptr.continues[branch];
-    ptr.mes = message.mes;
+
+    // No new messaging, skip this iteration
+    if (message.mes == ptr.mes) return;
+
+    log('edit found, pushing as continue');
+
+    message.continues_head[message.swipe_id].push(ptr.continues.length)
+    ptr.continues.push( { mes: message.mes, continues: [] } );
 
     purgeContinues();
     saveChatDebounced();

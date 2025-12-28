@@ -27,9 +27,12 @@ Slash Commands available are prefixed with /emfc-, ex: /emfc-undo
 
 ## Requirements
 
-- Tested on: SillyTavern 1.13.5+
+- Tested on: SillyTavern 1.15 Stable Branch
 
 # Changelog
+
+## 3.1.8
+- Editing messages saves the new message as new continues, preserving the pre-edited messages.
 
 ## 3.1.7
 - Added stop on regen feature. If set > 0, hitting regen will stop, wait for this amount of time (in ms) and regen as normal. This prevents needing to hit STOP then Regen when a continue goes awry.
