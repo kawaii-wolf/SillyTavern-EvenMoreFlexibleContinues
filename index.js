@@ -492,6 +492,22 @@ const RenderSettings = () => {
         saveSettingsDebounced();
     });
 
+    // Set hide continue
+    const hide_continue = document.querySelector('#emfc--hideContinueForUser');
+    hide_continue.checked = extensionSettings.emfc['emfc--hideContinueForUser'] ?? defaultSettings['emfc--hideContinueForUser'];
+    hide_continue.addEventListener('click', () => {
+        log('Setting change for','hideContinue',hide_continue.checked);
+        extensionSettings.emfc['emfc--hideContinueForUser'] = hide_continue.checked;
+        saveSettingsDebounced();
+        if (hide_continue.checked)
+            document.querySelector('#mes_continue').classList.add('hide-continue-for-user');
+        else
+            document.querySelector('#mes_continue').classList.remove('hide-continue-for-user');
+    });
+    if (hide_continue.checked)
+        document.querySelector('#mes_continue').classList.add('hide-continue-for-user');
+
+
     const integerOptions = [
         "emfc--continuesRetention",
         "emfc--stopOnRegen"
@@ -500,7 +516,7 @@ const RenderSettings = () => {
     for (const opt of integerOptions)
     {
         const control = document.querySelector('#' + opt);
-        control .value = extensionSettings.emfc[opt] ?? defaultSettings[opt];
+        control.value = extensionSettings.emfc[opt] ?? defaultSettings[opt];
         control.addEventListener('change', () => {
             log('Setting change for',opt,control.value);
             const r = parseInt(control.value);
