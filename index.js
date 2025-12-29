@@ -272,6 +272,7 @@ const onSetHead = (_, head) => {
 
 // on MESSAGE_EDITED event handler. Save message back to continues
 const onMessageEdited = async (message_id) => {
+    const message = chat[message_id];
     let ptr = message.continues[message.swipe_id];
     for (let branch of message.continues_head[message.swipe_id])
         ptr = ptr.continues[branch];
