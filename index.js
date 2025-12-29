@@ -331,6 +331,7 @@ const defaultSettings = {
     "emfc--topScale": 2,
     "emfc--bottomScale": 1,
     "emfc--stopOnRegen": 0,
+    "emfc--hideContinueForUser": false,
 };
 
 // Initialize any empty settings
@@ -463,6 +464,9 @@ const RenderSettings = () => {
                     <span class="fa-solid fa-circle-info opacity50p" title="If not 0, the delay in MS between stopping and attempts to regen if generating. Set to 0 to disable. Set to 1000 to check every second."></span>
                 </label>
                 <input type="text" id="emfc--stopOnRegen" class="text_pole textarea_compact">
+                <label class="flex-container">
+                    <input type="checkbox" id="emfc--hideContinueForUser"> <span>Hide built-in continue for user messages.</span>
+                </label>
             </div>
         </div>
     </div>

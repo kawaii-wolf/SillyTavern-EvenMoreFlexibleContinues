@@ -1,4 +1,8 @@
 
+#chat:has(.last_mes[is_user='true']) + #form_sheld #mes_continue.hide-continue-for-user {
+  display: none;
+}
+
 .drawer-content select.emfc--select{
   width: auto;
 }
